@@ -1,6 +1,6 @@
 package ru.tattoo.maxsim.service.impl;
 
-import jakarta.persistence.EntityNotFoundException;
+import ru.tattoo.maxsim.exceptions.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
@@ -128,7 +128,7 @@ class ImagesServiceImplTest {
         when(imagesRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> imagesService.updateImageFlag(99L, true))
-                .isInstanceOf(EntityNotFoundException.class)
+                .isInstanceOf(ResourceNotFoundException.class)
                 .hasMessageContaining("99");
     }
 }

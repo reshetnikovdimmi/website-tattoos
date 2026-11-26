@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error Modal</title>
+</head>
+<body>
+<div th:fragment="error-body" class="error-modal" data-error-payload>
+    <div class="alert alert-danger mb-0" role="alert">
+        <h5 class="alert-heading" th:text="${errorTitle != null ? errorTitle : 'Ошибка'}">Ошибка</h5>
+        <p class="mb-2" data-error-message th:text="${errorMessage}">Не удалось выполнить операцию</p>
+
+        <ul class="mb-2" th:if="${fieldErrors != null and !fieldErrors.isEmpty()}">
+            <li th:each="field : ${fieldErrors}"
+                data-error-field
+                th:text="${field.key + ': ' + field.value}">
+            </li>
+        </ul>
+
+        <small class="text-muted" th:if="${errorCode != null and !errorCode.isEmpty()}">
+            Код: <span th:text="${errorCode}">ERROR</span>
+        </small>
+    </div>
+</div>
+</body>
+</html>

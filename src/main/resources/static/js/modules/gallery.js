@@ -54,6 +54,12 @@
                 ...(csrfToken ? {'X-CSRF-TOKEN': csrfToken} : {})
             },
             success: function (response) {
+                if (typeof response === 'string' && response.includes('data-error-message')) {
+                    if (window.ErrorModal) {
+                        window.ErrorModal.showFragment(response, 'Не удалось удалить элемент');
+                    }
+                    return;
+                }
                 if (containerSelector && $(containerSelector).length) {
                     $(containerSelector).html(response);
                     if (typeof window.reinitSetBg === 'function') {
@@ -69,16 +75,16 @@
             },
             error: function (xhr) {
                 console.error('Ошибка при удалении:', xhr);
-                if (typeof window.modals === 'function') {
+                if (window.ErrorModal) {
+                    window.ErrorModal.show(xhr, 'Не удалось удалить элемент');
+                } else if (typeof window.modals === 'function') {
                     window.modals();
+                    $('.modal-body').text('Не удалось удалить элемент');
                 }
-                $('.modal-body').html(xhr.responseText);
             },
             complete: function () {
-                if ($button.closest('.user-card, .item-card, .image-card').length) {
-                    $button.html(originalHtml);
-                    $button.prop('disabled', false);
-                }
+                $button.html(originalHtml);
+                $button.prop('disabled', false);
             }
         });
     }

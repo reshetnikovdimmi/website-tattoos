@@ -31,7 +31,11 @@
                 data: formData,
                 processData: false,
                 contentType: false,
-                headers: csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'text/html',
+                    ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+                }
             });
 
             console.log('🔌 Connection test:', response);
@@ -55,9 +59,10 @@
 
         } catch (error) {
             console.error('❌ Connection test error:', error);
-            modals();
-            if (error.responseText) {
-                $('.modal-body').html(error.responseText);
+            if (window.ErrorModal) {
+                window.ErrorModal.show(error, 'Не удалось проверить SMTP-соединение');
+            } else {
+                alert('Не удалось проверить SMTP-соединение');
             }
         }
     }
@@ -118,7 +123,11 @@
                 data: formData,
                 processData: false,
                 contentType: false,
-                headers: csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'text/html',
+                    ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+                }
             });
 
             console.log('✉️ Send test response received');
@@ -144,9 +153,10 @@
 
         } catch (error) {
             console.error('❌ Send test error:', error);
-            modals();
-            if (error.responseText) {
-                $('.modal-body').html(error.responseText);
+            if (window.ErrorModal) {
+                window.ErrorModal.show(error, 'Не удалось отправить тестовое письмо');
+            } else {
+                alert('Не удалось отправить тестовое письмо');
             }
         }
     }

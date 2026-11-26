@@ -165,15 +165,22 @@
             url: '/admin/gallery/toggle-featured',
             type: 'POST',
             data: { id: id, flag: isChecked },
-            headers: csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {},
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'text/html',
+                ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+            },
             success: function(html) {
                 modals();
                 $('.modal-body').html(html);
             },
             error: function(xhr) {
                 checkbox.checked = !isChecked;
-                modals();
-                $('.modal-body').html(xhr.responseText);
+                if (window.ErrorModal) {
+                    window.ErrorModal.show(xhr, 'Не удалось изменить флаг');
+                } else {
+                    alert('Не удалось изменить флаг');
+                }
             },
             complete: function() {
                 checkbox.disabled = false;
@@ -236,6 +243,7 @@
                 processData: false,
                 data: formData,
                 type: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' }
             });
 
             $(fragmentPrefix).html(response);
@@ -245,7 +253,11 @@
 
         } catch (error) {
             // H3 FIX: убрана бессмысленная строка с preloder
-            alert('Произошла ошибка при сохранении информации.');
+            if (window.ErrorModal) {
+                window.ErrorModal.show(error, 'Произошла ошибка при сохранении информации');
+            } else {
+                alert('Произошла ошибка при сохранении информации.');
+            }
         }
     }
 

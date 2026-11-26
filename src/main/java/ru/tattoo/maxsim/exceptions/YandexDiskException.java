@@ -1,10 +1,10 @@
 package ru.tattoo.maxsim.exceptions;
 
-public class YandexDiskException extends RuntimeException {
+public class YandexDiskException extends ApplicationException {
     public YandexDiskException(String message) {
-        super(message);
+        super(org.springframework.http.HttpStatus.BAD_GATEWAY, "YANDEX_DISK_FAILED", message);
     }
     public YandexDiskException(String message, Throwable cause) {
-        super(message, cause);
+        super(org.springframework.http.HttpStatus.BAD_GATEWAY, "YANDEX_DISK_FAILED", message, cause);
     }
 }

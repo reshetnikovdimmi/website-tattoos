@@ -1,6 +1,6 @@
 package ru.tattoo.maxsim.service.impl;
 
-import jakarta.persistence.EntityNotFoundException;
+import ru.tattoo.maxsim.exceptions.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -130,7 +130,7 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
     @Transactional
     public void updateImageFlag(Long id, boolean flag) {
         Images image = imagesRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Изображение с id " + id + " не найдено"));
+                .orElseThrow(() -> new ResourceNotFoundException("Изображение с id " + id + " не найдено"));
 
         image.setFlag(flag);
         imagesRepository.save(image);

@@ -1,6 +1,6 @@
 package ru.tattoo.maxsim.service.impl;
 
-import jakarta.persistence.EntityNotFoundException;
+import ru.tattoo.maxsim.exceptions.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.transaction.annotation.Transactional;
@@ -73,7 +73,7 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
         E entity = getRepository().findById(id)
                 .orElseThrow(() -> {
                     log.warn("Попытка удалить несуществующую сущность с id {}", id);
-                    return new EntityNotFoundException("Сущность с id " + id + " не найдена");
+                    return new ResourceNotFoundException("Сущность с id " + id + " не найдена");
                 });
 
         // Источник истины — БД. Не оборачиваем метод в общую транзакцию:

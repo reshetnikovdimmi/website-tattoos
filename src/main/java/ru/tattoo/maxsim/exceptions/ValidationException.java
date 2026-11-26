@@ -1,24 +1,21 @@
 package ru.tattoo.maxsim.exceptions;
 
+import org.springframework.http.HttpStatus;
 
 import java.util.Map;
 
-public class ValidationException extends RuntimeException {
-
-    private final Map<String, String> errors;
+public class ValidationException extends ApplicationException {
 
     public ValidationException(String message) {
-        super(message);
-        this.errors = Map.of();
+        super(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", message);
     }
 
     public ValidationException(String message, Map<String, String> errors) {
-        super(message);
-        this.errors = errors;
+        super(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", message, errors, null);
     }
 
     public Map<String, String> getErrors() {
-        return errors;
+        return getDetails();
     }
 
     public static ValidationException emptyField(String fieldName) {

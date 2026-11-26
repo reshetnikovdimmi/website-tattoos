@@ -51,15 +51,19 @@
     async function submitForm(event) {
         event.preventDefault();
         const form = event.currentTarget;
-        const formAction = form.action;
-        const button = form.querySelector('button[type="submit"]');
-        const inputs = form.querySelectorAll('input, textarea');
-        const originalText = button.textContent;
-
         if (!form) {
             console.error('Форма не найдена');
             return;
         }
+
+        const formAction = form.action;
+        const button = form.querySelector('button[type="submit"]');
+        if (!button) {
+            console.error('Кнопка submit не найдена');
+            return;
+        }
+        const inputs = form.querySelectorAll('input, textarea');
+        const originalText = button.textContent;
 
         const { fragmentName, containerSelector } = getFragmentInfo(form);
 
@@ -97,12 +101,26 @@
                 processData: false,
                 data: formData,
                 type: 'POST',
-                headers: csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'text/html',
+                    ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+                }
             });
 
             console.log('✅ Ответ получен');
 
-            showModalMessage('✅ SUCCESS!');
+            // Сервер может вернуть фрагмент ошибки с HTTP 200 (например, старый endpoint).
+            if (typeof response === 'string' && response.includes('data-error-message')) {
+                if (window.ErrorModal) {
+                    window.ErrorModal.showFragment(response, 'Не удалось сохранить изменения');
+                }
+                button.textContent = originalText;
+                button.disabled = false;
+                return;
+            }
+
+            showModalMessage('✅ Успешно сохранено');
 
             if (response && containerSelector && $(containerSelector).length) {
                 $(containerSelector).html(response);
@@ -118,9 +136,10 @@
 
         } catch (error) {
             console.error('❌ Ошибка:', error);
-            modals();
-            if (error.responseText) {
-                $('#myModal .modal-body').html(error.responseText);
+            if (window.ErrorModal) {
+                window.ErrorModal.show(error, 'Не удалось сохранить изменения');
+            } else {
+                alert('Не удалось сохранить изменения');
             }
             button.textContent = originalText;
             button.disabled = false;
@@ -143,13 +162,10 @@
 
         const icon = type === 'success' ? '✅' : '❌';
         const messageClass = type === 'success' ? 'text-success' : 'text-danger';
-
-        modalBody.html(`
-            <div style="text-align: center; padding: 10px;">
-                <div style="font-size: 48px; margin-bottom: 10px;">${icon}</div>
-                <p class="${messageClass}" style="margin: 0; font-size: 16px;">${message}</p>
-            </div>
-        `);
+        const $wrapper = $('<div>').css({textAlign: 'center', padding: '10px'});
+        $('<div>').css({fontSize: '48px', marginBottom: '10px'}).text(icon).appendTo($wrapper);
+        $('<p>').addClass(messageClass).css({margin: '0', fontSize: '16px'}).text(message).appendTo($wrapper);
+        modalBody.append($wrapper);
 
         modal.modal('show');
         setTimeout(() => {

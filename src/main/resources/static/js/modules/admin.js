@@ -30,7 +30,11 @@
             reinitSetBg();
         }).fail(function(xhr, status, error) {
             console.error('Ошибка загрузки фрагмента:', status, error);
-            $(".tab-content").html('<div class="alert alert-danger">Ошибка загрузки фрагмента</div>');
+            if (window.ErrorModal) {
+                window.ErrorModal.show(xhr, 'Не удалось загрузить раздел админки');
+            } else {
+                $(".tab-content").html('<div class="alert alert-danger">Ошибка загрузки фрагмента</div>');
+            }
         });
     }
 

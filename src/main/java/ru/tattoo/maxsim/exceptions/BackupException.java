@@ -1,12 +1,12 @@
 package ru.tattoo.maxsim.exceptions;
 
-public class BackupException extends RuntimeException {
+public class BackupException extends ApplicationException {
 
     public BackupException(String message) {
-        super(message);
+        super(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR, "BACKUP_FAILED", message);
     }
 
     public BackupException(String message, Throwable cause) {
-        super(message, cause);
+        super(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR, "BACKUP_FAILED", message, cause);
     }
 }
