@@ -49,12 +49,31 @@ public class GalleryAdminController extends CRUDController<Images, Long> {
         model.addAttribute("styleList", classesSectionService.findAll());
     }
 
+    /**
+     * Фрагмент вкладки админки. Всегда возвращает фрагмент.
+     */
     @GetMapping({"", "/"})
     public String getGalleryFragment(@RequestParam(defaultValue = "0") int page,
                                      @RequestParam(defaultValue = "9") int size,
                                      @RequestParam(required = false) String style,
-                                     @RequestParam(required = false) String fragment,
                                      Model model) {
+        addGalleryModel(page, size, style, model);
+        return getFragmentName() + "::gallery";
+    }
+
+    /**
+     * AJAX-пагинация/фильтр. Всегда возвращает только grid-фрагмент.
+     */
+    @GetMapping(value = {"", "/"}, params = "fragment=grid")
+    public String galleryGridFragment(@RequestParam(defaultValue = "0") int page,
+                                      @RequestParam(defaultValue = "9") int size,
+                                      @RequestParam(required = false) String style,
+                                      Model model) {
+        addGalleryModel(page, size, style, model);
+        return GRID_FRAGMENT;
+    }
+
+    private void addGalleryModel(int page, int size, String style, Model model) {
         GalleryQuery query = GalleryQuery.of(page, size, style);
         PageResult<Images> gallery = imagesQueryService.getGalleryPage(query, null);
         model.addAttribute("gallery", gallery);
@@ -62,11 +81,6 @@ public class GalleryAdminController extends CRUDController<Images, Long> {
         model.addAttribute("selectedStyle", query.selectedStyle());
         model.addAttribute("images", new Images());
         model.addAttribute("styleList", classesSectionService.findAll());
-
-        if ("grid".equalsIgnoreCase(fragment)) {
-            return GRID_FRAGMENT;
-        }
-        return getFragmentName() + "::gallery";
     }
 
     /**

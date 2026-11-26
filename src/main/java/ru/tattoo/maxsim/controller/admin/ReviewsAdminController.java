@@ -45,7 +45,7 @@ public class ReviewsAdminController extends CRUDController<ReviewsUser, Long> {
     }
 
     @GetMapping({"", "/"})
-    private String getGalleryFragment(Model model, HttpServletRequest request) {
+    public String getGalleryFragment(Model model, HttpServletRequest request) {
         log.info("Получено page {}",
                 request.getRequestURL());
         updateSection(model);

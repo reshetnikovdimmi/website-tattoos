@@ -42,7 +42,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     private HtmlSanitizerService htmlSanitizerService;
 
     @GetMapping({"", "/"})
-    private String getGalleryFragment(Model model, HttpServletRequest request) {
+    public String getGalleryFragment(Model model, HttpServletRequest request) {
         log.info("Получено page {}",
                 request.getRequestURL());
 

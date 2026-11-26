@@ -23,11 +23,13 @@ public class GalleryController {
     private final ImagesQueryService imagesService;
     private final ClassesSectionService classesSectionService;
 
+    /**
+     * Полная страница. Никогда не возвращает фрагмент.
+     */
     @GetMapping({"", "/"})
     public String gallery(@RequestParam(defaultValue = "0") int page,
                           @RequestParam(defaultValue = "9") int size,
                           @RequestParam(required = false) String style,
-                          @RequestParam(required = false) String fragment,
                           Model model) {
         GalleryQuery query = GalleryQuery.of(page, size, style);
         PageResult<Images> galleryData = imagesService.getGalleryPage(query, null);
@@ -35,13 +37,25 @@ public class GalleryController {
         model.addAttribute("gallery", galleryData);
         model.addAttribute("galleryPage", galleryData);
         model.addAttribute("selectedStyle", query.selectedStyle());
-
-        if ("grid".equalsIgnoreCase(fragment)) {
-            return GRID_FRAGMENT;
-        }
-
         model.addAttribute("classes", classesSectionService.findAll());
         return "gallery";
+    }
+
+    /**
+     * AJAX-обновление сетки. Всегда возвращает только фрагмент.
+     */
+    @GetMapping(value = {"", "/"}, params = "fragment=grid")
+    public String galleryFragment(@RequestParam(defaultValue = "0") int page,
+                                  @RequestParam(defaultValue = "9") int size,
+                                  @RequestParam(required = false) String style,
+                                  Model model) {
+        GalleryQuery query = GalleryQuery.of(page, size, style);
+        PageResult<Images> galleryData = imagesService.getGalleryPage(query, null);
+
+        model.addAttribute("gallery", galleryData);
+        model.addAttribute("galleryPage", galleryData);
+        model.addAttribute("selectedStyle", query.selectedStyle());
+        return GRID_FRAGMENT;
     }
 
     /**
@@ -50,7 +64,7 @@ public class GalleryController {
     @Deprecated
     @GetMapping("/filter/style/{style}")
     public String galleryFilter(@PathVariable("style") String style, Model model) {
-        return gallery(GalleryQuery.DEFAULT_PAGE, GalleryQuery.DEFAULT_SIZE, style, null, model);
+        return gallery(GalleryQuery.DEFAULT_PAGE, GalleryQuery.DEFAULT_SIZE, style, model);
     }
 
     /**

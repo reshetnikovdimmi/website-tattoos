@@ -42,20 +42,33 @@ public class SketchersAdminController extends CRUDController<Sketches, Long> {
         model.addAttribute("sketchesEntity", new Sketches());
     }
 
+    /**
+     * Фрагмент вкладки админки. Всегда возвращает фрагмент.
+     */
     @GetMapping({"", "/"})
     public String getSketchesFragment(@RequestParam(defaultValue = "0") int page,
                                       @RequestParam(defaultValue = "9") int size,
-                                      @RequestParam(required = false) String fragment,
                                       Model model) {
+        addSketchesModel(page, size, model);
+        return getFragmentName() + "::sketches";
+    }
+
+    /**
+     * AJAX-пагинация. Всегда возвращает только grid-фрагмент.
+     */
+    @GetMapping(value = {"", "/"}, params = "fragment=grid")
+    public String sketchesGridFragment(@RequestParam(defaultValue = "0") int page,
+                                       @RequestParam(defaultValue = "9") int size,
+                                       Model model) {
+        addSketchesModel(page, size, model);
+        return GRID_FRAGMENT;
+    }
+
+    private void addSketchesModel(int page, int size, Model model) {
         PageResult<Sketches> sketches = sketchesService.getSketchesPage(page, size);
         model.addAttribute("sketches", sketches);
         model.addAttribute("sketchesPage", sketches);
         model.addAttribute("sketchesEntity", new Sketches());
-
-        if ("grid".equalsIgnoreCase(fragment)) {
-            return GRID_FRAGMENT;
-        }
-        return getFragmentName() + "::sketches";
     }
 
     /**

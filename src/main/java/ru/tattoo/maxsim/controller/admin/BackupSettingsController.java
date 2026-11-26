@@ -54,7 +54,7 @@ public class BackupSettingsController {
      * Вызывается при открытии вкладки и после сохранения/удаления/восстановления.
      */
     @GetMapping("/fragment")
-    public String getFragment(Model model, @RequestParam(required = false) String fragment) {
+    public String getFragment(Model model) {
         BackupSettings settings = settingsService.getOrCreate();
 
         model.addAttribute("backup", settings);

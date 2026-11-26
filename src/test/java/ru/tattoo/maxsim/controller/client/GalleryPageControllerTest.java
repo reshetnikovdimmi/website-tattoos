@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import ru.tattoo.maxsim.model.DTO.GalleryQuery;
 import ru.tattoo.maxsim.model.DTO.PageResult;
 import ru.tattoo.maxsim.model.Images;
@@ -34,7 +35,16 @@ class GalleryPageControllerTest {
                 .thenReturn(new PageResult<>(List.<Images>of(), 0, 9, 0, 0, List.of(9, 12, 15)));
 
         GalleryController controller = new GalleryController(imagesService, classes);
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setViewResolvers(new InternalResourceViewResolver("/WEB-INF/views/", ".html"))
+                .build();
+    }
+
+    @Test
+    void pageRequestAlwaysReturnsFullPage() throws Exception {
+        mockMvc.perform(get("/gallery"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("gallery"));
     }
 
     @Test
