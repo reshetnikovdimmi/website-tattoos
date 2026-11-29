@@ -1523,7 +1523,7 @@
                                                        th:value="*{yandexToken}"
                                                        placeholder="y0_AgAAAAB...">
                                                 <small class="form-hint">
-                                                    Как получить токен — см. инструкцию ниже
+                                                    Нажмите «Как получить OAuth-токен» для пошаговой инструкции
                                                 </small>
                                             </div>
 
@@ -1560,17 +1560,12 @@
                                             </button>
                                             <button type="button"
                                                     class="admin-btn"
-                                                    id="backup-create-btn"
-                                                    onclick="createBackup()">
-                                                <i class="fa fa-cloud-upload"></i> Создать бэкап
+                                                    data-toggle="modal"
+                                                    data-target="#backupTokenHelpModal">
+                                                <i class="fa fa-question-circle"></i> Как получить OAuth-токен
                                             </button>
                                             <span id="backup-test-status" class="backup-actions-status"></span>
                                         </div>
-                                        <small class="form-hint">
-                                            Кнопка «Создать бэкап» делает дамп БД и архив картинок,
-                                            затем загружает оба файла в папку на Диске.
-                                            Для больших архивов операция может занять несколько минут.
-                                        </small>
                                     </div>
                                 </div>
 
@@ -1584,6 +1579,18 @@
                                               th:text="${#lists.size(backupSets)}"></span>
                                     </div>
                                     <div class="admin-card-body">
+
+                                        <div class="backup-actions backup-overview-actions">
+                                            <button type="button"
+                                                    class="admin-btn"
+                                                    id="backup-create-btn"
+                                                    onclick="createBackup()">
+                                                <i class="fa fa-cloud-upload"></i> Создать бэкап
+                                            </button>
+                                            <small class="form-hint">
+                                                Создаёт дамп БД и архив картинок, затем загружает их на Диск.
+                                            </small>
+                                        </div>
 
                                         <!-- Последний запуск -->
                                         <div class="backup-summary" th:if="${backup.lastBackupAt != null}">
@@ -1730,36 +1737,52 @@
                                     </div>
                                 </div>
 
-                                <!-- Инструкция -->
-                                <div class="admin-card">
-                                    <div class="admin-card-header">
-                                        <i class="fa fa-question-circle"></i>
-                                        <h4>Как получить OAuth-токен Яндекс.Диска</h4>
-                                    </div>
-                                    <div class="admin-card-body backup-instruction">
-                                        <ol>
-                                            <li>
-                                                Откройте <a href="https://oauth.yandex.ru/" target="_blank">oauth.yandex.ru</a>
-                                            </li>
-                                            <li>
-                                                Создайте приложение типа <strong>«Для доступа к API»</strong>
-                                            </li>
-                                            <li>
-                                                В правах отметьте:
-                                                <code>cloud_api:disk.read</code>
-                                                <code>cloud_api:disk.write</code>
-                                            </li>
-                                            <li>
-                                                Скопируйте <strong>ClientID</strong> из настроек приложения
-                                            </li>
-                                            <li>
-                                                Перейдите по ссылке (замените <code>ВАШ_CLIENT_ID</code>):
-                                                <code class="authorize-url">https://oauth.yandex.ru/authorize?response_type=token&client_id=ВАШ_CLIENT_ID</code>
-                                            </li>
-                                            <li>
-                                                Скопируйте токен со страницы и вставьте в поле выше
-                                            </li>
-                                        </ol>
+                                <!-- Модальное окно с инструкцией по токену -->
+                                <div class="modal fade" id="backupTokenHelpModal" tabindex="-1" role="dialog"
+                                     aria-labelledby="backupTokenHelpLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="backupTokenHelpLabel">
+                                                    <i class="fa fa-question-circle"></i>
+                                                    Как получить OAuth-токен Яндекс.Диска
+                                                </h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Закрыть">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body backup-instruction">
+                                                <ol>
+                                                    <li>
+                                                        Откройте <a href="https://oauth.yandex.ru/" target="_blank"
+                                                                    rel="noopener">oauth.yandex.ru</a>
+                                                    </li>
+                                                    <li>
+                                                        Создайте приложение типа <strong>«Для доступа к API»</strong>
+                                                    </li>
+                                                    <li>
+                                                        В правах отметьте:
+                                                        <code>cloud_api:disk.read</code>
+                                                        <code>cloud_api:disk.write</code>
+                                                    </li>
+                                                    <li>
+                                                        Скопируйте <strong>ClientID</strong> из настроек приложения
+                                                    </li>
+                                                    <li>
+                                                        Перейдите по ссылке (замените <code>ВАШ_CLIENT_ID</code>):
+                                                        <code class="authorize-url">https://oauth.yandex.ru/authorize?response_type=token&client_id=ВАШ_CLIENT_ID</code>
+                                                    </li>
+                                                    <li>
+                                                        Скопируйте токен со страницы и вставьте в поле выше
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Закрыть</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
