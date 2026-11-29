@@ -2,20 +2,38 @@
 <th:block xmlns:th="http://www.thymeleaf.org">
     <div class="info-block contact-form" th:fragment="contact-form">
         <h5>СВЯЗАТЬСЯ</h5>
-        <form th:method="POST"
-              th:action="@{/contact/send-mail}"
-              th:object="${details}"
-              data-form="contact">
 
-            <input type="text" name="name" placeholder="Имя" required>
-            <input type="tel" name="subject" class="phone" placeholder="Телефон" required>
-            <textarea name="msgBody" placeholder="Сообщение" required></textarea>
+        <div class="contact-form__body">
+            <form th:fragment="contact-form-form"
+                  method="post"
+                  th:action="@{/contact/send-mail}"
+                  th:object="${details}"
+                  onsubmit="submitForm(event)"
+                  data-fragment-name="contact-form"
+                  data-container-selector=".contact-form__body"
+                  class="app-form app-form--text contact-form__form">
 
-            <!-- Honeypot field for spam protection (hidden from humans) -->
-            <input type="text" name="website-url" id="honeypot" tabindex="-1" autocomplete="off" class="visually-hidden" readonly>
+                <div class="app-form__grid">
+                    <div class="app-form__field">
+                        <input type="text" name="name" placeholder="Имя" required>
+                    </div>
+                    <div class="app-form__field">
+                        <input type="tel" name="subject" class="phone" placeholder="Телефон" required>
+                    </div>
+                    <div class="app-form__field app-form__field--full">
+                        <textarea name="msgBody" placeholder="Сообщение" required></textarea>
+                    </div>
+                </div>
 
-            <button type="submit">ОТПРАВИТЬ</button>
-            <div class="status-message" th:text="${status}"></div>
-        </form>
+                <!-- Honeypot field for spam protection (hidden from humans) -->
+                <input type="text" name="website-url" id="honeypot" tabindex="-1"
+                       autocomplete="off" class="visually-hidden" readonly>
+
+                <div class="app-form__actions">
+                    <button type="submit">ОТПРАВИТЬ</button>
+                    <div class="status-message" th:text="${status}"></div>
+                </div>
+            </form>
+        </div>
     </div>
 </th:block>

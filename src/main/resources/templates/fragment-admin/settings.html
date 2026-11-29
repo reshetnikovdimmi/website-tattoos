@@ -197,7 +197,7 @@
                                           method="post"
                                           data-fragment-name="footer-section"
                                           data-container-selector=".footer-section"
-                                          class="contact-form">
+                                          class="app-form app-form--text contact-form">
                                         <!-- Наименование -->
                                         <div class="contact-input-group">
                                             <div class="input-group">
@@ -470,7 +470,7 @@
                                                       data-fragment-name="admin-breadcrumb"
                                                       data-container-selector=".adminBreadcrumbContainer"
                                                       onsubmit="submitForm(event)"
-                                                      class="breadcrumb-form">
+                                                      class="app-form app-form--media breadcrumb-form">
 
                                                     <input type="hidden" name="section" value="breadcrumb">
 
@@ -563,7 +563,7 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="logo"
                                                   data-container-selector=".logo"
-                                                  class="logo-form">
+                                                  class="app-form app-form--media logo-form">
 
                                                 <input type="hidden" name="section" value="logo">
 
@@ -631,7 +631,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="home-title"
-                                              data-container-selector=".home-title">
+                                              data-container-selector=".home-title" class="app-form app-form--text">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -670,7 +670,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="gallery-title"
-                                              data-container-selector=".gallery-title">
+                                              data-container-selector=".gallery-title" class="app-form app-form--text">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -709,7 +709,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="sketchers-title"
-                                              data-container-selector=".sketchers-title">
+                                              data-container-selector=".sketchers-title" class="app-form app-form--text">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -748,7 +748,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="blog-title"
-                                              data-container-selector=".blog-title">
+                                              data-container-selector=".blog-title" class="app-form app-form--text">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -787,7 +787,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="reviews-title"
-                                              data-container-selector=".reviews-title">
+                                              data-container-selector=".reviews-title" class="app-form app-form--text">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -842,7 +842,7 @@
                                               method="post"
                                               enctype="multipart/form-data"
                                               data-fragment-name="footer-section"
-                                              data-container-selector=".footer-section">
+                                              data-container-selector=".footer-section" class="app-form app-form--text">
 
                                             <input hidden type="text" name="section" value="footer-title">
 
@@ -881,7 +881,7 @@
                                               onsubmit="submitForm(event)"
                                               enctype="multipart/form-data"
                                               data-fragment-name="footer-section"
-                                              data-container-selector=".footer-section">
+                                              data-container-selector=".footer-section" class="app-form app-form--text">
 
                                             <input hidden type="text" name="section" value="footer-title">
 
@@ -940,7 +940,7 @@
                                 <form th:method="POST"
                                       th:action="@{/admin/mail/save}"
                                       th:object="${mailSettings}"
-                                      class="settings-form"
+                                      class="app-form app-form--text settings-form"
                                       th:id="*{id}"
                                       onsubmit="submitForm(event)"
                                       data-fragment-name="mailSettingsFragment"
@@ -1445,7 +1445,7 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="verificationFragment"
                                                   data-container-selector=".verification-section"
-                                                  class="verification-form">
+                                                  class="app-form app-form--text verification-form">
 
                                                 <div class="row">
                                                     <!-- Поисковая система -->
@@ -1613,7 +1613,7 @@
                                               onsubmit="submitForm(event)"
                                               data-fragment-name="backup-settings"
                                               data-container-selector=".backup-settings"
-                                              th:object="${backup}">
+                                              th:object="${backup}" class="app-form app-form--text">
 
                                             <input type="hidden" th:field="*{id}">
                                             <input type="hidden" name="provider" value="YANDEX_DISK">

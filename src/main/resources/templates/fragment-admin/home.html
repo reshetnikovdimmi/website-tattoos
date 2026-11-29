@@ -67,8 +67,8 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="carousel-import"
                                                   data-container-selector=".carousel-import"
-                                                  class="admin-form"
-                                                  th:object="${hero}">
+                                                  class="app-form app-form--media admin-form"
+                                                  th:object="${hero}" enctype="multipart/form-data">
 
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - загрузка изображения -->
@@ -227,8 +227,8 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="feature-import"
                                                   data-container-selector=".feature-import"
-                                                  class="feature-form"
-                                                  th:object="${feature}">
+                                                  class="app-form app-form--media feature-form"
+                                                  th:object="${feature}" enctype="multipart/form-data">
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - загрузка изображения -->
 
@@ -368,8 +368,8 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="home-about"
                                                   data-container-selector=".about-import"
-                                                  class="about-form"
-                                                  th:object="${about}">
+                                                  class="app-form app-form--media about-form"
+                                                  th:object="${about}" enctype="multipart/form-data">
 
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - изображение -->
@@ -531,7 +531,7 @@
                                                                   onsubmit="submitForm(event)"
                                                                   data-fragment-name="classes"
                                                                   data-container-selector=".classes-import"
-                                                                  class="category-form"
+                                                                  class="app-form app-form--text category-form"
                                                                   th:object="${currents}">
 
                                                                 <div class="category-content">
@@ -578,7 +578,7 @@
                                                           onsubmit="submitForm(event)"
                                                           data-fragment-name="classes"
                                                           data-container-selector=".classes-import"
-                                                          class="category-form">
+                                                          class="app-form app-form--text category-form">
 
                                                         <div class="category-content">
                                                             <div class="category-header">
@@ -618,8 +618,8 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="classes"
                                                   data-container-selector=".classes-import"
-                                                  class="classes-form"
-                                                  th:object="${classes}">
+                                                  class="app-form app-form--media classes-form"
+                                                  th:object="${classes}" enctype="multipart/form-data">
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - загрузка изображения -->
                                                     <div class="admin-upload-col">
@@ -758,7 +758,7 @@
                                                               onsubmit="submitForm(event)"
                                                               data-fragment-name="price"
                                                               data-container-selector=".price"
-                                                              class="category-form"
+                                                              class="app-form app-form--text category-form"
                                                               th:object="${currents}">
 
                                                             <div class="category-content">
@@ -800,7 +800,7 @@
                                                       onsubmit="submitForm(event)"
                                                       data-fragment-name="price"
                                                       data-container-selector=".price"
-                                                      th:object="${currents}">
+                                                      th:object="${currents}" class="app-form app-form--text">
                                                     <div class="single-price-plan-admin">
                                                         <input name="planName" th:value="*{planName}"
                                                                type="text"
@@ -875,7 +875,7 @@
                                                               onsubmit="submitForm(event)"
                                                               data-fragment-name="chooseus"
                                                               data-container-selector=".chooseus"
-                                                              class="category-form"
+                                                              class="app-form app-form--text category-form"
                                                               th:object="${currents}">
 
                                                             <div class="category-content">
@@ -922,7 +922,7 @@
                                                             onsubmit="submitForm(event)"
                                                             data-fragment-name="chooseus"
                                                             data-container-selector=".chooseus"
-                                                            class="category-form">
+                                                            class="app-form app-form--text category-form" method="post">
 
                                                         <div class="category-content">
                                                             <div class="category-header">
@@ -961,8 +961,8 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="chooseus"
                                                   data-container-selector=".chooseus"
-                                                  class="chooseus-add-form"
-                                                  th:object="${chooseus}">
+                                                  class="app-form app-form--media chooseus-add-form"
+                                                  th:object="${chooseus}" enctype="multipart/form-data">
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - загрузка иконки -->
                                                     <div class="admin-upload-col">
@@ -1096,9 +1096,9 @@
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="video-import"
                                                   data-container-selector=".video-import"
-                                                  class="video-form"
+                                                  class="app-form app-form--media video-form"
 
-                                                  th:object="${videos}">
+                                                  th:object="${videos}" enctype="multipart/form-data">
 
                                                 <div class="admin-form-grid">
                                                     <!-- Левая колонка - загрузка превью -->

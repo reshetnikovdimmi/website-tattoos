@@ -65,12 +65,12 @@
             </h4>
         </div>
 
-        <form class="modern-form"
+        <form class="app-form app-form--media modern-form"
               onsubmit="submitForm(event)"
               action="/lk/import/tattoos"
               data-fragment-name="first-fragment"
               data-container-selector=".tattoos-reviews"
-              th:object="${userTattoo}">
+              th:object="${userTattoo}" method="post" enctype="multipart/form-data">
 
             <div class="form-row">
                 <!-- Левая колонка: загрузка изображения -->
@@ -158,13 +158,13 @@
                 </div>
 
                 <div class="card-body">
-                    <form class="modern-form profile-form"
+                    <form class="app-form app-form--text modern-form profile-form"
                           action="lk/update/profile"
                           onsubmit="submitForm(event)"
                           data-fragment-name="profile-card"
                           data-container-selector=".profile-card"
                           th:id="*{id}"
-                          th:object="${UserDTO}">
+                          th:object="${UserDTO}" method="post">
                         <!-- Отображение общих ошибок -->
                         <div th:if="${error}" class="alert alert-danger" style="background: rgba(220, 53, 69, 0.2); border-left: 3px solid #dc3545; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px;">
                             <i class="fa fa-exclamation-circle" style="color: #dc3545; margin-right: 10px;"></i>
@@ -263,11 +263,11 @@
                     </div>
 
                     <!-- Форма загрузки -->
-                    <form class="avatar-upload-form"
+                    <form class="app-form app-form--media avatar-upload-form"
                           onsubmit="submitForm(event)"
                           data-fragment-name="profile-avatar"
                           data-container-selector=".profile-avatar"
-                          action="/lk/update/avatar">
+                          action="/lk/update/avatar" method="post" enctype="multipart/form-data">
 
                         <div class="upload-controls vertical">
                             <button type="button" class="upload-file-btn"
@@ -380,12 +380,12 @@
             </h4>
         </div>
 
-        <form class="modern-form"
+        <form class="app-form app-form--media modern-form"
               onsubmit="submitForm(event)"
               method="POST"
               action="lk/reviews/import"
               data-fragment-name="review-fragment"
-              data-container-selector=".reviews-fragment">
+              data-container-selector=".reviews-fragment" enctype="multipart/form-data">
 
             <div class="form-row">
                 <!-- Левая колонка: фото -->

@@ -241,3 +241,58 @@
     flex: 2;
     min-width: 250px;
 }
+
+/* ============================================
+   APP FORM — единый контейнер AJAX-форм
+   ============================================ */
+.app-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.app-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.app-form__field {
+    min-width: 0;
+}
+
+.app-form__field--full {
+    grid-column: 1 / -1;
+}
+
+.app-form__actions,
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.app-form .status-message {
+    margin-top: 0;
+}
+
+@media (max-width: 767px) {
+    .app-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-form__field--full {
+        grid-column: auto;
+    }
+}
+
+/* Модификаторы типа формы */
+.app-form--media {
+    --app-form-media: 1;
+}
+
+.app-form--text {
+    --app-form-text: 1;
+}

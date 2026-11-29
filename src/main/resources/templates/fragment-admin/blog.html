@@ -44,7 +44,7 @@
                                               onsubmit="submitForm(event)"
                                               data-fragment-name="interesting-works"
                                               data-container-selector=".interesting-works"
-                                              class="admin-form">
+                                              class="app-form app-form--media admin-form" enctype="multipart/form-data">
 
                                             <div class="admin-form-grid">
                                                 <div class="admin-upload-col">
@@ -232,7 +232,7 @@
                                               onsubmit="submitForm(event)"
                                               data-fragment-name="blog-pic"
                                               data-container-selector=".admin-blog-pic"
-                                              class="feature-form">
+                                              class="app-form app-form--media feature-form">
                                             <div class="custom-file-upload">
                                                 <input hidden type="text" name="section" value="big-image">
                                                 <div class="custom-file-upload">
@@ -274,7 +274,7 @@
                                               onsubmit="submitForm(event)"
                                               data-fragment-name="blog-pic"
                                               data-container-selector=".admin-blog-pic"
-                                              class="feature-form">
+                                              class="app-form app-form--media feature-form">
                                             <input hidden type="text" name="section" value="medium-image">
                                             <div class="custom-file-upload">
                                                 <input type="file" name="file" id="file-medium-image"
@@ -315,7 +315,7 @@
                                               onsubmit="submitForm(event)"
                                               method="post" enctype="multipart/form-data"
                                               data-fragment-name="blog-pic"
-                                              data-container-selector=".admin-blog-pic">
+                                              data-container-selector=".admin-blog-pic" class="app-form app-form--media">
                                             <input hidden type="text" name="section" value="smail-1-image">
                                             <div class="custom-file-upload">
                                                 <input type="file" name="file" id="file-smail-1-image"
@@ -354,7 +354,7 @@
                                                   method="post" enctype="multipart/form-data"
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="blog-pic"
-                                                  data-container-selector=".admin-blog-pic">
+                                                  data-container-selector=".admin-blog-pic" class="app-form app-form--media">
                                                 <input hidden type="text" name="section" value="smail-2-image">
                                                 <div class="custom-file-upload">
                                                     <input type="file" name="file" id="file-smail-2-image"
@@ -403,7 +403,7 @@
                                             <form th:id="${current.id}" action="/admin/blog/import"
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="blog-single-text"
-                                                  data-container-selector=".blog-single-text">
+                                                  data-container-selector=".blog-single-text" method="post" class="app-form app-form--text">
                                                 <input hidden type="text" name="section" value="blog-text">
 
                                                 <div class="category-content">
@@ -443,7 +443,7 @@
                                             <form th:id="${current.id}" action="/admin/blog/import"
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="blog-single-text"
-                                                  data-container-selector=".blog-single-text">
+                                                  data-container-selector=".blog-single-text" method="post" class="app-form app-form--text">
                                                 <input hidden type="text" name="section" value="blog-title">
 
                                                 <div class="category-content">
@@ -489,7 +489,7 @@
                                             <form th:id="${current.id}" action="/admin/blog/import"
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="blog-single-text"
-                                                  data-container-selector=".blog-single-text">
+                                                  data-container-selector=".blog-single-text" method="post" class="app-form app-form--text">
                                                 <input hidden type="text" name="section" value="blog-quote">
 
                                                 <div class="category-content">
@@ -529,7 +529,7 @@
                                             <form th:id="${current.id}" action="/admin/blog/import"
                                                   onsubmit="submitForm(event)"
                                                   data-fragment-name="blog-single-text"
-                                                  data-container-selector=".blog-single-text">
+                                                  data-container-selector=".blog-single-text" method="post" class="app-form app-form--text">
                                                 <input hidden type="text" name="section" value="blog-more-title">
 
                                                 <div class="category-content">

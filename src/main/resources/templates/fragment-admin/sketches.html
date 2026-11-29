@@ -28,10 +28,10 @@
                 </div>
                 <div class="admin-card-body">
                     <form method="post" action="/admin/sketches/image-import"
-                          onsubmit="submitForm(event, '.sketches-import')"
+                          onsubmit="submitForm(event)"
                           data-fragment-name="sketchesGridContainer"
                           data-container-selector=".sketchesFragment"
-                          class="gallery-form" th:object="${sketchesEntity}">
+                          class="app-form app-form--media gallery-form" th:object="${sketchesEntity}" enctype="multipart/form-data">
 
                         <div class="admin-form-grid">
                             <!-- Колонка с загрузкой изображения -->

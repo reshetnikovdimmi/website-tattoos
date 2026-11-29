@@ -49,8 +49,8 @@
                           onsubmit="submitForm(event)"
                           data-fragment-name="galleryGridContainer"
                           data-container-selector=".galleryFragment"
-                          class="gallery-form"
-                          th:object="${images}">
+                          class="app-form app-form--media gallery-form"
+                          th:object="${images}" enctype="multipart/form-data">
 
                         <div class="admin-form-grid">
                             <!-- Левая колонка - загрузка изображения -->
