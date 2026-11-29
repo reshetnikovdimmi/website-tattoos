@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
+import ru.tattoo.maxsim.exceptions.ApplicationException;
 
 /**
  * Выполняет восстановление в отдельном потоке (аналогично {@link BackupWorker}).
@@ -26,8 +27,15 @@ public class RestoreWorker {
             registry.success();
             log.info("Восстановление из копии {} завершено", stamp);
         } catch (Exception e) {
-            registry.failed(e.getMessage());
+            registry.failed(userMessage(e));
             log.error("Восстановление из копии {} не удалось: {}", stamp, e.getMessage(), e);
         }
+    }
+
+    private String userMessage(Exception e) {
+        if (e instanceof ApplicationException && e.getMessage() != null) {
+            return e.getMessage();
+        }
+        return "Восстановление не удалось. Подробности в логе сервера.";
     }
 }

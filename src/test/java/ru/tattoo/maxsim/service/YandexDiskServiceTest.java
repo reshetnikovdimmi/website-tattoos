@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
@@ -74,6 +75,49 @@ class YandexDiskServiceTest {
         assertThatCode(() -> service.createFolder("token", "/tattoo-backups"))
             .doesNotThrowAnyException();
 
+        server.verify();
+    }
+
+    @Test
+    void downloadFileShouldNotDoubleEncodeSignedUrl(@TempDir Path tempDir) throws Exception {
+        Path target = tempDir.resolve("db.sql.gz");
+        String href = "https://downloader.example/disk/file?sign=a%3D%3D";
+
+        server.expect(requestTo(startsWith("https://cloud-api.yandex.net/v1/disk/resources/download")))
+            .andExpect(method(HttpMethod.GET))
+            .andExpect(queryParam("path", "/tattoo-backups/db.sql.gz"))
+            .andRespond(withSuccess("{\"href\":\"" + href + "\"}", MediaType.APPLICATION_JSON));
+
+        server.expect(requestTo(href))
+            .andExpect(method(HttpMethod.GET))
+            .andRespond(withSuccess("dump".getBytes(StandardCharsets.UTF_8),
+                MediaType.APPLICATION_OCTET_STREAM));
+
+        service.downloadFile("token", "/tattoo-backups/db.sql.gz", target);
+
+        assertThat(Files.readString(target)).isEqualTo("dump");
+        server.verify();
+    }
+
+    @Test
+    void downloadFileShouldRetryOnceAfterServerError(@TempDir Path tempDir) throws Exception {
+        Path target = tempDir.resolve("images.tar.gz");
+        String firstHref = "https://downloader.example/first";
+        String secondHref = "https://downloader.example/second";
+
+        server.expect(requestTo(startsWith("https://cloud-api.yandex.net/v1/disk/resources/download")))
+            .andRespond(withSuccess("{\"href\":\"" + firstHref + "\"}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(firstHref))
+            .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+        server.expect(requestTo(startsWith("https://cloud-api.yandex.net/v1/disk/resources/download")))
+            .andRespond(withSuccess("{\"href\":\"" + secondHref + "\"}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(secondHref))
+            .andRespond(withSuccess("retry".getBytes(StandardCharsets.UTF_8),
+                MediaType.APPLICATION_OCTET_STREAM));
+
+        service.downloadFile("token", "/tattoo-backups/images.tar.gz", target);
+
+        assertThat(Files.readString(target)).isEqualTo("retry");
         server.verify();
     }
 

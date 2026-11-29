@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
+import ru.tattoo.maxsim.exceptions.ApplicationException;
 import ru.tattoo.maxsim.model.DTO.BackupResult;
 
 /**
@@ -38,8 +39,15 @@ public class BackupWorker {
             registry.success(result.diskDir());
             log.info("Бэкап завершён: {} ({} байт)", result.diskDir(), result.totalSize());
         } catch (Exception e) {
-            registry.failed(e.getMessage());
+            registry.failed(userMessage(e));
             log.error("Бэкап не удался: {}", e.getMessage(), e);
         }
+    }
+
+    private String userMessage(Exception e) {
+        if (e instanceof ApplicationException && e.getMessage() != null) {
+            return e.getMessage();
+        }
+        return "Не удалось создать бэкап. Подробности в логе сервера.";
     }
 }

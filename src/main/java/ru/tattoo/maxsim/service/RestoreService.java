@@ -157,22 +157,28 @@ public class RestoreService {
             "--default-character-set=utf8mb4",
             database);
 
+        Path outputFile = gzArchive.resolveSibling("restore.log");
         ProcessBuilder builder = new ProcessBuilder(command);
         builder.redirectInput(plainDump.toFile());
         builder.redirectErrorStream(true);
+        // Не читаем pipe до waitFor: иначе timeout не сработает, если mysql завис.
+        builder.redirectOutput(outputFile.toFile());
         if (password != null && !password.isBlank()) {
             builder.environment().put("MYSQL_PWD", password);
         }
 
         try {
             Process process = builder.start();
-            String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
 
             if (!process.waitFor(restoreTimeoutMinutes, TimeUnit.MINUTES)) {
                 process.destroyForcibly();
                 throw new BackupException(
                     "mysql не завершился за " + restoreTimeoutMinutes + " мин");
             }
+
+            String output = Files.exists(outputFile)
+                ? Files.readString(outputFile, StandardCharsets.UTF_8)
+                : "";
             if (process.exitValue() != 0) {
                 throw new BackupException("mysql завершился с кодом " + process.exitValue()
                     + (output.isBlank() ? "" : ": " + output.trim()));
@@ -183,6 +189,9 @@ public class RestoreService {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new BackupException("Восстановление БД прервано", e);
+        } finally {
+            deleteQuietly(plainDump);
+            deleteQuietly(outputFile);
         }
     }
 
@@ -260,6 +269,17 @@ public class RestoreService {
             result = result.substring(0, result.length() - 1);
         }
         return result;
+    }
+
+    private void deleteQuietly(Path path) {
+        if (path == null) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(path);
+        } catch (IOException e) {
+            log.warn("Не удалось удалить временный файл {}: {}", path, e.getMessage());
+        }
     }
 
     private void deleteRecursively(Path dir) {
