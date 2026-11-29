@@ -10,7 +10,7 @@
 | Обратная связь | `fragments/contact/contact-form.html` | общий фрагмент для home/contact |
 | Комментарий к изображению | `fragment-lk`, `reviews`, `blog` | `data-container-selector` на wrapper |
 
-Всего в проекте **44 AJAX-формы** в 9 шаблонах. Ещё 4 формы — не-AJAX (login,
+Всего в проекте **39 AJAX-форм** в 9 шаблонах (после выноса общих карточек). Ещё 4 формы — не-AJAX (login,
 registration, logout, pagination size); для них `submitForm` не требуется.
 
 ## 2. Обязательный контракт AJAX-формы
@@ -92,8 +92,8 @@ registration, logout, pagination size); для них `submitForm` не треб
 
 ## 6. Аудит
 
-- 44 AJAX-формы имеют все обязательные атрибуты.
-- 12 upload-форм получили `enctype`.
+- 39 AJAX-форм имеют все обязательные атрибуты.
+- upload-формы получили `enctype`; общий media-card вынесен в отдельный фрагмент.
 - Contact form переведена с `data-form` на `submitForm`.
 - `sketches` форма использовала второй аргумент `submitForm(event, '.sketches-import')` — исправлено.
 - `FormMarkupTest` проверяет контракт при каждом запуске.

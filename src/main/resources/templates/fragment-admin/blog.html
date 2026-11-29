@@ -208,172 +208,63 @@
                     </div>
 
                     <div class="admin-blog-pic">
-                        <div th:fragment="blog-pic">
+                        <th:block th:fragment="blog-pic">
+                            <th:block th:each="current : ${blog}" th:if="${current.section=='big-image'}">
+                                <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                    'Большое изображение',
+                                    'Главное изображение блога',
+                                    'big-image',
+                                    '/admin/blog/image-import',
+                                    ${current.id},
+                                    ${current.imageName},
+                                    'blog-pic',
+                                    '.admin-blog-pic',
+                                    'Загрузить изображение',
+                                    'JPG, PNG, GIF, WEBP (макс. 5MB)')}"></div>
+                            </th:block>
 
-                            <!-- BIG IMAGE -->
-                            <div class="admin-card" th:each="current: ${blog}"
-                                 th:if="${current.section=='big-image'}">
-                                <div class="admin-card-header">
-                                    <i class="fa fa-image"></i>
-                                    <h4>Большое изображение</h4>
-                                    <span class="section-badge">Главное изображение блога</span>
-                                </div>
-                                <div class="blog-gallery-content">
-                                    <div class="blog-gallery-image">
+                            <th:block th:each="current : ${blog}" th:if="${current.section=='medium-image'}">
+                                <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                    'Среднее изображение',
+                                    'Изображение для превью',
+                                    'medium-image',
+                                    '/admin/blog/image-import',
+                                    ${current.id},
+                                    ${current.imageName},
+                                    'blog-pic',
+                                    '.admin-blog-pic',
+                                    'Загрузить изображение',
+                                    'Рекомендуемый размер: 1200×800 px')}"></div>
+                            </th:block>
 
-                                        <img id="big-image"
-                                             th:src="${current.imageName != null ? '/images/' + current.imageName : '/img/avatar.jpg'}"
-                                             alt="big-image">
+                            <th:block th:each="current : ${blog}" th:if="${current.section=='smail-1-image'}">
+                                <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                    'Маленькое изображение 1',
+                                    'Дополнительное изображение',
+                                    'smail-1-image',
+                                    '/admin/blog/image-import',
+                                    ${current.id},
+                                    ${current.imageName},
+                                    'blog-pic',
+                                    '.admin-blog-pic',
+                                    'Загрузить изображение',
+                                    'JPG, PNG, GIF, WEBP (макс. 5MB)')}"></div>
+                            </th:block>
 
-                                    </div>
-                                    <div class="blog-gallery-form">
-                                        <form th:id="${current.id}" action="/admin/blog/image-import"
-                                              method="post" enctype="multipart/form-data"
-                                              onsubmit="submitForm(event)"
-                                              data-fragment-name="blog-pic"
-                                              data-container-selector=".admin-blog-pic"
-                                              class="app-form app-form--media feature-form">
-                                            <div class="custom-file-upload">
-                                                <input hidden type="text" name="section" value="big-image">
-                                                <div class="custom-file-upload">
-                                                    <input type="file" name="file" id="file-big-image" accept="image/*"
-                                                           onchange="loadImage(this, document.getElementById('big-image'))"
-                                                           hidden>
-                                                    <label for="file-big-image" class="upload-file-btn">
-                                                        <i class="fa fa-upload"></i> Выбрать файл
-                                                    </label>
-                                                </div>
-                                                <button type="submit" class="submit-image-btn">
-                                                    <i class="fa fa-save"></i> Загрузить изображение
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- MEDIUM IMAGE -->
-                            <div class="admin-card" th:each="current: ${blog}"
-                                 th:if="${current.section=='medium-image'}">
-                                <div class="admin-card-header">
-                                    <i class="fa fa-image"></i>
-                                    <h4>Среднее изображение</h4>
-                                    <span class="section-badge">Изображение для превью</span>
-                                </div>
-                                <div class="blog-gallery-content">
-                                    <div class="blog-gallery-image">
-                                        <img id="medium-image"
-                                             th:src="${current.imageName != null ? '/images/' + current.imageName : '/img/avatar.jpg'}"
-                                             alt="medium-image">
-                                    </div>
-                                    <div class="blog-gallery-form">
-                                        <form th:id="${current.id}"
-                                              action="/admin/blog/image-import"
-                                              method="post" enctype="multipart/form-data"
-                                              onsubmit="submitForm(event)"
-                                              data-fragment-name="blog-pic"
-                                              data-container-selector=".admin-blog-pic"
-                                              class="app-form app-form--media feature-form">
-                                            <input hidden type="text" name="section" value="medium-image">
-                                            <div class="custom-file-upload">
-                                                <input type="file" name="file" id="file-medium-image"
-                                                       accept="image/*"
-                                                       onchange="loadImage(this, document.getElementById('medium-image'))"
-                                                       hidden>
-                                                <label for="file-medium-image" class="upload-file-btn">
-                                                    <i class="fa fa-upload"></i> Выбрать файл
-                                                </label>
-                                            </div>
-                                            <button type="submit" class="submit-image-btn">
-                                                <i class="fa fa-save"></i> Загрузить изображение
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <!-- SMAIL 1 IMAGE -->
-                            <div class="admin-card" th:each="current: ${blog}"
-                                 th:if="${current.section=='smail-1-image'}">
-                                <div class="admin-card-header">
-
-                                    <i class="fa fa-image"></i>
-                                    <h4>Маленькое изображение 1</h4>
-                                    <span class="section-badge">Дополнительное изображение</span>
-                                </div>
-                                <div class="blog-gallery-content">
-                                    <div class="blog-gallery-image">
-                                        <img id="smail-1-image"
-                                             th:src="${current.imageName != null ? '/images/' + current.imageName : '/img/avatar.jpg'}"
-                                             alt="smail-1-image">
-                                    </div>
-                                    <div class="blog-gallery-form">
-                                        <form th:id="${current.id}"
-                                              action="/admin/blog/image-import"
-                                              onsubmit="submitForm(event)"
-                                              method="post" enctype="multipart/form-data"
-                                              data-fragment-name="blog-pic"
-                                              data-container-selector=".admin-blog-pic" class="app-form app-form--media">
-                                            <input hidden type="text" name="section" value="smail-1-image">
-                                            <div class="custom-file-upload">
-                                                <input type="file" name="file" id="file-smail-1-image"
-                                                       accept="image/*"
-                                                       onchange="loadImage(this, document.getElementById('smail-1-image'))"
-                                                       hidden>
-                                                <label for="file-smail-1-image" class="upload-file-btn">
-                                                    <i class="fa fa-upload"></i> Выбрать файл
-                                                </label>
-                                            </div>
-                                            <button type="submit" class="submit-image-btn">
-                                                <i class="fa fa-save"></i> Загрузить изображение
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- SMAIL 2 IMAGE -->
-                            <div class="blog-gallery-section" th:each="current: ${blog}"
-                                 th:if="${current.section=='smail-2-image'}">
-                                <div class="blog-gallery-card">
-                                    <div class="blog-gallery-header">
-                                        <i class="fa fa-image"></i>
-                                        <h4>Маленькое изображение 2</h4>
-                                        <span class="section-badge">Дополнительное изображение</span>
-                                    </div>
-                                    <div class="blog-gallery-content">
-                                        <div class="blog-gallery-image">
-                                            <img id="smail-2-image"
-                                                 th:src="${current.imageName != null ? '/images/' + current.imageName : '/img/avatar.jpg'}"
-                                                 alt="smail-2-image">
-                                        </div>
-                                        <div class="blog-gallery-form">
-                                            <form th:id="${current.id}" action="/admin/blog/image-import"
-                                                  method="post" enctype="multipart/form-data"
-                                                  onsubmit="submitForm(event)"
-                                                  data-fragment-name="blog-pic"
-                                                  data-container-selector=".admin-blog-pic" class="app-form app-form--media">
-                                                <input hidden type="text" name="section" value="smail-2-image">
-                                                <div class="custom-file-upload">
-                                                    <input type="file" name="file" id="file-smail-2-image"
-                                                           accept="image/*"
-                                                           onchange="loadImage(this, document.getElementById('smail-2-image'))"
-                                                           hidden>
-                                                    <label for="file-smail-2-image" class="upload-file-btn">
-                                                        <i class="fa fa-upload"></i> Выбрать файл
-                                                    </label>
-                                                </div>
-                                                <button type="submit" class="submit-image-btn">
-                                                    <i class="fa fa-save"></i> Загрузить изображение
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            <th:block th:each="current : ${blog}" th:if="${current.section=='smail-2-image'}">
+                                <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                    'Маленькое изображение 2',
+                                    'Дополнительное изображение',
+                                    'smail-2-image',
+                                    '/admin/blog/image-import',
+                                    ${current.id},
+                                    ${current.imageName},
+                                    'blog-pic',
+                                    '.admin-blog-pic',
+                                    'Загрузить изображение',
+                                    'JPG, PNG, GIF, WEBP (макс. 5MB)')}"></div>
+                            </th:block>
+                        </th:block>
                     </div>
                 </div>
 

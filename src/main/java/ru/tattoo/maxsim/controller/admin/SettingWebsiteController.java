@@ -109,7 +109,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
 
         updateSection(model);
 
-        return "fragment-admin/" + fragmentName + "::" + fragmentName;
+        return getFragmentName() + "::" + fragmentName;
     }
 
     @PostMapping("/breadcrumb-import")
@@ -127,7 +127,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
 
         updateSection(model);
 
-        return "fragment-admin/" + fragmentName + "::" + fragmentName;
+        return getFragmentName() + "::" + fragmentName;
     }
 
     String getEntityName(SettingWebsite object) {

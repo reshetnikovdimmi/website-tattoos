@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Единая карточка загрузки изображения для админки -->
+<div th:fragment="mediaUploadCard(title, badge, section, action, entityId, imageName,
+                                   fragmentName, containerSelector, buttonText, hint)"
+     class="media-editor-card">
+
+    <div class="media-editor-card__header">
+        <span class="media-editor-card__icon"><i class="fa fa-image"></i></span>
+        <div class="media-editor-card__heading">
+            <h4 th:text="${title}">Изображение</h4>
+            <span class="media-editor-card__badge" th:if="${badge != null and !badge.isEmpty()}"
+                  th:text="${badge}">Раздел</span>
+        </div>
+    </div>
+
+    <div class="media-editor-card__body">
+        <div class="media-editor-preview">
+            <img th:id="${section + '-image'}"
+                 th:src="${imageName != null and !imageName.isEmpty()
+                          ? '/images/' + imageName
+                          : '/img/avatar.jpg'}"
+                 th:alt="${title}"
+                 loading="lazy">
+        </div>
+
+        <form th:id="${entityId}"
+              th:action="${action}"
+              method="post"
+              enctype="multipart/form-data"
+              onsubmit="submitForm(event)"
+              th:attr="data-fragment-name=${fragmentName},
+                       data-container-selector=${containerSelector}"
+              class="app-form app-form--media media-editor-form">
+
+            <input type="hidden" name="section" th:value="${section}">
+
+            <div class="media-editor-actions">
+                <input type="file"
+                       name="file"
+                       accept="image/*"
+                       hidden
+                       required
+                       th:id="${section + '-file'}"
+                       onchange="loadImage(this, this.closest('.media-editor-card').querySelector('.media-editor-preview img'))">
+
+                <label th:for="${section + '-file'}" class="media-editor-file-btn">
+                    <i class="fa fa-folder-open"></i>
+                    <span>Выбрать файл</span>
+                </label>
+
+                <button type="submit" class="media-editor-submit">
+                    <i class="fa fa-save"></i>
+                    <span th:text="${buttonText}">Загрузить</span>
+                </button>
+            </div>
+
+            <p class="media-editor-hint" th:if="${hint != null and !hint.isEmpty()}">
+                <i class="fa fa-info-circle"></i>
+                <span th:text="${hint}">JPG, PNG, WEBP</span>
+            </p>
+        </form>
+    </div>
+</div>
+</body>
+</html>

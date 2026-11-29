@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+    'Логотип сайта',
+    'Основной логотип',
+    'logo',
+    '/admin/setting/logo-import',
+    1,
+    null,
+    'logo',
+    '.settings-logo-fragment',
+    'Загрузить логотип',
+    'Рекомендуемый размер: 200×60 px')}"></div>
+</body>
+</html>

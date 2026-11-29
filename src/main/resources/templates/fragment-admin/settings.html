@@ -437,88 +437,32 @@
                                 <p>Управление изображением для хлебных крошек</p>
                             </div>
 
-                            <!-- Ищем первый элемент с section == 'breadcrumb' -->
-                            <div th:with="breadcrumbSetting=${setting != null ? setting.^[section == 'breadcrumb'] : null}">
+                            <div class="settings-breadcrumb-fragment">
+                                <th:block th:fragment="breadcrumb-settings"
+                                          th:with="breadcrumbSetting=${setting != null ? setting.^[section == 'breadcrumb'] : null}">
+                                    <div th:if="${breadcrumbSetting != null}">
+                                        <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                            'Изображение Breadcrumb',
+                                            'Фон хлебных крошек',
+                                            'breadcrumb',
+                                            '/admin/setting/breadcrumb-import',
+                                            ${breadcrumbSetting.id},
+                                            ${breadcrumbSetting.imageName},
+                                            'breadcrumb-settings',
+                                            '.settings-breadcrumb-fragment',
+                                            'Загрузить изображение',
+                                            'Рекомендуемый размер: 1920×600 px')}"></div>
+                                    </div>
 
-                                <div th:if="${breadcrumbSetting != null}" class="admin-card">
-                                    <div class="admin-card-header">
+                                    <div th:unless="${breadcrumbSetting != null}" class="empty-state-modern">
                                         <i class="fa fa-image"></i>
-                                        <h4>Изображение Breadcrumb</h4>
+                                        <h4>Нет настроек Breadcrumb</h4>
+                                        <p>Загрузите изображение для хлебных крошек</p>
+                                        <button class="btn-primary" onclick="createBreadcrumbSetting()">
+                                            Создать настройку
+                                        </button>
                                     </div>
-                                    <div class="admin-card-body">
-
-                                        <div class="admin-form-grid">
-                                            <!-- Левая колонка - изображение -->
-                                            <div class="admin-upload-col">
-                                                <img id="breadcrumb-image"
-
-                                                     th:src="${breadcrumbSetting.imageName != null ? '/images/' + breadcrumbSetting.imageName : '/img/default-logo.png'}"
-                                                     alt="Breadcrumb"
-                                                     class="breadcrumb-image">
-                                                <div class="upload-overlay">
-                                                    <i class="fa fa-image"></i>
-                                                    <span> Фон хлебных крошек</span>
-                                                </div>
-                                            </div>
-
-                                            <!-- Правая колонка - форма -->
-                                            <div class="admin-form-col">
-                                                <form th:id="${breadcrumbSetting.id}"
-                                                      action="/admin/setting/breadcrumb-import"
-                                                      method="post"
-                                                      enctype="multipart/form-data"
-                                                      data-fragment-name="admin-breadcrumb"
-                                                      data-container-selector=".adminBreadcrumbContainer"
-                                                      onsubmit="submitForm(event)"
-                                                      class="app-form app-form--media breadcrumb-form">
-
-                                                    <input type="hidden" name="section" value="breadcrumb">
-
-                                                    <div class="custom-file-upload">
-                                                        <input type="file"
-                                                               name="file"
-                                                               id="file-input-breadcrumb"
-                                                               accept="image/*"
-                                                               onsubmit="submitForm(event)"
-                                                               onchange="loadImage(this, document.getElementById('breadcrumb-image'))"
-                                                               hidden>
-                                                        <label for="file-input-breadcrumb"
-                                                               class="upload-file-btn">
-                                                            <i class="fa fa-upload"></i>
-                                                            <span>Выбрать изображение</span>
-                                                        </label>
-
-                                                    </div>
-
-                                                    <div class="breadcrumb-file-info" id="file-info-breadcrumb"
-                                                         style="display: none;">
-                                                        <i class="fa fa-file-image-o"></i>
-                                                        <span class="upload-file-name">Файл не выбран</span>
-                                                    </div>
-
-                                                    <button type="submit" class="breadcrumb-submit-btn">
-                                                        <i class="fa fa-upload"></i> Загрузить изображение
-                                                    </button>
-                                                    <div class="logo-hint">
-                                                        <i class="fa fa-info-circle"></i> Рекомендуемый размер: 200x60
-                                                        px
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                <!-- Пустое состояние -->
-                                <div th:unless="${breadcrumbSetting != null}" class="empty-state-modern">
-                                    <i class="fa fa-image"></i>
-                                    <h4>Нет настроек Breadcrumb</h4>
-                                    <p>Загрузите изображение для хлебных крошек</p>
-                                    <button class="btn-primary" onclick="createBreadcrumbSetting()">Создать настройку
-                                    </button>
-                                </div>
-
+                                </th:block>
                             </div>
                         </div>
                     </section>
@@ -531,78 +475,28 @@
                             <p>Управление логотипом сайта</p>
                         </div>
 
-                        <div th:fragment="logo" th:each="current: ${setting}" th:if="${current.section == 'logo'}">
-                            <div class="admin-card">
-                                <div class="admin-card-header">
-                                    <i class="fa fa-image"></i>
-                                    <h4>Логотип сайта</h4>
-                                    <span class="section-badge">Основной логотип</span>
-                                </div>
-                                <div class="admin-card-body">
-                                    <div class="admin-form-grid">
-                                        <!-- Левая колонка - изображение -->
-                                        <div class="admin-upload-col">
-                                            <div class="admin-upload-area">
-                                                <img id="logo-image"
-                                                     th:src="${current.imageName != null ? '/images/' + current.imageName : '/img/default-logo.png'}"
-                                                     alt="Logo"
-                                                     class="preview-image">
-                                                <div class="upload-overlay">
-                                                    <i class="fa fa-eye"></i>
-                                                    <span>Логотип сайта</span>
-                                                </div>
-                                            </div>
-                                        </div>
+                        <div class="settings-logo-fragment">
+                            <th:block th:fragment="logo" th:each="current : ${setting}"
+                                      th:if="${current.section == 'logo'}">
+                                <div th:replace="~{fragments/admin/media-upload-card :: mediaUploadCard(
+                                    'Логотип сайта',
+                                    'Основной логотип',
+                                    'logo',
+                                    '/admin/setting/logo-import',
+                                    ${current.id},
+                                    ${current.imageName},
+                                    'logo',
+                                    '.settings-logo-fragment',
+                                    'Загрузить логотип',
+                                    'Рекомендуемый размер: 200×60 px')}"></div>
+                            </th:block>
 
-                                        <!-- Правая колонка - форма -->
-                                        <div class="admin-form-col">
-                                            <form th:id="${current.id}"
-                                                  action="/admin/setting/logo-import"
-                                                  method="post"
-                                                  enctype="multipart/form-data"
-                                                  onsubmit="submitForm(event)"
-                                                  data-fragment-name="logo"
-                                                  data-container-selector=".logo"
-                                                  class="app-form app-form--media logo-form">
-
-                                                <input type="hidden" name="section" value="logo">
-
-                                                <div class="custom-file-upload">
-                                                    <input type="file"
-                                                           name="file"
-                                                           id="file-input-logo"
-                                                           accept="image/*"
-                                                           onchange="loadImage(this, document.getElementById('logo-image'))"
-                                                           hidden>
-                                                    <label for="file-input-logo" class="upload-file-btn">
-                                                        <i class="fa fa-upload"></i> Выбрать изображение
-                                                    </label>
-                                                </div>
-
-                                                <div class="logo-file-info" id="file-info-logo" style="display: none;">
-                                                    <i class="fa fa-file-image-o"></i>
-                                                    <span class="upload-file-name">Файл не выбран</span>
-                                                </div>
-
-                                                <button type="submit" class="logo-submit-btn">
-                                                    <i class="fa fa-save"></i> Загрузить логотип
-                                                </button>
-
-                                                <div class="logo-hint">
-                                                    <i class="fa fa-info-circle"></i> Рекомендуемый размер: 200x60 px
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
+                            <!-- Пустое состояние -->
+                            <div th:unless="${setting != null and !setting.empty}" class="empty-logo">
+                                <i class="fa fa-image"></i>
+                                <h4>Нет логотипа</h4>
+                                <p>Загрузите логотип для вашего сайта</p>
                             </div>
-                        </div>
-
-                        <!-- Пустое состояние -->
-                        <div th:unless="${setting != null and !setting.empty}" class="empty-logo">
-                            <i class="fa fa-image"></i>
-                            <h4>Нет логотипа</h4>
-                            <p>Загрузите логотип для вашего сайта</p>
                         </div>
                     </div>
                 </div>
