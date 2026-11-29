@@ -2,12 +2,16 @@ package ru.tattoo.maxsim.controller.admin;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ui.ExtendedModelMap;
+import ru.tattoo.maxsim.model.BackupSettings;
+import ru.tattoo.maxsim.model.DTO.DiskItem;
 import ru.tattoo.maxsim.service.BackupJobService;
 import ru.tattoo.maxsim.service.BackupRunRegistry;
 import ru.tattoo.maxsim.service.BackupSettingsService;
 import ru.tattoo.maxsim.service.RestoreJobService;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,6 +29,45 @@ class BackupEndpointsTest {
     private final RestoreJobService restoreJobService = mock(RestoreJobService.class);
     private final BackupSettingsController controller =
         new BackupSettingsController(settingsService, jobService, restoreJobService);
+
+    @Test
+    void fragmentShouldExposeBackupSetsAndUseCorrectView() {
+        BackupSettings settings = new BackupSettings();
+        settings.setBackupDir("/tattoo-backups");
+        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.listBackups()).thenReturn(List.of(
+                item("db_2026-01-01_03-00-00.sql.gz", "file", 100),
+                item("images_2026-01-01_03-00-00.tar.gz", "file", 200)));
+
+        ExtendedModelMap model = new ExtendedModelMap();
+        String view = controller.getFragment(model);
+
+        assertThat(view).isEqualTo("fragment-admin/settings :: backup-settings");
+        assertThat(model.get("backupSets")).asList().hasSize(1);
+        assertThat(model.get("backupError")).isNull();
+    }
+
+    @Test
+    void fragmentShouldReportBackupListErrorInsteadOfSilentlyEmpty() {
+        BackupSettings settings = new BackupSettings();
+        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.listBackups()).thenThrow(new IllegalStateException("disk unavailable"));
+
+        ExtendedModelMap model = new ExtendedModelMap();
+        String view = controller.getFragment(model);
+
+        assertThat(view).isEqualTo("fragment-admin/settings :: backup-settings");
+        assertThat(model.get("backupSets")).asList().isEmpty();
+        assertThat((String) model.get("backupError")).contains("Не удалось получить список бэкапов");
+    }
+
+    private DiskItem item(String name, String type, long size) {
+        DiskItem item = new DiskItem();
+        item.setName(name);
+        item.setType(type);
+        item.setSize(size);
+        return item;
+    }
 
     @Test
     void createShouldStartBackup() {

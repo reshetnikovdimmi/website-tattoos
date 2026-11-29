@@ -60,7 +60,7 @@ public class BackupSettingsService {
     public BackupSettings save(BackupSettings form) {
         BackupSettings existing = getOrCreate();
 
-        existing.setBackupDir(form.getBackupDir());
+        existing.setBackupDir(normalizeDir(form.getBackupDir()));
         existing.setEnabled(form.getEnabled() != null && form.getEnabled());
 
         String rawToken = form.getYandexToken();
@@ -88,7 +88,7 @@ public class BackupSettingsService {
             return List.of();
         }
         String token = cryptoService.decrypt(settings.getYandexToken());
-        return yandexDiskService.listFiles(token, settings.getBackupDir());
+        return yandexDiskService.listFiles(token, normalizeDir(settings.getBackupDir()));
     }
 
     public void deleteBackup(String fileName) {
@@ -97,14 +97,17 @@ public class BackupSettingsService {
             throw new IllegalStateException("Токен Яндекс.Диска не задан");
         }
         String token = cryptoService.decrypt(settings.getYandexToken());
-        String fullPath = settings.getBackupDir() + "/" + fileName;
+        String fullPath = normalizeDir(settings.getBackupDir()) + "/" + fileName;
         yandexDiskService.delete(token, fullPath);
     }
 
     public String getDownloadUrl(String fileName) {
         BackupSettings settings = getOrCreate();
+        if (settings.getYandexToken() == null || settings.getYandexToken().isBlank()) {
+            throw new IllegalStateException("Токен Яндекс.Диска не задан");
+        }
         String token = cryptoService.decrypt(settings.getYandexToken());
-        String fullPath = settings.getBackupDir() + "/" + fileName;
+        String fullPath = normalizeDir(settings.getBackupDir()) + "/" + fileName;
         return yandexDiskService.getDownloadUrl(token, fullPath);
     }
 
@@ -118,6 +121,17 @@ public class BackupSettingsService {
     @Transactional
     public void markBackupFailed() {
         updateStatus("FAILED");
+    }
+
+    private String normalizeDir(String dir) {
+        String result = dir == null || dir.isBlank() ? "/tattoo-backups" : dir.trim();
+        if (!result.startsWith("/")) {
+            result = "/" + result;
+        }
+        while (result.length() > 1 && result.endsWith("/")) {
+            result = result.substring(0, result.length() - 1);
+        }
+        return result;
     }
 
     private void updateStatus(String status) {

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.controller.CRUDController;
 import ru.tattoo.maxsim.model.*;
+import ru.tattoo.maxsim.model.DTO.BackupSet;
 import ru.tattoo.maxsim.model.DTO.DiskItem;
 import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
 import ru.tattoo.maxsim.service.BackupSettingsService;
@@ -151,6 +152,11 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         model.addAttribute("mailSettings", mailSettingsService.getSettings());
         model.addAttribute("verifications", verificationService.getAll());
         model.addAttribute("backup", settingsService.getOrCreate());
-        model.addAttribute("backups", settingsService.listBackups());
+        try {
+            model.addAttribute("backupSets", BackupSet.from(settingsService.listBackups()));
+        } catch (Exception e) {
+            model.addAttribute("backupSets", List.of());
+            model.addAttribute("backupError", "Не удалось получить список бэкапов. Проверьте токен и папку на Диске.");
+        }
     }
 }

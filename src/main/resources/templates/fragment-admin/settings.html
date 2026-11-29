@@ -1490,7 +1490,7 @@
                 <div class="tab-pane fade" id="v-backup" role="tabpanel"
                      aria-labelledby="v-backup-tab" tabindex="0">
                     <div th:fragment="backup-settings" class="backup-settings">
-                        <section class="admin-section spad">
+                        <section class="admin-section spad" th:fragment="backup-settings-body">
                             <div class="container">
                                 <div class="section-title-modern text-center">
                                     <h2>Резервное копирование</h2>
@@ -1617,6 +1617,11 @@
                                             Неудачные попытки не создают файлов, а последняя успешная копия
                                             не удаляется при ротации.
                                         </small>
+
+                                        <div class="alert alert-danger"
+                                             th:if="${backupError != null and !backupError.isEmpty()}"
+                                             th:text="${backupError}">
+                                        </div>
 
                                         <!-- Сохранённые копии: дата, содержимое, действия -->
                                         <div class="backup-set-list"

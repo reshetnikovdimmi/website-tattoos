@@ -9,7 +9,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.tattoo.maxsim.model.BackupSettings;
 import ru.tattoo.maxsim.model.DTO.BackupSet;
-import ru.tattoo.maxsim.model.DTO.DiskItem;
 import ru.tattoo.maxsim.service.BackupJobService;
 import ru.tattoo.maxsim.service.BackupRunRegistry;
 import ru.tattoo.maxsim.service.BackupSettingsService;
@@ -58,21 +57,19 @@ public class BackupSettingsController {
         BackupSettings settings = settingsService.getOrCreate();
 
         model.addAttribute("backup", settings);
-        model.addAttribute("backupSets", toBackupSets(safeListBackups()));
+        model.addAttribute("backupSets", loadBackupSets(model));
         model.addAttribute("backupKeep", keepBackups);
-        return "fragment-admin :: backup-settings";
+        return "fragment-admin/settings :: backup-settings";
     }
 
     @PostMapping("/save")
-    public String save(@ModelAttribute BackupSettings form,
-                       @RequestParam(required = false) String fragment,
-                       Model model) {
+    public String save(@ModelAttribute BackupSettings form, Model model) {
         settingsService.save(form);
 
         model.addAttribute("backup", settingsService.getOrCreate());
-        model.addAttribute("backupSets", toBackupSets(safeListBackups()));
+        model.addAttribute("backupSets", loadBackupSets(model));
         model.addAttribute("backupKeep", keepBackups);
-        return "fragment-admin :: backup-settings";
+        return "fragment-admin/settings :: backup-settings-body";
     }
 
     @PostMapping("/test")
@@ -96,10 +93,6 @@ public class BackupSettingsController {
         return ResponseEntity.ok(result);
     }
 
-    /**
-     * Запускает бэкап в фоне и сразу отвечает: дамп + архив + загрузка могут идти минутами,
-     * а держать HTTP-запрос всё это время нельзя (таймауты прокси).
-     */
     /**
      * Запускает бэкап в фоне и сразу отвечает JSON.
      * Статус выполнения потом читается через {@link #status()}.
@@ -232,15 +225,13 @@ public class BackupSettingsController {
         return ResponseEntity.ok(result);
     }
 
-    private List<BackupSet> toBackupSets(List<DiskItem> files) {
-        return BackupSet.from(files);
-    }
-
-    private List<DiskItem> safeListBackups() {
+    private List<BackupSet> loadBackupSets(Model model) {
         try {
-            return settingsService.listBackups();
+            return BackupSet.from(settingsService.listBackups());
         } catch (Exception e) {
             log.warn("Не удалось получить список бэкапов: {}", e.getMessage());
+            model.addAttribute("backupError",
+                    "Не удалось получить список бэкапов. Проверьте токен и папку на Диске.");
             return List.of();
         }
     }

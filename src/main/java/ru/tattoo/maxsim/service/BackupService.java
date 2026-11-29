@@ -240,19 +240,19 @@ public class BackupService {
             "--default-character-set=utf8mb4",
             database));
 
+        Path errorFile = targetGz.resolveSibling("db.err");
         ProcessBuilder builder = new ProcessBuilder(command);
         // stdout процесса (то есть сам SQL-дамп) сразу пишем в файл.
         builder.redirectOutput(plainDump.toFile());
-        // stderr оставляем отдельно — по нему поймём причину ошибки.
-        builder.redirectErrorStream(false);
+        // stderr тоже пишем в файл: readAllBytes() из pipe блокируется до завершения
+        // процесса и делает timeout ниже бессмысленным.
+        builder.redirectError(errorFile.toFile());
         if (password != null && !password.isBlank()) {
             builder.environment().put("MYSQL_PWD", password);
         }
 
         try {
             Process process = builder.start();
-            // readAllBytes() на stderr блокируется, пока процесс не закроет поток (то есть завершится).
-            String stderr = new String(process.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
 
             // waitFor с таймаутом: если mysqldump «завис», убиваем его, а не ждём вечно.
             if (!process.waitFor(dumpTimeoutMinutes, TimeUnit.MINUTES)) {
@@ -260,6 +260,10 @@ public class BackupService {
                 throw new BackupException(
                     "mysqldump не завершился за " + dumpTimeoutMinutes + " мин");
             }
+
+            String stderr = Files.exists(errorFile)
+                ? Files.readString(errorFile, StandardCharsets.UTF_8)
+                : "";
             // Ненулевой код возврата = программа завершилась с ошибкой.
             if (process.exitValue() != 0) {
                 // Частая проблема MySQL 8: MariaDB-клиент не умеет caching_sha2_password.
@@ -288,6 +292,7 @@ public class BackupService {
             throw new BackupException("Дамп БД прерван", e);
         } finally {
             deleteQuietly(plainDump);
+            deleteQuietly(errorFile);
         }
     }
 
