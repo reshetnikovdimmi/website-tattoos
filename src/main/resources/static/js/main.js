@@ -34,10 +34,11 @@ $(window).on('load', function() {
 $(document).ready(function() {
     console.log('🚀 Activitar - инициализация');
 
-    // Admin settings tabs: фрагмент загружается через AJAX, поэтому обработчик делегированный.
+    // Боковые вкладки админки (настройки, блог, отзывы, главная) загружаются через AJAX.
+    // Обработчик делегированный, потому что фрагменты появляются позже main.js.
     $(document)
-        .off('click.adminSettingsTab', '#tabOption [data-toggle="pill"]')
-        .on('click.adminSettingsTab', '#tabOption [data-toggle="pill"]', function(e) {
+        .off('click.adminTabs', '.nav-pills [data-toggle="pill"]')
+        .on('click.adminTabs', '.nav-pills [data-toggle="pill"]', function(e) {
             e.preventDefault();
             $(this).tab('show');
         });
