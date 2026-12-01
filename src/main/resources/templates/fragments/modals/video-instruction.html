@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Инструкция: как получить ссылку для встраивания видео -->
+<div th:fragment="video-instruction">
+    <div class="modal fade video-instruction-modal" id="videoInstructionModal" tabindex="-1"
+         role="dialog" aria-labelledby="videoInstructionTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoInstructionTitle">
+                        <i class="fa fa-question-circle"></i>
+                        Как получить ссылку для встраивания
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body video-instruction">
+                    <p class="video-instruction__lead">
+                        Нужна ссылка из атрибута <code>src</code> iframe-кода, а не обычная ссылка
+                        на страницу с видео.
+                    </p>
+
+                    <ul class="nav nav-pills video-instruction__tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" id="video-instruction-vk-tab"
+                               data-toggle="tab" href="#video-instruction-vk" role="tab"
+                               aria-controls="video-instruction-vk" aria-selected="true">
+                                <i class="fa fa-vk"></i> ВКонтакте
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="video-instruction-youtube-tab"
+                               data-toggle="tab" href="#video-instruction-youtube" role="tab"
+                               aria-controls="video-instruction-youtube" aria-selected="false">
+                                <i class="fa fa-youtube-play"></i> YouTube
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="video-instruction-rutube-tab"
+                               data-toggle="tab" href="#video-instruction-rutube" role="tab"
+                               aria-controls="video-instruction-rutube" aria-selected="false">
+                                <i class="fa fa-play"></i> Rutube
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content video-instruction__content">
+                        <div class="tab-pane fade show active" id="video-instruction-vk"
+                             role="tabpanel" aria-labelledby="video-instruction-vk-tab">
+                            <ol>
+                                <li>Откройте страницу видео во <strong>ВКонтакте</strong>.</li>
+                                <li>Нажмите <strong>«Поделиться»</strong> под видео.</li>
+                                <li>Выберите <strong>«Встроить код»</strong> / <strong>«Embed»</strong>.</li>
+                                <li>Скопируйте значение атрибута <code>src</code> из тега
+                                    <code>iframe</code>.
+                                </li>
+                                <li>Вставьте ссылку в поле «Ссылка для встраивания».</li>
+                            </ol>
+                            <div class="video-instruction__example">
+                                <span>Пример:</span>
+                                <code>https://vk.com/video_ext.php?oid=-174808662&amp;id=456239081&amp;hash=b2f7acf9981a0447</code>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="video-instruction-youtube"
+                             role="tabpanel" aria-labelledby="video-instruction-youtube-tab">
+                            <ol>
+                                <li>Откройте видео на <strong>YouTube</strong>.</li>
+                                <li>Нажмите <strong>«Поделиться»</strong>.</li>
+                                <li>Выберите <strong>«Встроить»</strong> / <strong>«Embed»</strong>.</li>
+                                <li>Скопируйте значение атрибута <code>src</code> из iframe-кода.</li>
+                                <li>Вставьте ссылку в поле «Ссылка для встраивания».</li>
+                            </ol>
+                            <div class="video-instruction__example">
+                                <span>Пример:</span>
+                                <code>https://www.youtube.com/embed/dQw4w9WgXcQ</code>
+                            </div>
+                            <p class="video-instruction__note">
+                                <i class="fa fa-info-circle"></i>
+                                Можно добавить параметры <code>?autoplay=1&amp;rel=0</code>.
+                            </p>
+                        </div>
+
+                        <div class="tab-pane fade" id="video-instruction-rutube"
+                             role="tabpanel" aria-labelledby="video-instruction-rutube-tab">
+                            <ol>
+                                <li>Откройте видео на <strong>Rutube</strong>.</li>
+                                <li>Нажмите <strong>«Поделиться»</strong>.</li>
+                                <li>Выберите <strong>«Встроить»</strong> или скопируйте ссылку
+                                    из iframe.
+                                </li>
+                                <li>Вставьте ссылку в поле «Ссылка для встраивания».</li>
+                            </ol>
+                            <div class="video-instruction__example">
+                                <span>Пример:</span>
+                                <code>https://rutube.ru/embed/1234567890</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

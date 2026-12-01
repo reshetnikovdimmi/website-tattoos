@@ -408,3 +408,154 @@ body.modal-open {
         height: 150px;
     }
 }
+
+/* ============================================================
+   VIDEO INSTRUCTION MODAL
+   ============================================================ */
+.video-instruction-modal .modal-content {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: #1b1b1b;
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.video-instruction-modal .modal-header,
+.video-instruction-modal .modal-footer {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.video-instruction-modal .modal-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.video-instruction-modal .modal-title i {
+    margin-right: 7px;
+    color: var(--color-primary);
+}
+
+.video-instruction-modal .close {
+    color: #fff;
+    opacity: 0.7;
+    text-shadow: none;
+}
+
+.video-instruction-modal .close:hover {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+.video-instruction {
+    color: #b8b8c4;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.video-instruction__lead {
+    margin: 0 0 18px;
+    color: #d0d0d8;
+}
+
+.video-instruction__lead code,
+.video-instruction code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffc107;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.video-instruction__tabs {
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.video-instruction__tabs .nav-link {
+    padding: 7px 16px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    color: #8f8fa8;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 12px;
+}
+
+.video-instruction__tabs .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.video-instruction__tabs .nav-link.active {
+    border-color: rgba(228, 56, 28, 0.65);
+    color: #fff;
+    background: rgba(228, 56, 28, 0.22);
+}
+
+.video-instruction__tabs .nav-link i {
+    margin-right: 5px;
+}
+
+.video-instruction__content ol {
+    padding-left: 20px;
+    margin: 0 0 14px;
+}
+
+.video-instruction__content li {
+    margin-bottom: 7px;
+}
+
+.video-instruction__content li strong {
+    color: #fff;
+}
+
+.video-instruction__example {
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.video-instruction__example span {
+    display: block;
+    margin-bottom: 5px;
+    color: #77778a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.video-instruction__example code {
+    display: block;
+}
+
+.video-instruction__note {
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border-left: 2px solid #ffc107;
+    border-radius: 4px;
+    background: rgba(255, 193, 7, 0.05);
+    color: #9a9a9a;
+    font-size: 12px;
+}
+
+.video-instruction__note i {
+    margin-right: 5px;
+    color: #ffc107;
+}
+
+@media (max-width: 767px) {
+    .video-instruction-modal .modal-body {
+        padding: 16px;
+    }
+
+    .video-instruction__tabs .nav-link {
+        padding: 6px 12px;
+    }
+}

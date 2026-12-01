@@ -1129,273 +1129,152 @@
                                 </div>
                                 <div class="video-import">
                                     <div th:fragment="video-import">
-
-                                        <!-- ============================================================ -->
-                                        <!-- ФОРМА ДОБАВЛЕНИЯ НОВОГО ВИДЕО                             -->
-                                        <!-- ============================================================ -->
-
-                                        <div class="admin-card">
-                                            <div class="admin-card-header">
-                                                <i class="fa fa-plus-circle"></i>
-                                                <h4>Добавить новое видео</h4>
+                                        <div class="video-admin">
+                                            <div class="video-admin__intro">
+                                                <span class="video-admin__eyebrow">Видео-контент</span>
+                                                <h3>Добавить новое видео</h3>
+                                                <p>Загрузите обложку и вставьте ссылку для встраивания.</p>
                                             </div>
-                                            <div class="admin-card-body">
-                                                <form method="post" action="/admin/videos/image-import"
-                                                      onsubmit="submitForm(event)"
-                                                      data-fragment-name="video-import"
-                                                      data-container-selector=".video-import"
-                                                      class="app-form app-form--media video-form"
 
-                                                      th:object="${videos}" enctype="multipart/form-data">
+                                            <form method="post" action="/admin/videos/image-import"
+                                                  onsubmit="submitForm(event)"
+                                                  data-fragment-name="video-import"
+                                                  data-container-selector=".video-import"
+                                                  th:object="${videos}"
+                                                  enctype="multipart/form-data"
+                                                  class="app-form app-form--media video-admin-form">
 
-                                                    <div class="admin-form-grid">
-                                                        <!-- Левая колонка - загрузка превью -->
-                                                        <div class="admin-upload-col">
-                                                            <div class="admin-upload-area"
-                                                                 onclick="document.getElementById('video-preview-file').click()">
-                                                                <img class="preview-image" id="video-preview"
-                                                                     src="/img/avatar.jpg" alt="Preview">
-                                                                <div class="upload-overlay">
-                                                                    <i class="fa fa-cloud-upload"></i>
-                                                                    <span>Выбрать обложку</span>
-                                                                </div>
-                                                                <input type="file" name="file" id="video-preview-file"
-                                                                       accept="image/*"
-                                                                       onchange="loadImage(this, document.getElementById('video-preview'))">
-                                                            </div>
-                                                            <p class="upload-hint">
-                                                                <i class="fa fa-info-circle"></i>
-                                                                Рекомендуемый размер: 320x180px (16:9)
-                                                            </p>
-                                                            <!-- ===== ИНСТРУКЦИЯ ===== -->
-                                                            <div class="video-url-instruction">
-                                                                <button type="button" class="instruction-toggle"
-                                                                        onclick="toggleInstruction(this)">
-                                                                    <i class="fa fa-question-circle"></i>
-                                                                    Как получить ссылку для встраивания?
-                                                                </button>
-                                                                <div class="instruction-content" style="display: none;">
-                                                                    <div class="instruction-tabs">
-                                                                        <button type="button" class="tab-btn active"
-                                                                                data-tab="vk"
-                                                                                onclick="switchInstructionTab(this, 'vk')">
-                                                                            <i class="fa fa-vk"></i> ВКонтакте
-                                                                        </button>
-                                                                        <button type="button" class="tab-btn"
-                                                                                data-tab="youtube"
-                                                                                onclick="switchInstructionTab(this, 'youtube')">
-                                                                            <i class="fa fa-youtube-play"></i> YouTube
-                                                                        </button>
-                                                                        <button type="button" class="tab-btn"
-                                                                                data-tab="rutube"
-                                                                                onclick="switchInstructionTab(this, 'rutube')">
-                                                                            <i class="fa fa-play"></i> Rutube
-                                                                        </button>
-                                                                    </div>
-
-                                                                    <!-- Инструкция для VK -->
-                                                                    <div class="tab-content active" id="instruction-vk">
-                                                                        <ol>
-                                                                            <li>Зайдите на страницу видео во <strong>ВКонтакте</strong>
-                                                                            </li>
-                                                                            <li>Нажмите на кнопку
-                                                                                <strong>«Поделиться»</strong> (стрелка
-                                                                                вправо)
-                                                                            </li>
-                                                                            <li>Выберите <strong>«Встроить код»</strong>
-                                                                                или
-                                                                                <strong>«Embed»</strong></li>
-                                                                            <li>Скопируйте ссылку из атрибута
-                                                                                <code>src</code> тега
-                                                                                <code>iframe</code>
-                                                                            </li>
-                                                                            <li>Вставьте ссылку в поле выше</li>
-                                                                        </ol>
-                                                                        <div class="instruction-example">
-                                                                            <p><strong>Пример ссылки:</strong></p>
-                                                                            <code>https://vk.com/video_ext.php?oid=-174808662&id=456239081&hash=b2f7acf9981a0447</code>
-                                                                        </div>
-                                                                        <div class="instruction-screenshot">
-                                                                            <img src="/img/vk-instruction.png"
-                                                                                 alt="Инструкция VK"
-                                                                                 onerror="this.style.display='none'">
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <!-- Инструкция для YouTube -->
-                                                                    <div class="tab-content" id="instruction-youtube"
-                                                                         style="display: none;">
-                                                                        <ol>
-                                                                            <li>Зайдите на страницу видео на
-                                                                                <strong>YouTube</strong></li>
-                                                                            <li>Нажмите на кнопку
-                                                                                <strong>«Поделиться»</strong> (стрелка
-                                                                                вправо)
-                                                                            </li>
-                                                                            <li>Выберите <strong>«Встроить»</strong> или
-                                                                                <strong>«Embed»</strong></li>
-                                                                            <li>Скопируйте ссылку из атрибута
-                                                                                <code>src</code> тега
-                                                                                <code>iframe</code>
-                                                                            </li>
-                                                                            <li>Вставьте ссылку в поле выше</li>
-                                                                        </ol>
-                                                                        <div class="instruction-example">
-                                                                            <p><strong>Пример ссылки:</strong></p>
-                                                                            <code>https://www.youtube.com/embed/dQw4w9WgXcQ</code>
-                                                                        </div>
-                                                                        <div class="instruction-note">
-                                                                            <i class="fa fa-info-circle"></i>
-                                                                            Можно добавить параметры: <code>?autoplay=1&rel=0</code>
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <!-- Инструкция для Rutube -->
-                                                                    <div class="tab-content" id="instruction-rutube"
-                                                                         style="display: none;">
-                                                                        <ol>
-                                                                            <li>Зайдите на страницу видео на
-                                                                                <strong>Rutube</strong></li>
-                                                                            <li>Нажмите на кнопку
-                                                                                <strong>«Поделиться»</strong></li>
-                                                                            <li>Выберите <strong>«Встроить»</strong> или
-                                                                                скопируйте ссылку
-                                                                            </li>
-                                                                            <li>Вставьте ссылку в поле выше</li>
-                                                                        </ol>
-                                                                        <div class="instruction-example">
-                                                                            <p><strong>Пример ссылки:</strong></p>
-                                                                            <code>https://rutube.ru/embed/1234567890</code>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <!-- Правая колонка - поля формы -->
-                                                        <div class="admin-form-col">
-                                                            <div class="admin-form-group">
-                                                                <label class="admin-label">
-                                                                    <i class="fa fa-header"></i>
-                                                                    Название видео
-                                                                </label>
-                                                                <input type="text" class="admin-textarea" name="title"
-
-                                                                       placeholder="Например: Тату-процесс"
-                                                                       required>
-                                                            </div>
-
-                                                            <div class="admin-form-group">
-                                                                <label class="admin-label">
-                                                                    <i class="fa fa-align-left"></i>
-                                                                    Описание
-                                                                </label>
-                                                                <textarea class="admin-textarea" name="description"
-
-                                                                          placeholder="Краткое описание видео..."
-                                                                          rows="2"></textarea>
-                                                            </div>
-
-                                                            <div class="admin-form-group">
-                                                                <label class="admin-label">
-                                                                    <i class="fa fa-link"></i>
-                                                                    Ссылка на видео (VK, YouTube)
-                                                                </label>
-                                                                <input type="url" class="admin-textarea" name="videoUrl"
-
-                                                                       placeholder="https://vk.com/video_ext.php?oid=...&id=..."
-                                                                       required>
-                                                                <small class="form-hint">
-                                                                    Используйте ссылку для встраивания (iframe)
-                                                                </small>
-                                                            </div>
-
-                                                            <button type="submit" class="admin-btn">
-                                                                <i class="fa fa-save"></i> Добавить видео
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                        <!-- ============================================================ -->
-                                        <!-- СПИСОК ВИДЕО                                               -->
-                                        <!-- ============================================================ -->
-
-                                        <div class="admin-card" th:each="current : ${home}">
-                                            <div class="admin-card-header">
-                                                <i class="fa fa-list"></i>
-                                                <h4>Список видео</h4>
-                                                <span class="badge-count"
-                                                      th:text="${current.videos != null ? #lists.size(current.videos) : 0}"></span>
-                                            </div>
-                                            <div class="modern-card-body">
-
-                                                <!-- ЕСТЬ ВИДЕО -->
-                                                <div th:if="${current.videos != null and !current.videos.isEmpty()}">
-                                                    <div class="video-items-grid">
-                                                        <div th:each="video : ${current.videos}"
-                                                             class="video-item-card">
-                                                            <!-- Превью -->
-                                                            <div class="video-item-preview">
-                                                                <img th:src="${video.previewImage != null ? '/images/' + video.previewImage : '/img/avatar.jpg'}"
-                                                                     th:alt="${video.title}">
-                                                                <div class="video-item-play">
-                                                                    <i class="fa fa-play"></i>
-                                                                </div>
-                                                                <span class="video-item-status"
-                                                                      th:classappend="${video.isActive} ? 'status-active' : 'status-inactive'">
-                                                        <i th:if="${video.isActive}" class="fa fa-check-circle"></i>
-                                                        <i th:unless="${video.isActive}" class="fa fa-minus-circle"></i>
-                                                    </span>
-                                                            </div>
-
-                                                            <!-- Информация -->
-                                                            <div class="video-item-info">
-                                                                <div class="video-item-header">
-                                                                    <h5 th:text="${video.title}">Название видео</h5>
-                                                                    <span class="video-item-order"
-                                                                          th:text="'#' + ${video.displayOrder}">#0</span>
-                                                                </div>
-                                                                <p class="video-item-desc"
-                                                                   th:text="${video.description}">
-                                                                    Описание</p>
-                                                                <div class="video-item-meta">
-                                                        <span class="video-item-url">
-                                                            <i class="fa fa-link"></i>
-                                                            <a th:href="${video.videoUrl}" target="_blank"
-                                                               th:text="${#strings.abbreviate(video.videoUrl, 30)}">Ссылка</a>
+                                                <div class="video-admin-form__preview">
+                                                    <label class="video-admin-upload" for="video-preview-file">
+                                                        <img class="preview-image" id="video-preview"
+                                                             src="/img/avatar.jpg" alt="Обложка видео">
+                                                        <span class="video-admin-upload__overlay">
+                                                            <i class="fa fa-cloud-upload"></i>
+                                                            <span>Выбрать обложку</span>
                                                         </span>
-                                                                    <span class="video-item-date"
-                                                                          th:text="${#temporals.format(video.createdAt, 'dd.MM.yyyy')}">Дата</span>
-                                                                </div>
-                                                            </div>
-
-                                                            <!-- Действия -->
-                                                            <div class="video-item-actions">
-                                                                <button class="action-btn delete-btn"
-                                                                        th:id="${video.id}"
-                                                                        data-fragment-name="video-import"
-                                                                        data-container-selector=".video-import"
-                                                                        data-deletion-url="/admin/videos/delete-section"
-                                                                        onclick="deleteImage(this)"
-                                                                        data-method="POST"
-                                                                        title="Удалить">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                    </label>
+                                                    <input type="file" name="file" id="video-preview-file"
+                                                           class="video-admin__file"
+                                                           data-preview-target="#video-preview"
+                                                           accept="image/*">
+                                                    <p class="video-admin-form__hint">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        Рекомендуемый размер: 320×180 px (16:9)
+                                                    </p>
                                                 </div>
 
-                                                <!-- НЕТ ВИДЕО -->
-                                                <div th:if="${current.videos == null or current.videos.isEmpty()}"
-                                                     class="empty-state-modern">
+                                                <div class="video-admin-form__fields">
+                                                    <div class="video-admin-field">
+                                                        <label class="video-admin-field__label" for="video-title">
+                                                            Название видео
+                                                        </label>
+                                                        <input type="text" id="video-title"
+                                                               class="video-admin-input" name="title"
+                                                               placeholder="Например: Тату-процесс" required>
+                                                    </div>
+
+                                                    <div class="video-admin-field">
+                                                        <label class="video-admin-field__label" for="video-description">
+                                                            Описание
+                                                        </label>
+                                                        <textarea id="video-description"
+                                                                  class="video-admin-input video-admin-input--textarea"
+                                                                  name="description" rows="2"
+                                                                  placeholder="Краткое описание видео..."></textarea>
+                                                    </div>
+
+                                                    <div class="video-admin-field">
+                                                        <div class="video-admin-field__row">
+                                                            <label class="video-admin-field__label" for="video-url">
+                                                                Ссылка для встраивания
+                                                            </label>
+                                                            <button type="button"
+                                                                    class="video-admin-help-btn"
+                                                                    data-toggle="modal"
+                                                                    data-target="#videoInstructionModal">
+                                                                <i class="fa fa-question-circle"></i>
+                                                                Как получить ссылку?
+                                                            </button>
+                                                        </div>
+                                                        <input type="url" id="video-url"
+                                                               class="video-admin-input" name="videoUrl"
+                                                               placeholder="https://vk.com/video_ext.php?oid=...&id=..."
+                                                               required>
+                                                        <small class="video-admin-field__hint">
+                                                            Нужна ссылка из iframe, а не ссылка на страницу видео.
+                                                        </small>
+                                                    </div>
+
+                                                    <button type="submit" class="admin-btn video-admin-submit">
+                                                        <i class="fa fa-save"></i> Добавить видео
+                                                    </button>
+                                                </div>
+                                            </form>
+
+                                            <div class="video-admin__list-head" th:each="current : ${home}">
+                                                <div>
+                                                    <span class="video-admin__eyebrow">Управление</span>
+                                                    <h3>Список видео</h3>
+                                                </div>
+                                                <span class="badge-count"
+                                                      th:text="${current.videos != null ? #lists.size(current.videos) : 0}">0</span>
+                                            </div>
+
+                                            <div th:each="current : ${home}">
+                                                <div class="video-admin-list"
+                                                     th:if="${current.videos != null and !current.videos.isEmpty()}">
+                                                    <article class="video-admin-card"
+                                                             th:each="video : ${current.videos}">
+                                                        <div class="video-admin-card__preview">
+                                                            <img th:src="${video.previewImage != null ? '/images/' + video.previewImage : '/img/avatar.jpg'}"
+                                                                 th:alt="${video.title}" loading="lazy">
+                                                            <span class="video-admin-card__play">
+                                                                <i class="fa fa-play"></i>
+                                                            </span>
+                                                            <span class="video-admin-card__status"
+                                                                  th:classappend="${video.isActive ? 'is-active' : 'is-inactive'}">
+                                                                <i th:if="${video.isActive}" class="fa fa-check-circle"></i>
+                                                                <i th:unless="${video.isActive}" class="fa fa-minus-circle"></i>
+                                                            </span>
+                                                        </div>
+
+                                                        <div class="video-admin-card__body">
+                                                            <div class="video-admin-card__title-row">
+                                                                <h4 th:text="${video.title}">Название видео</h4>
+                                                                <span class="video-admin-card__order"
+                                                                      th:text="'#' + ${video.displayOrder}">#0</span>
+                                                            </div>
+                                                            <p class="video-admin-card__description"
+                                                               th:text="${video.description}">Описание</p>
+                                                            <div class="video-admin-card__meta">
+                                                                <a th:href="${video.videoUrl}" target="_blank"
+                                                                   rel="noopener"
+                                                                   th:text="${#strings.abbreviate(video.videoUrl, 42)}">Ссылка</a>
+                                                                <span th:text="${#temporals.format(video.createdAt, 'dd.MM.yyyy')}">Дата</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="video-admin-card__actions">
+                                                            <button class="action-btn delete-btn"
+                                                                    th:id="${video.id}"
+                                                                    data-fragment-name="video-import"
+                                                                    data-container-selector=".video-import"
+                                                                    data-deletion-url="/admin/videos/delete-section"
+                                                                    data-method="POST"
+                                                                    data-delete-item
+                                                                    title="Удалить видео">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                    </article>
+                                                </div>
+
+                                                <div class="empty-state-modern"
+                                                     th:if="${current.videos == null or current.videos.isEmpty()}">
                                                     <i class="fa fa-video-camera"></i>
                                                     <h4>Нет видео</h4>
                                                     <p>Добавьте первое видео через форму выше</p>
                                                 </div>
-
                                             </div>
                                         </div>
                                     </div>

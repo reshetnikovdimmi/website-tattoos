@@ -95,46 +95,25 @@
         });
     }
 
-    /**
-     * Показать/скрыть инструкцию для видео
-     */
-    function toggleInstruction(button) {
-        const content = button.closest('.video-url-instruction').querySelector('.instruction-content');
-        if (content.style.display === 'none' || content.style.display === '') {
-            content.style.display = 'block';
-            button.innerHTML = '<i class="fa fa-question-circle"></i> Скрыть инструкцию';
-        } else {
-            content.style.display = 'none';
-            button.innerHTML = '<i class="fa fa-question-circle"></i> Как получить ссылку для встраивания?';
-        }
-    }
-
-    /**
-     * Переключение вкладки инструкции
-     */
-    function switchInstructionTab(button, tab) {
-        const container = button.closest('.instruction-content');
-        container.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        container.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
-        const targetContent = document.getElementById('instruction-' + tab);
-        if (targetContent) targetContent.style.display = 'block';
-    }
-
     // Экспорт в глобальную область
     window.VideoModule = {
         initVideoCarousel: initVideoCarousel,
         reinitVideoCarousel: reinitVideoCarousel,
-        initVideoModal: initVideoModal,
-        toggleInstruction: toggleInstruction,
-        switchInstructionTab: switchInstructionTab
+        initVideoModal: initVideoModal
     };
 
     // Глобальные функции для HTML onclick
     window.initVideoCarousel = initVideoCarousel;
     window.reinitVideoCarousel = reinitVideoCarousel;
-    window.toggleInstruction = toggleInstruction;
-    window.switchInstructionTab = switchInstructionTab;
+
+    // Превью обложки в админке: разметка использует data-атрибуты, без inline onchange.
+    $(document).on('change', '.video-admin__file', function () {
+        const targetSelector = this.dataset.previewTarget;
+        const target = targetSelector ? document.querySelector(targetSelector) : null;
+        if (target && typeof window.loadImage === 'function') {
+            window.loadImage(this, target);
+        }
+    });
 })(window);
 
 // Инициализация видео модалки при document.ready
