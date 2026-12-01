@@ -48,12 +48,84 @@
 }
 
 /* ------------------------------
-   Сетка видео
+   Карусель видео
+   Пока JS не инициализировал Owl, показываем сетку как fallback.
 ------------------------------ */
-.video-grid {
+.video-carousel:not(.owl-loaded) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
+}
+
+.video-carousel .owl-stage-outer {
+    overflow: hidden;
+}
+
+.video-carousel .owl-nav {
+    position: absolute;
+    top: 42%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.video-carousel .owl-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.88);
+    color: #fff;
+    font-size: 18px;
+    pointer-events: all;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.video-carousel .owl-nav button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.video-carousel .owl-nav .owl-prev {
+    margin-left: -8px;
+}
+
+.video-carousel .owl-nav .owl-next {
+    margin-right: -8px;
+}
+
+.video-carousel .owl-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.video-carousel .owl-dots .owl-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.23);
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.video-carousel .owl-dots .owl-dot.active {
+    width: 28px;
+    border-radius: 5px;
+    background: var(--color-primary);
+}
+
+.video-carousel .owl-dots .owl-dot:hover {
+    background: rgba(228, 56, 28, 0.6);
 }
 
 .video-card {
@@ -242,7 +314,7 @@
    Адаптив
 ------------------------------ */
 @media (max-width: 991px) {
-    .video-grid {
+    .video-carousel:not(.owl-loaded) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -252,7 +324,7 @@
         padding: 65px 0;
     }
 
-    .video-grid {
+    .video-carousel:not(.owl-loaded) {
         grid-template-columns: minmax(0, 1fr);
     }
 }

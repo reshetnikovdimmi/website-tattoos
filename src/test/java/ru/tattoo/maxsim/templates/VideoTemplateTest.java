@@ -40,7 +40,7 @@ class VideoTemplateTest {
     @Test
     void publicVideoSectionRendersCards() {
         String html = process("test/public-video-wrapper", "carousel");
-        assertThat(html).contains("video-heading", "video-grid", "video-card",
+        assertThat(html).contains("video-heading", "video-carousel", "owl-carousel", "video-card",
                 "data-video-url=\"https://vk.com/video_ext.php?oid=1\"",
                 "Первый ролик");
     }

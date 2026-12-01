@@ -10,7 +10,7 @@
             </div>
 
             <div th:each="current : ${carousel}">
-                <div class="video-grid"
+                <div class="video-carousel owl-carousel"
                      th:if="${current.videos != null and !current.videos.isEmpty()}">
                     <article class="video-card" th:each="video : ${current.videos}"
                              th:data-video-url="${video.videoUrl}"
