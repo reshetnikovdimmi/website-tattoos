@@ -36,7 +36,7 @@
 @import 'pages/feature.css';
 @import 'pages/about.css';
 @import 'pages/classes.css';
-@import 'pages/price.css';
+@import 'pages/price.css?v=1';
 @import 'pages/chooseus.css';
 @import 'pages/video.css';
 @import 'pages/admin-video.css';

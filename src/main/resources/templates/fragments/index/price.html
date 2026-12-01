@@ -1,31 +1,45 @@
 <!DOCTYPE html>
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="price">
     <!-- Price Plan Section Begin -->
-    <section class="price-section spad set-bg" th:each="current: ${carousel}" data-setbg="img/price-bg.jpg">
+    <section class="price-section spad set-bg" th:each="current : ${carousel}"
+             data-setbg="img/price-bg.jpg">
         <div class="container">
-            <div class="row" th:each="currents : ${current.price}" th:if="${currents.categoryTitle}">
-                <div class="col-lg-12">
-                    <div class="section-title">
-                        <h2 th:text="${currents.price}"></h2>
-                        <p class="short-details" th:text="${currents.description}"></p>
-                    </div>
-                </div>
+
+            <div class="price-heading" th:each="currents : ${current.price}"
+                 th:if="${currents.categoryTitle}">
+                <span class="price-heading__eyebrow">Стоимость услуг</span>
+                <h2 th:text="${currents.price}">Тарифы</h2>
+                <p th:text="${currents.description}">Выберите подходящий формат работы</p>
             </div>
-            <div class="row">
-                <div class="col-lg-4" th:each="currents : ${current.price}" th:unless="${currents.categoryTitle}">
-                    <div class="single-price-plan">
-                        <h4 th:text="${currents.planName}"></h4>
-                        <div class="price-plan">
-                            <h2 th:text="${currents.price}"></h2>
-                            <p class="short-details" th:text="${currents.description}"></p>
-                        </div>
-                        <ul>
-                            <li th:text="${currents.feature1}"></li>
-                            <li th:text="${currents.feature2}"></li>
-                        </ul>
-                        <a href="/contact" class="primary-btn price-btn">Начать</a>
+
+            <div class="price-grid">
+                <article class="price-card" th:each="currents, stat : ${current.price}"
+                         th:unless="${currents.categoryTitle}">
+                    <div class="price-card__top">
+                        <span class="price-card__index"
+                              th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+                        <h3 th:text="${currents.planName}">Тариф</h3>
                     </div>
-                </div>
+
+                    <div class="price-card__amount">
+                        <span th:text="${currents.price}">от 1000 ₽</span>
+                    </div>
+
+                    <p class="price-card__description" th:text="${currents.description}">
+                        Описание тарифа
+                    </p>
+
+                    <ul class="price-card__features">
+                        <li th:if="${currents.feature1 != null and !currents.feature1.isEmpty()}"
+                            th:text="${currents.feature1}">Индивидуальность</li>
+                        <li th:if="${currents.feature2 != null and !currents.feature2.isEmpty()}"
+                            th:text="${currents.feature2}">Эксклюзивность</li>
+                    </ul>
+
+                    <a href="/contact" class="price-card__cta">
+                        Выбрать тариф <i class="fa fa-arrow-right"></i>
+                    </a>
+                </article>
             </div>
         </div>
     </section>
