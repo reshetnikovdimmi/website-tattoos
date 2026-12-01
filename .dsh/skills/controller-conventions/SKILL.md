@@ -37,6 +37,30 @@ Helper methods may be private.
 - Frontend inserts only the expected fragment into `data-target`.
 - Never insert a full page into a modal/container.
 
+## Admin sidebar tabs
+
+Admin sidebar tabs are anchors, not buttons:
+
+```html
+<a class="nav-link" data-toggle="pill" href="#v-pills-users">Пользователи</a>
+```
+
+Fragments are loaded by `updateAdminFragment`, so bind a delegated handler, never
+`#tabOption button` and never a direct handler that disappears with the fragment.
+
+```js
+$(document)
+    .off('click.adminTabs', '.nav-pills [data-toggle="pill"]')
+    .on('click.adminTabs', '.nav-pills [data-toggle="pill"]', function (e) {
+        e.preventDefault();
+        $(this).tab('show');
+    });
+```
+
+Covers settings (`#tabOption`), home (`#v-home-tab`), blog (`#v-pills-tab`) and
+reviews (`#tabReviews`). The top admin nav (`nav-pills-dark`, `data-toggle="tab"`) is
+not affected.
+
 ## Verification
 
 ```bash

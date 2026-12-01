@@ -87,6 +87,36 @@ Spring выбирает более специфичный mapping с `params`.
 - `admin.js`: tabs → `/admin/{section}` → фрагмент.
 - Никакой AJAX не вставляет полную страницу в контейнер.
 
+### Боковые вкладки админки
+
+Боковые вкладки (`Пользователи`, `Контакты`, `Logo`, вкладки главной, блога и отзывов) —
+это `<a>` с `data-toggle="pill"`, а не `<button>`. Фрагменты админки загружаются через
+`updateAdminFragment`, поэтому обработчик должен быть **делегированным** и не привязываться
+к конкретному id. Селектор `#tabOption button` — запрещён.
+
+Единый контракт в `main.js`:
+
+```js
+$(document)
+    .off('click.adminTabs', '.nav-pills [data-toggle="pill"]')
+    .on('click.adminTabs', '.nav-pills [data-toggle="pill"]', function (e) {
+        e.preventDefault();
+        $(this).tab('show');
+    });
+```
+
+Покрываемые контейнеры:
+
+| Раздел | id навигации |
+|---|---|
+| Настройки | `#tabOption` |
+| Главная | `#v-home-tab` |
+| Блог | `#v-pills-tab` |
+| Отзывы | `#tabReviews` |
+
+Верхнее меню админки (`nav-pills-dark`, `data-toggle="tab"`, `updateAdminFragment`) этим
+обработчиком не затрагивается.
+
 ## 5. Проверки
 
 ```bash
