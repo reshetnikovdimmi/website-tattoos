@@ -117,6 +117,25 @@ $(document)
 Верхнее меню админки (`nav-pills-dark`, `data-toggle="tab"`, `updateAdminFragment`) этим
 обработчиком не затрагивается.
 
+### Контейнер AJAX-раздела админки
+
+Верхний контейнер в `admin.html` имеет уникальный id:
+
+```html
+<div class="tab-content" id="adminTabContent">
+```
+
+`admin.js` обязан обновлять только его:
+
+```js
+$(ADMIN_TAB_CONTENT).html(data); // '#adminTabContent'
+```
+
+Селектор `$(".tab-content").html(data)` запрещён: внутри фрагментов (главная, настройки,
+отзывы) есть собственные `.tab-content`, поэтому широкий селектор заменяет и вложенные
+контейнеры, создаёт дубли `id` и ломает боковые вкладки. После AJAX-загрузки в DOM должен
+оставаться ровно один экземпляр каждого id (`#tabOption`, `#v-pills-contact` и т.д.).
+
 ## 5. Проверки
 
 ```bash

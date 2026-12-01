@@ -61,6 +61,17 @@ Covers settings (`#tabOption`), home (`#v-home-tab`), blog (`#v-pills-tab`) and
 reviews (`#tabReviews`). The top admin nav (`nav-pills-dark`, `data-toggle="tab"`) is
 not affected.
 
+`admin.html` owns the unique AJAX container `#adminTabContent`. `admin.js` must update
+only that element:
+
+```js
+$('#adminTabContent').html(data);
+```
+
+Never use `$('.tab-content').html(data)`: admin fragments contain nested `.tab-content`
+blocks, so the broad selector clones whole fragments, duplicates ids such as
+`#tabOption` / `#v-pills-contact`, and makes sidebar clicks target hidden duplicates.
+
 ## Verification
 
 ```bash

@@ -130,7 +130,7 @@
         </ul>
         <!-- End nav tabs -->
         <!-- Tab panes -->
-        <div class="tab-content">
+        <div class="tab-content" id="adminTabContent">
             <div th:replace="~{fragment-admin/home :: home}"></div>
         </div>
     </div>
@@ -152,7 +152,7 @@
 
 <!-- Модули админки -->
 <script th:src="@{/static/js/modules/ui.js}"></script>
-<script th:src="@{/static/js/modules/admin.js}"></script>
+<script th:src="@{/static/js/modules/admin.js(v=2)}"></script>
 <script th:src="@{/static/js/modules/error.js}"></script>
 <script th:src="@{/static/js/modules/forms.js}"></script>
 <script th:src="@{/static/js/modules/gallery.js}"></script>

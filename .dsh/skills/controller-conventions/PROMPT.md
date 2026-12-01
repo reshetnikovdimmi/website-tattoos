@@ -21,7 +21,9 @@ Read `SPEC_CONTROLLER_CONVENTIONS.md`.
    - errors use `ErrorModal`.
 8. Admin sidebar tabs: anchors use `data-toggle="pill"`; use the delegated
    `.nav-pills [data-toggle="pill"]` handler in `main.js`; never `#tabOption button`.
-9. Tests:
+9. Admin AJAX container: update only `#adminTabContent`; never `$('.tab-content')`
+   (nested fragments duplicate ids and break sidebar tabs).
+10. Tests:
    - page request → full view;
    - fragment request → fragment view;
    - private-mapping grep is empty.

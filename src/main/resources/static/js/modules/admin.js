@@ -17,15 +17,22 @@
         });
     }
 
+    var ADMIN_TAB_CONTENT = '#adminTabContent';
+
     /**
      * Обновление фрагмента админки
      * C2 FIX: добавлена обработка ошибок
      */
     function updateAdminFragment(href) {
+        var $content = $(ADMIN_TAB_CONTENT);
+        if (!$content.length) {
+            console.error('Контейнер ' + ADMIN_TAB_CONTENT + ' не найден');
+            return;
+        }
         $.get(href, {}, function(data) {
-            $(".tab-content").html(data);
+            $content.html(data);
             if (window.CarouselModule) {
-                CarouselModule.refresh('.tab-content');
+                CarouselModule.refresh(ADMIN_TAB_CONTENT);
             }
             reinitSetBg();
         }).fail(function(xhr, status, error) {
@@ -33,7 +40,7 @@
             if (window.ErrorModal) {
                 window.ErrorModal.show(xhr, 'Не удалось загрузить раздел админки');
             } else {
-                $(".tab-content").html('<div class="alert alert-danger">Ошибка загрузки фрагмента</div>');
+                $content.html('<div class="alert alert-danger">Ошибка загрузки фрагмента</div>');
             }
         });
     }
@@ -44,7 +51,7 @@
     function reinitAfterFragmentUpdate(containerSelector) {
         setTimeout(function() {
             if (window.CarouselModule) {
-                CarouselModule.refresh('.tab-content');
+                CarouselModule.refresh(ADMIN_TAB_CONTENT);
             }
             if (containerSelector && (
                 containerSelector.includes('contact') ||
