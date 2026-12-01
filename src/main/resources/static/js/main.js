@@ -13,12 +13,6 @@ $(window).on('load', function() {
     $(".loader").fadeOut();
     $("#preloder").delay(200).fadeOut("slow");
 
-    // Admin tabs
-    $('#tabOption button').click(function(e) {
-        e.preventDefault();
-        $(this).tab('show');
-    });
-
     // MixItUp gallery
     if ($('.gallery-filter').length > 0) {
         var containerEl = document.querySelector('.gallery-filter');
@@ -39,6 +33,14 @@ $(window).on('load', function() {
 
 $(document).ready(function() {
     console.log('🚀 Activitar - инициализация');
+
+    // Admin settings tabs: фрагмент загружается через AJAX, поэтому обработчик делегированный.
+    $(document)
+        .off('click.adminSettingsTab', '#tabOption [data-toggle="pill"]')
+        .on('click.adminSettingsTab', '#tabOption [data-toggle="pill"]', function(e) {
+            e.preventDefault();
+            $(this).tab('show');
+        });
 
     if (typeof initStickyHeader === 'function') initStickyHeader();
     if (typeof initBackgrounds === 'function') initBackgrounds();
