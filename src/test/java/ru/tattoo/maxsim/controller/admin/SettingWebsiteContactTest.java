@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.ui.ExtendedModelMap;
 import ru.tattoo.maxsim.model.ContactInfo;
+import ru.tattoo.maxsim.model.SettingWebsite;
 import ru.tattoo.maxsim.service.HtmlSanitizerService;
 import ru.tattoo.maxsim.service.interf.ContactInfoService;
 import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
@@ -38,6 +39,21 @@ class SettingWebsiteContactTest {
         verify(contactInfoService).create(contact);
         assertThat(view).isEqualTo("fragment-admin/settings::contact-admin");
         assertThat(model.get("contactInfo")).isSameAs(contact);
+    }
+
+    @Test
+    void footerSaveReturnsExistingFooterFragment() throws Exception {
+        ReflectionTestUtils.setField(controller, "contactInfoService", contactInfoService);
+        ReflectionTestUtils.setField(controller, "settingWebsiteService", settingWebsiteService);
+        when(contactInfoService.findAll()).thenReturn(List.of());
+        when(settingWebsiteService.findAll()).thenReturn(List.of());
+
+        ExtendedModelMap model = new ExtendedModelMap();
+        String view = controller.createFooter(new SettingWebsite(), model);
+
+        assertThat(view).isEqualTo("fragments::footer");
+        assertThat(model.get("setting")).isNotNull();
+        assertThat(model.get("contactInfo")).isNull();
     }
 
     @Test

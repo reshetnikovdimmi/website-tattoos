@@ -103,8 +103,10 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         settingWebsiteService.create(object);
 
         model.addAttribute("setting", settingWebsiteService.findAll());
+        model.addAttribute("contactInfo",
+                contactInfoService.findAll().stream().findFirst().orElse(null));
 
-        return "fragment-admin/footer::footer";
+        return "fragments::footer";
     }
 
 
