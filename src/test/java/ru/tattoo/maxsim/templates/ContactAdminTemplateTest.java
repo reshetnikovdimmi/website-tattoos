@@ -56,6 +56,8 @@ class ContactAdminTemplateTest {
                 "price-admin__input",
                 "data-fragment-name=\"contact-admin\"",
                 "data-container-selector=\".contact-admin\"",
+                "data-refresh-selector=\".footer-section\"",
+                "data-refresh-url=\"/admin/setting/footer-fragment\"",
                 "data-target=\"#contactMapHelpModal\"",
                 "Код карты (iframe / HTML)");
         assertThat(html).doesNotContain("instruction-card");

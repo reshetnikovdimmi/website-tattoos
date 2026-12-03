@@ -128,6 +128,8 @@
                 reinitAfterFragmentUpdate(containerSelector);
             }
 
+            refreshLinkedFragment(form);
+
             button.textContent = 'Изменить';
             inputs.forEach(input => input.disabled = true);
             button.disabled = false;
@@ -144,6 +146,24 @@
             button.textContent = originalText;
             button.disabled = false;
         }
+    }
+
+    /**
+     * Обновить связанный фрагмент после сохранения формы.
+     * Например, контакты меняют текст футера без перезагрузки страницы.
+     */
+    function refreshLinkedFragment(form) {
+        const selector = form.dataset.refreshSelector;
+        const url = form.dataset.refreshUrl;
+        if (!selector || !url || !$(selector).length) {
+            return;
+        }
+        $.get(url, function (html) {
+            $(selector).html(html);
+            if (typeof window.reinitSetBg === 'function') {
+                window.reinitSetBg();
+            }
+        });
     }
 
     /**

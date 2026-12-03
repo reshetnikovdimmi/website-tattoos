@@ -86,6 +86,14 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         return getFragmentName() + "::contact-admin";
     }
 
+    @GetMapping("/footer-fragment")
+    public String getFooterFragment(Model model) {
+        model.addAttribute("setting", settingWebsiteService.findAll());
+        model.addAttribute("contactInfo",
+                contactInfoService.findAll().stream().findFirst().orElse(null));
+        return "fragments::footer";
+    }
+
     @PostMapping("/footer/import")
     public String createFooter(@ModelAttribute() SettingWebsite object,
                                 Model model) throws IOException, ParseException {
