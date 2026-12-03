@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="contact-map-instruction">
+    <div class="modal fade contact-map-modal" id="contactMapHelpModal" tabindex="-1"
+         role="dialog" aria-labelledby="contactMapHelpTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactMapHelpTitle">
+                        <i class="fa fa-map-o"></i> Как добавить карту
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body contact-map-instruction">
+                    <p class="contact-map-instruction__lead">
+                        Нужен полный HTML-код виджета Яндекс.Карт. Одной ссылки на карту недостаточно.
+                    </p>
+
+                    <ol class="contact-map-instruction__steps">
+                        <li>
+                            <span class="contact-map-instruction__number">1</span>
+                            <div>
+                                <strong>Откройте Яндекс.Карты</strong>
+                                <p>
+                                    Перейдите на
+                                    <a href="https://yandex.ru/maps/" target="_blank" rel="noopener">yandex.ru/maps</a>
+                                    и найдите нужное место.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-map-instruction__number">2</span>
+                            <div>
+                                <strong>Нажмите «Поделиться»</strong>
+                                <p>Кнопка <i class="fa fa-share-alt"></i> находится на панели инструментов карточки
+                                    организации.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-map-instruction__number">3</span>
+                            <div>
+                                <strong>Выберите «Виджет с картой»</strong>
+                                <p>Настройте размер карты и скопируйте <strong>весь HTML-код</strong> виджета.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-map-instruction__number">4</span>
+                            <div>
+                                <strong>Вставьте код в поле формы</strong>
+                                <p>Вернитесь в поле «Код карты (iframe / HTML)» и вставьте код целиком.</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <div class="contact-map-instruction__example">
+                        <span>Пример структуры:</span>
+                        <code>&lt;div style="position:relative;overflow:hidden;"&gt;...&lt;iframe src="https://yandex.ru/map-widget/v1/..."&gt;&lt;/iframe&gt;&lt;/div&gt;</code>
+                    </div>
+
+                    <p class="contact-map-instruction__note">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        Если вставить только <code>https://yandex.ru/map-widget/...</code>, карта не отобразится.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

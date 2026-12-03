@@ -422,3 +422,34 @@
         flex-direction: column;
     }
 }
+
+/* ------------------------------
+   Админка: контакты
+------------------------------ */
+.contact-admin {
+    width: 100%;
+}
+
+.contact-admin__subtitle {
+    margin: 5px 0 0;
+    color: #8f8fa8;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 13px;
+}
+
+.contact-admin-form {
+    margin-top: 16px;
+}
+
+.contact-admin__hint {
+    color: #77778a;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.contact-admin__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}

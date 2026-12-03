@@ -177,255 +177,99 @@
                 </div>
                 <div class="tab-pane fade" id="v-pills-contact" role="tabpanel"
                      aria-labelledby="v-pills-contact-tab" tabindex="0">
-                    <div class="col-lg-12 text-center">
-                        <div class="admin-section-title">
-                            <h2>Контактная информация</h2>
-                            <p>Управление контактными данными студии</p>
-                        </div>
-                    </div>
-
                     <div class="contact-admin">
-                        <div class="container-contact-info" th:fragment="contact-admin">
-                            <div class="admin-card">
-                                <div class="admin-card-header">
-                                    <i class="fa fa-address-card"></i>
-                                    <h4>Редактирование контактов</h4>
-                                </div>
-                                <div class="admin-card-body">
-                                    <form th:id="${contactInfo?.id}" action="/admin/setting/contact/import"
+                        <th:block th:fragment="contact-admin">
+                            <div class="price-admin">
+                                <div class="price-admin__section">
+                                    <div class="price-admin__section-head">
+                                        <div>
+                                            <span class="price-admin__eyebrow">Контакты</span>
+                                            <h3>Контактная информация</h3>
+                                            <p class="contact-admin__subtitle">
+                                                Данные студии на сайте и в футере
+                                            </p>
+                                        </div>
+                                        <button type="button" class="price-admin__edit"
+                                                data-toggle="modal" data-target="#contactMapHelpModal">
+                                            <i class="fa fa-map-o"></i> Как добавить карту
+                                        </button>
+                                    </div>
+
+                                    <form th:id="${contactInfo?.id}"
+                                          action="/admin/setting/contact/import"
                                           onsubmit="submitForm(event)"
                                           method="post"
-                                          data-fragment-name="footer-section"
-                                          data-container-selector=".footer-section"
-                                          class="app-form app-form--text contact-form">
-                                        <!-- Наименование -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                <span class="input-group-text contact-input-icon">
-                                                    <i class="fa fa-id-card-o"></i>
-                                                </span>
-                                                <input type="name"
-                                                       class="form-control contact-input-field"
-                                                       th:name="name"
-                                                       autofocus="autofocus"
-                                                       required="required"
+                                          data-fragment-name="contact-admin"
+                                          data-container-selector=".contact-admin"
+                                          class="app-form app-form--text contact-admin-form price-admin-plan">
+
+                                        <div class="price-admin__grid">
+                                            <label class="price-admin__field">
+                                                <span><i class="fa fa-id-card-o"></i> Название студии</span>
+                                                <input type="text" name="name"
+                                                       class="price-admin__input"
                                                        th:value="${contactInfo?.name}"
-                                                       disabled
-                                                       placeholder="name"/>
-                                            </div>
-                                        </div>
+                                                       placeholder="Название студии"
+                                                       required disabled>
+                                            </label>
 
-                                        <!-- Телефон -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                <span class="input-group-text contact-input-icon">
-                                                    <i class="fa fa-phone"></i>
-                                                </span>
-                                                <input type="tel"
-                                                       class="form-control contact-input-field"
-                                                       th:name="tell"
-                                                       autofocus="autofocus"
-                                                       required="required"
+                                            <label class="price-admin__field">
+                                                <span><i class="fa fa-phone"></i> Телефон</span>
+                                                <input type="tel" name="tell"
+                                                       class="price-admin__input"
                                                        th:value="${contactInfo?.tell}"
-                                                       disabled
-                                                       placeholder="+7 (XXX) XXX-XX-XX"/>
-                                            </div>
-                                        </div>
+                                                       placeholder="+7 (XXX) XXX-XX-XX"
+                                                       required disabled>
+                                            </label>
 
-                                        <!-- Email -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                    <span class="input-group-text contact-input-icon">
-                                                        <i class="fa fa-envelope"></i>
-                                                    </span>
-                                                <input type="email"
-                                                       class="form-control contact-input-field"
-                                                       th:name="email"
-                                                       autofocus="autofocus"
-                                                       required="required"
+                                            <label class="price-admin__field">
+                                                <span><i class="fa fa-envelope"></i> Email</span>
+                                                <input type="email" name="email"
+                                                       class="price-admin__input"
                                                        th:value="${contactInfo?.email}"
-                                                       disabled
-                                                       placeholder="studio@example.com"/>
-                                            </div>
-                                        </div>
+                                                       placeholder="studio@example.com"
+                                                       required disabled>
+                                            </label>
 
-                                        <!-- Адрес -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                    <span class="input-group-text contact-input-icon">
-                                                        <i class="fa fa-map-marker"></i>
-                                                    </span>
-                                                <input type="text"
-                                                       class="form-control contact-input-field"
-                                                       th:name="address"
-                                                       id="contact-address-input"
-                                                       autofocus="autofocus"
-                                                       required="required"
-                                                       th:value="${contactInfo?.address}"
-                                                       disabled
-                                                       placeholder="г. Омск, ул. Лермонтова, д. 81"/>
-                                            </div>
-                                        </div>
-
-                                        <!-- Часы работы -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                    <span class="input-group-text contact-input-icon">
-                                                        <i class="fa fa-clock-o"></i>
-                                                    </span>
-                                                <input type="text"
-                                                       class="form-control contact-input-field"
-                                                       th:name="workHours"
-                                                       id="contact-workhours-input"
+                                            <label class="price-admin__field">
+                                                <span><i class="fa fa-clock-o"></i> Часы работы</span>
+                                                <input type="text" name="workHours"
+                                                       class="price-admin__input"
                                                        th:value="${contactInfo?.workHours}"
-                                                       disabled
-                                                       placeholder="Пн-Пт: 09:00-18:00, Сб-Вс: Выходной"/>
-                                            </div>
+                                                       placeholder="Пн-Пт: 09:00-18:00"
+                                                       disabled>
+                                            </label>
+
+                                            <label class="price-admin__field price-admin__field--wide">
+                                                <span><i class="fa fa-map-marker"></i> Адрес</span>
+                                                <input type="text" name="address"
+                                                       class="price-admin__input"
+                                                       th:value="${contactInfo?.address}"
+                                                       placeholder="г. Омск, ул. Лермонтова, д. 81"
+                                                       required disabled>
+                                            </label>
+
+                                            <label class="price-admin__field price-admin__field--wide">
+                                                <span><i class="fa fa-code"></i> Код карты (iframe / HTML)</span>
+                                                <textarea name="mapIframe"
+                                                          class="price-admin__input price-admin__textarea"
+                                                          placeholder="Вставьте HTML-код виджета Яндекс.Карт"
+                                                          disabled th:text="${contactInfo?.mapIframe}"></textarea>
+                                                <small class="contact-admin__hint">
+                                                    Нажмите «Как добавить карту», если нужна инструкция.
+                                                </small>
+                                            </label>
                                         </div>
 
-                                        <!-- ===== ПОЛЕ ДЛЯ IFRAME ССЫЛКИ ===== -->
-                                        <div class="contact-input-group">
-                                            <div class="input-group">
-                                                    <span class="input-group-text contact-input-icon">
-                                                        <i class="fa fa-code"></i>
-                                                    </span>
-                                                <input type="text"
-                                                       class="form-control contact-input-field"
-                                                       th:name="mapIframe"
-                                                       id="contact-map-iframe"
-                                                       th:value="${contactInfo?.mapIframe}"
-                                                       disabled
-                                                       placeholder="https://yandex.ru/map-widget/v1/?ll=73.368229%2C54.987563&z=17&pt=73.368229%2C54.987563,pm2rdm"/>
-                                            </div>
-                                        </div>
-
-                                        <!-- Кнопка -->
-                                        <div class="d-grid gap-2 col-6 mx-auto">
-                                            <button type="submit" class="contact-edit-btn">
+                                        <div class="contact-admin__actions">
+                                            <button type="submit" class="price-admin__edit">
                                                 <i class="fa fa-pencil"></i> Изменить
                                             </button>
                                         </div>
-
                                     </form>
                                 </div>
                             </div>
-
-                            <!-- ============================================================ -->
-                            <!-- ИНСТРУКЦИЯ (если нет iframe или адреса)                       -->
-                            <!-- ============================================================ -->
-                            <div class="instruction-card">
-                                <div class="instruction-header">
-                                    <i class="fa fa-info-circle"></i>
-                                    <h4>Как добавить карту</h4>
-                                </div>
-                                <div class="instruction-body">
-                                    <div class="instruction-steps">
-                                        <div class="step">
-                                            <span class="step-number">1</span>
-                                            <div class="step-content">
-                                                <strong>Откройте Яндекс.Карты</strong>
-                                                <p>Перейдите на <a href="https://yandex.ru/maps/" target="_blank">yandex.ru/maps</a>
-                                                    и найдите нужное место</p>
-                                            </div>
-                                        </div>
-                                        <div class="step">
-                                            <span class="step-number">2</span>
-                                            <div class="step-content">
-                                                <strong>Нажмите «Поделиться»</strong>
-                                                <p>Найдите кнопку <span class="badge-share"><i
-                                                        class="fa fa-share-alt"></i> Поделиться</span> на панели
-                                                    инструментов</p>
-                                            </div>
-                                        </div>
-                                        <div class="step">
-                                            <span class="step-number">3</span>
-                                            <div class="step-content">
-                                                <strong>Выберите «Виджет с картой»</strong>
-                                                <p>В открывшемся окне выберите вкладку <span class="badge-widget">Виджет с картой</span>
-                                                </p>
-                                                <div class="step-screenshot-hint">
-                                                    <i class="fa fa-arrow-right"></i>
-                                                    <span>Здесь можно настроить размер и внешний вид карты</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="step">
-                                            <span class="step-number">4</span>
-                                            <div class="step-content">
-                                                <strong>Скопируйте HTML-код</strong>
-                                                <p>Скопируйте <strong>весь HTML-код</strong> из поля «Виджет с картой» и
-                                                    вставьте его в поле <strong>«Код карты (iframe)»</strong> выше</p>
-                                                <div class="step-example">
-                                                    <i class="fa fa-code"></i>
-                                                    <code>&lt;div style="position:relative;overflow:hidden;"&gt;&lt;a
-                                                        href="https://yandex.ru/maps/org/infloriya/47725113483/..."&gt;Инфлория&lt;/a&gt;&lt;iframe
-                                                        src="https://yandex.ru/map-widget/v1/..."&gt;&lt;/iframe&gt;&lt;/div&gt;</code>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="instruction-note">
-                                        <i class="fa fa-lightbulb-o"></i>
-                                        <div>
-                                            <strong>Важно:</strong> Вставляйте <strong>весь HTML-код</strong> целиком,
-                                            включая теги <code>&lt;div&gt;</code> и <code>&lt;iframe&gt;</code>
-                                            <br>
-                                            <span class="note-text">Это полноценный виджет, который содержит ссылки на организацию и карту.</span>
-                                            <br>
-                                            <span class="note-text"><strong>Подсказка:</strong> Если у вас есть только ссылка вида <code>https://yandex.ru/map-widget/v1/...</code>, её нужно обернуть в тег <code>&lt;iframe&gt;</code> или скопировать готовый код из Яндекс.Карт.</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Дополнительный блок с визуальной подсказкой -->
-                                    <div class="instruction-visual-hint">
-                                        <div class="hint-box">
-                                            <div class="hint-box-header">
-                                                <i class="fa fa-window-maximize"></i>
-                                                <span>Пример окна «Поделиться»</span>
-                                            </div>
-                                            <div class="hint-box-body">
-                                                <div class="hint-tabs">
-                                                    <span class="hint-tab active">Ссылка на карту</span>
-                                                    <span class="hint-tab highlighted">Виджет с картой</span>
-                                                    <span class="hint-tab">Виджет с отзывами</span>
-                                                </div>
-                                                <div class="hint-widget-preview">
-                                                    <div class="hint-code-field">
-                                                        <span class="hint-label">HTML-код:</span>
-                                                        <div class="hint-code-block">
-                                                            <code>&lt;div
-                                                                style="position:relative;overflow:hidden;"&gt;</code>
-                                                            <code class="hint-code-indent">&lt;a href="..."&gt;Инфлория&lt;/a&gt;</code>
-                                                            <code class="hint-code-indent">&lt;iframe
-                                                                src="https://yandex.ru/map-widget/v1/..."&gt;&lt;/iframe&gt;</code>
-                                                            <code>&lt;/div&gt;</code>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hint-preview-box">
-                                                        <i class="fa fa-map-o"></i> Предпросмотр карты
-                                                    </div>
-                                                    <div class="hint-copy-btn">
-                                                        <i class="fa fa-clipboard"></i> Копировать HTML-код
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Дополнительное предупреждение -->
-                                    <div class="instruction-warning">
-                                        <i class="fa fa-exclamation-triangle"></i>
-                                        <div>
-                                            <strong>Обратите внимание:</strong> Поле <strong>«Код карты
-                                            (iframe)»</strong> принимает только полный HTML-код виджета.
-                                            <br>
-                                            <span class="note-text">Если вы вставите только ссылку, карта не отобразится.</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        </th:block>
                     </div>
                 </div>
                 <div class="tab-pane fade" id="v-breadcrumb-section" role="tabpanel"

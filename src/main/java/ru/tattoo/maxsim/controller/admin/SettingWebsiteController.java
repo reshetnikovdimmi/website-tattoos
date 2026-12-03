@@ -81,7 +81,9 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         }
 
         contactInfoService.create(object);
-        return "fragment-admin/footer::footer";
+        model.addAttribute("contactInfo",
+                contactInfoService.findAll().stream().findFirst().orElse(object));
+        return getFragmentName() + "::contact-admin";
     }
 
     @PostMapping("/footer/import")
@@ -149,6 +151,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     protected void updateSection(Model model) {
         model.addAttribute("users", userService.findAll());
         model.addAttribute("setting", settingWebsiteService.findAll());
+        model.addAttribute("contactInfo", contactInfoService.findAll().stream().findFirst().orElse(null));
         model.addAttribute("mailSettings", mailSettingsService.getSettings());
         model.addAttribute("verifications", verificationService.getAll());
         model.addAttribute("backup", settingsService.getOrCreate());

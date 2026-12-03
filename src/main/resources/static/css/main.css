@@ -11,7 +11,7 @@
 @import 'components/cards.css';
 @import 'components/carousel.css?v=5';
 @import 'components/form.css?v=2';
-@import 'components/modal.css?v=1';
+@import 'components/modal.css?v=2';
 @import 'components/pagination.css?v=6';
 @import 'components/media-grid.css?v=6';
 @import 'components/section-title.css';
@@ -36,7 +36,7 @@
 @import 'pages/feature.css';
 @import 'pages/about.css';
 @import 'pages/classes.css';
-@import 'pages/price.css?v=1';
+@import 'pages/price.css?v=2';
 @import 'pages/chooseus.css';
 @import 'pages/video.css?v=2';
 @import 'pages/admin-video.css?v=1';
