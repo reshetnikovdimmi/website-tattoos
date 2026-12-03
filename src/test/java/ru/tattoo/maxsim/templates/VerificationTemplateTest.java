@@ -54,7 +54,11 @@ class VerificationTemplateTest {
                 "data-target=\"#verificationHelpModal\"",
                 "Как получить код верификации",
                 "data-deletion-url=\"/admin/verification/delete\"",
-                "toggleVerification(this, 1)");
+                "toggleVerification(this, 1)",
+                "data-admin-select",
+                "admin-select__option",
+                "data-value=\"YANDEX\"",
+                "admin-select__native");
         assertThat(html).doesNotContain("instruction-card");
     }
 

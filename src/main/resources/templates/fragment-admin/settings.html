@@ -1180,7 +1180,7 @@
                                     </div>
 
                                     <!-- Форма добавления -->
-                                    <div class="admin-card">
+                                    <div class="admin-card verification-add-card">
                                         <div class="admin-card-header">
                                             <i class="fa fa-plus-circle"></i>
                                             <h4>Добавить способ подтверждения</h4>
@@ -1198,12 +1198,31 @@
                                                         <div class="form-group">
                                                             <label><i class="fa fa-search"></i> Поисковая
                                                                 система</label>
-                                                            <select name="engine" class="form-control" required
-                                                                    onchange="updateVerificationHint(this.value)">
-                                                                <option value="">Выберите...</option>
-                                                                <option value="YANDEX">Яндекс.Вебмастер</option>
-                                                                <option value="GOOGLE">Google Search Console</option>
-                                                            </select>
+                                                            <div class="admin-select" data-admin-select
+                                                                 data-placeholder="Выберите...">
+                                                                <button type="button" class="admin-select__trigger"
+                                                                        aria-haspopup="listbox" aria-expanded="false">
+                                                                    <span data-select-value>Выберите...</span>
+                                                                    <i class="fa fa-chevron-down"></i>
+                                                                </button>
+                                                                <ul class="admin-select__menu" role="listbox"
+                                                                    aria-label="Поисковая система">
+                                                                    <li class="admin-select__option" role="option"
+                                                                        data-value="YANDEX" aria-selected="false">
+                                                                        <i class="fab fa-yandex"></i> Яндекс.Вебмастер
+                                                                    </li>
+                                                                    <li class="admin-select__option" role="option"
+                                                                        data-value="GOOGLE" aria-selected="false">
+                                                                        <i class="fab fa-google"></i> Google Search Console
+                                                                    </li>
+                                                                </ul>
+                                                                <select name="engine" class="admin-select__native" required
+                                                                        onchange="updateVerificationHint(this.value)">
+                                                                    <option value="">Выберите...</option>
+                                                                    <option value="YANDEX">Яндекс.Вебмастер</option>
+                                                                    <option value="GOOGLE">Google Search Console</option>
+                                                                </select>
+                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -1212,14 +1231,37 @@
                                                         <div class="form-group">
                                                             <label><i class="fa fa-cog"></i> Способ
                                                                 подтверждения</label>
-                                                            <select name="method" id="ver-method" class="form-control"
-                                                                    required
-                                                                    onchange="updateVerificationFields()">
-                                                                <option value="">Выберите...</option>
-                                                                <option value="META_TAG">Мета-тег</option>
-                                                                <option value="HTML_FILE">HTML-файл</option>
-                                                                <option value="DNS">DNS-запись (TXT)</option>
-                                                            </select>
+                                                            <div class="admin-select" data-admin-select
+                                                                 data-placeholder="Выберите...">
+                                                                <button type="button" class="admin-select__trigger"
+                                                                        aria-haspopup="listbox" aria-expanded="false">
+                                                                    <span data-select-value>Выберите...</span>
+                                                                    <i class="fa fa-chevron-down"></i>
+                                                                </button>
+                                                                <ul class="admin-select__menu" role="listbox"
+                                                                    aria-label="Способ подтверждения">
+                                                                    <li class="admin-select__option" role="option"
+                                                                        data-value="META_TAG" aria-selected="false">
+                                                                        <i class="fa fa-code"></i> Мета-тег
+                                                                    </li>
+                                                                    <li class="admin-select__option" role="option"
+                                                                        data-value="HTML_FILE" aria-selected="false">
+                                                                        <i class="fa fa-file-code-o"></i> HTML-файл
+                                                                    </li>
+                                                                    <li class="admin-select__option" role="option"
+                                                                        data-value="DNS" aria-selected="false">
+                                                                        <i class="fa fa-globe"></i> DNS-запись (TXT)
+                                                                    </li>
+                                                                </ul>
+                                                                <select name="method" id="ver-method" class="admin-select__native"
+                                                                        required
+                                                                        onchange="updateVerificationFields()">
+                                                                    <option value="">Выберите...</option>
+                                                                    <option value="META_TAG">Мета-тег</option>
+                                                                    <option value="HTML_FILE">HTML-файл</option>
+                                                                    <option value="DNS">DNS-запись (TXT)</option>
+                                                                </select>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

@@ -264,6 +264,23 @@
     }
 
     /**
+     * Подсказка под полем кода в зависимости от поисковой системы.
+     */
+    function updateVerificationHint(engine) {
+        var hint = document.getElementById('value-hint');
+        if (!hint) {
+            return;
+        }
+        if (engine === 'YANDEX') {
+            hint.textContent = 'Код из Яндекс.Вебмастера: мета-тег, HTML-файл или DNS-запись.';
+        } else if (engine === 'GOOGLE') {
+            hint.textContent = 'Код из Google Search Console: мета-тег или HTML-файл.';
+        } else {
+            hint.textContent = 'Код можно получить в панели Яндекс.Вебмастер или Google Search Console';
+        }
+    }
+
+    /**
      * Обновление полей верификации
      */
     function updateVerificationFields() {
@@ -344,6 +361,7 @@
         toggleDebugPanel: toggleDebugPanel,
         switchServiceTab: switchServiceTab,
         copyToClipboard: copyToClipboard,
+        updateVerificationHint: updateVerificationHint,
         updateVerificationFields: updateVerificationFields,
         toggleVerification: toggleVerification
     };
@@ -357,6 +375,7 @@
     window.toggleDebugPanel = toggleDebugPanel;
     window.switchServiceTab = switchServiceTab;
     window.copyToClipboard = copyToClipboard;
+    window.updateVerificationHint = updateVerificationHint;
     window.updateVerificationFields = updateVerificationFields;
     window.toggleVerification = toggleVerification;
 })(window);
