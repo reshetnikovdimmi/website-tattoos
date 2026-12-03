@@ -6,7 +6,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.controller.CRUDController;
+import ru.tattoo.maxsim.exceptions.FileUploadException;
 import ru.tattoo.maxsim.model.DTO.GalleryQuery;
 import ru.tattoo.maxsim.model.DTO.PageResult;
 import ru.tattoo.maxsim.model.Images;
@@ -14,6 +16,9 @@ import ru.tattoo.maxsim.service.interf.CRUDService;
 import ru.tattoo.maxsim.service.interf.ClassesSectionService;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
+
+import java.io.IOException;
+import java.text.ParseException;
 
 @Controller
 @RequestMapping("/admin/gallery")
@@ -47,6 +52,21 @@ public class GalleryAdminController extends CRUDController<Images, Long> {
         model.addAttribute("selectedStyle", "");
         model.addAttribute("images", new Images());
         model.addAttribute("styleList", classesSectionService.findAll());
+    }
+
+    /**
+     * Загрузка из админки: после сохранения оставляем выбранную категорию,
+     * чтобы пользователь сразу видел новое изображение в нужном фильтре.
+     */
+    @Override
+    @PostMapping("/image-import")
+    public String uploadImage(@ModelAttribute("entity") Images object,
+                              @RequestParam("file") MultipartFile fileImport,
+                              @RequestParam(value = "fragment", required = false) String fragmentName,
+                              Model model) throws IOException, ParseException, FileUploadException {
+        imagesCommandService.saveImg(fileImport, object);
+        addGalleryModel(0, GalleryQuery.DEFAULT_SIZE, object.getCategory(), model);
+        return getFragmentName() + "::" + fragmentName;
     }
 
     /**

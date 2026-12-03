@@ -30,11 +30,14 @@
     }
 
     function setActiveFilter(style) {
+        var selected = style || '';
         $('.gallery-controls li').each(function () {
             var $link = $(this).find('[data-filter-link]');
             var value = $link.attr('data-filter-style') || '';
-            $(this).toggleClass('active', value === (style || ''));
+            $(this).toggleClass('active', value === selected);
         });
+        // Форма загрузки должна сохранять изображение в выбранную категорию.
+        $('.gallery-form input[name="category"]').val(selected);
     }
 
     function reinitWidgets() {
