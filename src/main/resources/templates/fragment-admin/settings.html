@@ -670,7 +670,7 @@
                             <p class="text-muted">Настройте параметры отправки писем с сайта</p>
                         </div>
 
-                        <div class="settings-panel">
+                        <div class="settings-panel mail-settings">
 
 
                             <div th:fragment="mailSettingsFragment">
@@ -684,7 +684,7 @@
                                       th:id="*{id}"
                                       onsubmit="submitForm(event)"
                                       data-fragment-name="mailSettingsFragment"
-                                      data-container-selector=".settings-body">
+                                      data-container-selector=".mail-settings">
 
 
                                     <!-- SMTP Настройки -->
@@ -915,54 +915,49 @@
                                     </div>
 
                                     <!-- ============================================================ -->
-                                    <!-- ШАБЛОНЫ ПИСЕМ (в разработке)                                 -->
+                                    <!-- ШАБЛОНЫ ПИСЕМ                                                -->
                                     <!-- ============================================================ -->
-                                    <div class="settings-section" style="opacity: 0.7;">
+                                    <div class="settings-section">
                                         <div class="d-flex align-items-center justify-content-between mb-3">
                                             <h5>Шаблоны писем</h5>
-                                            <span class="badge badge-warning">
-                                            <i class="fa fa-clock-o"></i> В разработке
-                                        </span>
+                                            <span class="badge badge-success">
+                                                <i class="fa fa-check"></i> Активно
+                                            </span>
                                         </div>
                                         <div class="settings-divider"></div>
 
-                                        <div class="alert alert-info">
-                                            <i class="fa fa-info-circle"></i>
-                                            <strong>Скоро:</strong> настройка темы письма и автоответа клиенту.
-                                            Текущие значения сохранены и будут доступны после обновления.
-                                        </div>
-
                                         <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-7">
                                                 <div class="form-group">
-                                                    <label>Тема письма</label>
+                                                    <label for="mail-subject-template">Тема письма</label>
                                                     <input type="text"
                                                            class="form-control"
-                                                           th:value="${mailSettings.subjectTemplate}"
-                                                           disabled
+                                                           id="mail-subject-template"
+                                                           th:field="*{subjectTemplate}"
                                                            placeholder="Новое сообщение с сайта">
                                                     <small class="form-text text-muted">
-                                                        Планируется поддержка переменных: <code>{name}</code>, <code>{phone}</code>
+                                                        Переменные: <code>{name}</code>, <code>{phone}</code>.
+                                                        Например: <code>Заявка от {name}</code>
                                                     </small>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-5">
                                                 <div class="form-group">
                                                     <label class="settings-label">Автоответ</label>
-                                                    <div class="custom-checkbox" style="pointer-events: none;">
+                                                    <div class="custom-checkbox">
                                                         <input type="checkbox"
-                                                               th:checked="${mailSettings.autoReply}"
-                                                               disabled>
-                                                        <label class="form-check-label">
-                                                        <span class="checkbox-indicator">
-                                                            <i class="fa fa-check"
-                                                               th:if="${mailSettings.autoReply}"></i>
-                                                        </span>
+                                                               class="form-check-input"
+                                                               id="mail-auto-reply"
+                                                               th:field="*{autoReply}">
+                                                        <label class="form-check-label" for="mail-auto-reply">
+                                                            <span class="checkbox-indicator">
+                                                                <i class="fa fa-check"></i>
+                                                            </span>
                                                             <span class="checkbox-text">Отправлять автоответ клиенту</span>
                                                         </label>
                                                     </div>
                                                     <small class="form-text text-muted">
-                                                        Автоматический ответ после получения сообщения
+                                                        Если в заявке указан email, клиент получит подтверждение.
                                                     </small>
                                                 </div>
                                             </div>

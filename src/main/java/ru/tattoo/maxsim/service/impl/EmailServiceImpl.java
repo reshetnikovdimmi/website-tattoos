@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import ru.tattoo.maxsim.model.EmailDetails;
 import ru.tattoo.maxsim.model.MailSettings;
 import ru.tattoo.maxsim.service.interf.EmailService;
@@ -35,8 +36,13 @@ public class EmailServiceImpl implements EmailService {
             SimpleMailMessage mailMessage = createMailMessage(details, settings);
             mailSender.send(mailMessage);
 
+            if (Boolean.TRUE.equals(settings.getAutoReply())
+                    && StringUtils.hasText(details.getRecipient())) {
+                sendAutoReply(mailSender, details, settings);
+            }
+
             log.info("Email sent successfully from {} to {}",
-                    settings.getFromEmail(), details.getRecipient());
+                    settings.getFromEmail(), settings.getRecipientEmail());
             return true;
 
         } catch (Exception e) {
@@ -87,16 +93,44 @@ public class EmailServiceImpl implements EmailService {
         // для предотвращения открытого почтового релея
         msg.setFrom(settings.getFromEmail());
         msg.setTo(settings.getRecipientEmail());
-        msg.setSubject(formatSubject(details));
+        msg.setSubject(formatSubject(details, settings));
         msg.setText(formatMessageBody(details));
 
         return msg;
     }
 
-    private String formatSubject(EmailDetails details) {
-        return String.format("Контактная форма: %s - %s",
-                details.getSubject(),
-                details.getName());
+    private String formatSubject(EmailDetails details, MailSettings settings) {
+        String template = StringUtils.hasText(settings.getSubjectTemplate())
+                ? settings.getSubjectTemplate()
+                : "Новое сообщение с сайта";
+
+        return template
+                .replace("{name}", safe(details.getName()))
+                .replace("{phone}", safe(details.getSubject()))
+                .replace("{subject}", safe(details.getSubject()));
+    }
+
+    private void sendAutoReply(JavaMailSenderImpl mailSender,
+                               EmailDetails details,
+                               MailSettings settings) {
+        try {
+            SimpleMailMessage reply = new SimpleMailMessage();
+            reply.setFrom(settings.getFromEmail());
+            reply.setTo(details.getRecipient());
+            reply.setSubject("Спасибо за обращение — " + settings.getFromName());
+            reply.setText(
+                    "Здравствуйте, " + safe(details.getName()) + "!\n\n" +
+                            "Мы получили ваше сообщение и скоро свяжемся с вами.\n\n" +
+                            "С уважением,\n" + settings.getFromName());
+            mailSender.send(reply);
+            log.info("Auto-reply sent to {}", details.getRecipient());
+        } catch (Exception e) {
+            log.warn("Auto-reply to {} failed: {}", details.getRecipient(), e.getMessage());
+        }
+    }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
     }
 
     private String formatMessageBody(EmailDetails details) {

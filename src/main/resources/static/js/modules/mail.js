@@ -11,7 +11,7 @@
      */
     async function testSmtpConnection() {
         const form = document.querySelector('.settings-form');
-        const containerSelector = form ? form.dataset.containerSelector : '.settings-body';
+        const containerSelector = form ? form.dataset.containerSelector : '.mail-settings';
 
         if (!form) {
             console.error('Форма не найдена');
@@ -100,7 +100,7 @@
         const testEmailInput = document.getElementById('test-email');
         const testEmail = testEmailInput ? testEmailInput.value.trim() : '';
 
-        const containerSelector = form ? form.dataset.containerSelector : '.settings-body';
+        const containerSelector = form ? form.dataset.containerSelector : '.mail-settings';
 
         if (!testEmail) {
             modals();
