@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 @NoArgsConstructor
@@ -35,6 +36,7 @@ public class MailSettings {
     @Column(name = "username", nullable = false, length = 255)
     private String username;
 
+    @ToString.Exclude
     @Column(name = "password", nullable = false, length = 255)
     private String password;
 

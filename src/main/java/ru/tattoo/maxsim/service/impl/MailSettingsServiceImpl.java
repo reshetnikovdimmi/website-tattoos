@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import ru.tattoo.maxsim.service.CryptoService;
 import ru.tattoo.maxsim.exceptions.mail.MailSettingsSaveException;
 import ru.tattoo.maxsim.exceptions.mail.MailValidationException;
 import ru.tattoo.maxsim.model.DTO.SmtpTestResult;
@@ -27,10 +28,19 @@ import java.util.Properties;
 public class MailSettingsServiceImpl implements MailSettingsService {
 
     private final MailSettingsRepository mailSettingsRepository;
+    private final CryptoService cryptoService;
 
     @Override
     public MailSettings getSettings() {
-        return mailSettingsRepository.getDefaultOrCreate();
+        return copyWithoutPassword(mailSettingsRepository.getDefaultOrCreate());
+    }
+
+    @Override
+    public MailSettings getSettingsForSending() {
+        MailSettings stored = mailSettingsRepository.getDefaultOrCreate();
+        MailSettings result = copyWithoutPassword(stored);
+        result.setPassword(decryptPassword(stored.getPassword()));
+        return result;
     }
 
     @Override
@@ -38,19 +48,24 @@ public class MailSettingsServiceImpl implements MailSettingsService {
     public MailSettings saveSettings(MailSettings settings) {
         log.debug("Сохранение настроек почты");
 
-        if (settings.getAuth() && settings.getId() == null && !StringUtils.hasText(settings.getPassword())) {
+        MailSettings existing = mailSettingsRepository.findFirstByOrderByIdAsc()
+                .orElseGet(MailSettings::new);
+
+        if (Boolean.TRUE.equals(settings.getAuth())
+                && !StringUtils.hasText(settings.getPassword())
+                && !StringUtils.hasText(existing.getPassword())) {
             throw new MailValidationException("При включённой аутентификации пароль обязателен");
         }
 
         try {
-            MailSettings existing = mailSettingsRepository.findFirstByOrderByIdAsc()
-                    .orElseGet(MailSettings::new);
-
             existing.setHost(settings.getHost());
             existing.setPort(settings.getPort());
             existing.setUsername(settings.getUsername());
             if (StringUtils.hasText(settings.getPassword())) {
-                existing.setPassword(settings.getPassword());
+                existing.setPassword(cryptoService.encrypt(settings.getPassword()));
+            } else if (StringUtils.hasText(existing.getPassword())) {
+                // Переводим legacy-пароль в шифротекст и перешифровываем старый формат.
+                existing.setPassword(cryptoService.encrypt(decryptPassword(existing.getPassword())));
             }
             existing.setFromEmail(settings.getFromEmail());
             existing.setFromName(settings.getFromName());
@@ -113,7 +128,7 @@ public class MailSettingsServiceImpl implements MailSettingsService {
      * Логи собираются только если settings.isDebug() = true.
      */
     private SmtpTestResult executeSmtpTest(MailSettings settings, boolean sendEmail, String testEmail) throws UnsupportedEncodingException {
-        boolean debugEnabled = settings.getDebug();
+        boolean debugEnabled = Boolean.TRUE.equals(settings.getDebug());
 
         ByteArrayOutputStream logStream = debugEnabled ? new ByteArrayOutputStream() : null;
         PrintStream debugOut = debugEnabled ? new PrintStream(logStream, true, StandardCharsets.UTF_8) : null;
@@ -212,6 +227,39 @@ public class MailSettingsServiceImpl implements MailSettingsService {
                 StandardCharsets.UTF_8.name()
         );
         return message;
+    }
+
+    private MailSettings copyWithoutPassword(MailSettings source) {
+        MailSettings copy = new MailSettings();
+        copy.setId(source.getId());
+        copy.setHost(source.getHost());
+        copy.setPort(source.getPort());
+        copy.setUsername(source.getUsername());
+        copy.setPassword("");
+        copy.setFromEmail(source.getFromEmail());
+        copy.setFromName(source.getFromName());
+        copy.setRecipientEmail(source.getRecipientEmail());
+        copy.setEncryption(source.getEncryption());
+        copy.setAuth(source.getAuth());
+        copy.setDebug(source.getDebug());
+        copy.setSubjectTemplate(source.getSubjectTemplate());
+        copy.setAutoReply(source.getAutoReply());
+        copy.setCreatedAt(source.getCreatedAt());
+        copy.setUpdatedAt(source.getUpdatedAt());
+        return copy;
+    }
+
+    private String decryptPassword(String value) {
+        if (!StringUtils.hasText(value)) {
+            return "";
+        }
+        try {
+            return cryptoService.decrypt(value);
+        } catch (RuntimeException e) {
+            // Legacy-запись: пароль был сохранён до включения шифрования.
+            log.warn("Пароль SMTP сохранён в старом формате; при следующем сохранении будет зашифрован");
+            return value;
+        }
     }
 
     private String diagnoseError(MessagingException e) {

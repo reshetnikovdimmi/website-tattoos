@@ -608,7 +608,7 @@
         border-radius: var(--m-radius-sm);
         padding: 20px;
         transition: var(--m-transition);
-        min-width: 0; /* 🔥 важно */on);
+        min-width: 0; /* важно */
 }
 
 .instruction-step:hover {
@@ -1096,6 +1096,7 @@ flex: 1;
 }
 
 /* ---------- Example Table (replaces flex layout) ---------- */
+.example-table {
     border-collapse: collapse;
     table-layout: auto;
 }

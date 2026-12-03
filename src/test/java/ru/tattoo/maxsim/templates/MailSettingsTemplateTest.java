@@ -19,6 +19,8 @@ class MailSettingsTemplateTest {
                 "data-container-selector=\".mail-settings\"",
                 "id=\"smtp-log-panel\"",
                 "connectionResult.debugLog",
+                "type=\"hidden\" th:field=\"*{id}\"",
+                "name=\"password\"",
                 "id=\"mail-subject-template\"",
                 "th:field=\"*{subjectTemplate}\"",
                 "id=\"mail-auto-reply\"",

@@ -13,6 +13,11 @@ public interface MailSettingsService {
     MailSettings getSettings();
 
     /**
+     * Настройки с расшифрованным паролем — только для SMTP-операций.
+     */
+    MailSettings getSettingsForSending();
+
+    /**
      * Сохранить настройки почты
      */
     MailSettings saveSettings(MailSettings settings);

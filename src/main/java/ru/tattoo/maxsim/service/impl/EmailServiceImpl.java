@@ -25,7 +25,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public boolean sendSimpleMail(EmailDetails details) {
         try {
-            MailSettings settings = mailSettingsService.getSettings();
+            MailSettings settings = mailSettingsService.getSettingsForSending();
 
             if (settings == null || !isValid(settings)) {
                 log.error("Mail settings not found or invalid in database");

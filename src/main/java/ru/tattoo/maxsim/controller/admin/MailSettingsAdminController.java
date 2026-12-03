@@ -32,7 +32,7 @@ public class MailSettingsAdminController {
         }
         model.addAttribute("testEmail", "");
 
-        return "admin/settings/mail";
+        return "fragment-admin/settings::mailSettingsFragment";
     }
 
     /**
@@ -86,10 +86,11 @@ public class MailSettingsAdminController {
         SmtpTestResult result = mailSettingsService.testConnection(settings);
 
         // Если отладка выключена — не передаём логи в HTML
-        if (!settings.getDebug()) {
+        if (!Boolean.TRUE.equals(settings.getDebug())) {
             result = new SmtpTestResult(result.success(), "", result.errorMessage());
         }
 
+        hidePassword(settings);
         model.addAttribute("connectionResult", result);
         model.addAttribute("mailSettings", settings);
 
@@ -118,9 +119,18 @@ public class MailSettingsAdminController {
 
         SmtpTestResult result = mailSettingsService.sendTestEmail(settings, testEmail.trim());
 
+        hidePassword(settings);
         model.addAttribute("connectionResult", result);
         model.addAttribute("mailSettings", settings);
 
+        return "fragment-admin/settings::mailSettingsFragment";
+    }
+
+    @PostMapping("/reset")
+    public String resetToDefault(Model model) {
+        mailSettingsService.resetToDefault();
+        model.addAttribute("mailSettings", mailSettingsService.getSettings());
+        model.addAttribute("testEmail", "");
         return "fragment-admin/settings::mailSettingsFragment";
     }
 
@@ -128,10 +138,14 @@ public class MailSettingsAdminController {
 
     private void restorePasswordIfEmpty(MailSettings settings) {
         if (!StringUtils.hasText(settings.getPassword()) && settings.getId() != null) {
-            MailSettings existing = mailSettingsService.getSettings();
+            MailSettings existing = mailSettingsService.getSettingsForSending();
             if (existing.getId().equals(settings.getId())) {
                 settings.setPassword(existing.getPassword());
             }
         }
+    }
+
+    private void hidePassword(MailSettings settings) {
+        settings.setPassword("");
     }
 }

@@ -41,6 +41,7 @@
             console.log('🔌 Connection test:', response);
 
             $(containerSelector).html(response);
+            initMailSettings();
 
             // Читаем результат из скрытого div и показываем модалку
             setTimeout(() => {
@@ -135,6 +136,7 @@
             // H4 FIX: проверяем response перед вставкой
             if (response) {
                 $(containerSelector).html(response);
+                initMailSettings();
             }
 
             setTimeout(() => {
@@ -183,15 +185,68 @@
         }
 
         // Снимаем старые обработчики (чтобы не дублировать при повторном вызове)
-        sslRadio.removeEventListener('change', updatePort);
-        tlsRadio.removeEventListener('change', updatePort);
+        if (sslRadio._mailUpdatePort) {
+            sslRadio.removeEventListener('change', sslRadio._mailUpdatePort);
+        }
+        if (tlsRadio._mailUpdatePort) {
+            tlsRadio.removeEventListener('change', tlsRadio._mailUpdatePort);
+        }
 
         // Вешаем заново
+        sslRadio._mailUpdatePort = updatePort;
+        tlsRadio._mailUpdatePort = updatePort;
         sslRadio.addEventListener('change', updatePort);
         tlsRadio.addEventListener('change', updatePort);
 
         // Устанавливаем правильный порт при инициализации
         updatePort();
+    }
+
+    /**
+     * Показать/скрыть пароль SMTP.
+     */
+    function togglePasswordVisibility(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const button = input.parentElement.querySelector('.toggle-password');
+        const icon = button ? button.querySelector('i') : null;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        if (icon) {
+            icon.classList.toggle('fa-eye', !show);
+            icon.classList.toggle('fa-eye-slash', show);
+        }
+    }
+
+    /**
+     * Сброс почтовых настроек к значениям по умолчанию.
+     */
+    function resetToDefault() {
+        if (!window.confirm('Сбросить настройки почты по умолчанию?')) return;
+
+        const csrfToken = $('meta[name="_csrf"]').attr('content');
+        $.ajax({
+            url: '/admin/mail/reset',
+            type: 'POST',
+            dataType: 'html',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'text/html',
+                ...(csrfToken ? {'X-CSRF-TOKEN': csrfToken} : {})
+            },
+            success: function (response) {
+                $('.mail-settings').html(response);
+                initMailSettings();
+                showModalMessage('✅ Настройки сброшены');
+            },
+            error: function (xhr) {
+                if (window.ErrorModal) {
+                    window.ErrorModal.show(xhr, 'Не удалось сбросить настройки');
+                } else {
+                    alert('Не удалось сбросить настройки');
+                }
+            }
+        });
     }
 
     /**
@@ -359,6 +414,8 @@
         sendTestEmail: sendTestEmail,
         initMailSettings: initMailSettings,
         toggleDebugPanel: toggleDebugPanel,
+        togglePasswordVisibility: togglePasswordVisibility,
+        resetToDefault: resetToDefault,
         switchServiceTab: switchServiceTab,
         copyToClipboard: copyToClipboard,
         updateVerificationHint: updateVerificationHint,
@@ -373,6 +430,8 @@
     window.sendTestEmail = sendTestEmail;
     window.initMailSettings = initMailSettings;
     window.toggleDebugPanel = toggleDebugPanel;
+    window.togglePasswordVisibility = togglePasswordVisibility;
+    window.resetToDefault = resetToDefault;
     window.switchServiceTab = switchServiceTab;
     window.copyToClipboard = copyToClipboard;
     window.updateVerificationHint = updateVerificationHint;

@@ -686,6 +686,7 @@
                                       data-fragment-name="mailSettingsFragment"
                                       data-container-selector=".mail-settings">
 
+                                    <input type="hidden" th:field="*{id}">
 
                                     <!-- SMTP Настройки -->
                                     <div class="settings-section">
@@ -758,9 +759,9 @@
                                                         <input type="password"
                                                                class="form-control"
                                                                id="mail-password"
-                                                               th:field="*{password}"
-                                                               placeholder="••••••••"
-                                                        >
+                                                               name="password"
+                                                               autocomplete="new-password"
+                                                               placeholder="••••••••">
                                                         <button type="button"
                                                                 class="btn btn-outline-secondary toggle-password"
                                                                 onclick="togglePasswordVisibility('mail-password')">
