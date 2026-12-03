@@ -711,3 +711,130 @@ body.modal-open {
         justify-content: center;
     }
 }
+
+/* ============================================================
+   VERIFICATION INSTRUCTION MODAL
+   ============================================================ */
+.verification-modal .modal-content {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: #1b1b1b;
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.verification-modal .modal-header,
+.verification-modal .modal-footer {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.verification-modal .modal-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.verification-modal .modal-title i {
+    margin-right: 7px;
+    color: var(--color-primary);
+}
+
+.verification-modal .close {
+    color: #fff;
+    opacity: 0.7;
+    text-shadow: none;
+}
+
+.verification-modal .close:hover {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+.verification-instruction {
+    color: #b8b8c4;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.verification-instruction__lead {
+    margin: 0 0 18px;
+    color: #d0d0d8;
+}
+
+.verification-instruction__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    margin: 0 0 20px;
+    list-style: none;
+}
+
+.verification-instruction__steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.verification-instruction__number {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(228, 56, 28, 0.45);
+    border-radius: 50%;
+    background: rgba(228, 56, 28, 0.14);
+    color: var(--color-primary);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+}
+
+.verification-instruction__steps strong {
+    color: #fff;
+}
+
+.verification-instruction__steps p {
+    margin: 3px 0 0;
+    color: #9a9a9a;
+}
+
+.verification-instruction__steps a {
+    color: var(--color-primary);
+}
+
+.verification-instruction code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ffc107;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.verification-instruction__note {
+    padding: 9px 12px;
+    border-left: 2px solid #ffc107;
+    border-radius: 4px;
+    background: rgba(255, 193, 7, 0.05);
+    color: #9a9a9a;
+    font-size: 12px;
+}
+
+.verification-instruction__note i {
+    margin-right: 5px;
+    color: #ffc107;
+}
+
+.verification-help-btn {
+    margin-top: 14px;
+}
+
+@media (max-width: 767px) {
+    .verification-modal .modal-body {
+        padding: 16px;
+    }
+}

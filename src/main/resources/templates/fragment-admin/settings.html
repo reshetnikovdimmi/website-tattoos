@@ -1079,12 +1079,17 @@
                      aria-labelledby="v-mail-tab" tabindex="0">
 
                     <div class="settings-body">
-                        <div th:fragment="verificationFragment" class="verification-section">
+                        <div class="verification-section">
+                            <th:block th:fragment="verificationFragment">
                             <section class="admin-section spad">
                                 <div class="container">
                                     <div class="section-title-modern text-center">
                                         <h2><i class="fa fa-search"></i> Подтверждение прав на сайт</h2>
                                         <p>Верификация в Яндекс.Вебмастер и Google Search Console</p>
+                                        <button type="button" class="price-admin__edit verification-help-btn"
+                                                data-toggle="modal" data-target="#verificationHelpModal">
+                                            <i class="fa fa-question-circle"></i> Как получить код верификации
+                                        </button>
                                     </div>
 
                                     <!-- Список существующих верификаций -->
@@ -1284,52 +1289,9 @@
                                         </div>
                                     </div>
 
-                                    <!-- Инструкция по шагам -->
-                                    <div class="admin-card instruction-card">
-                                        <div class="admin-card-header">
-                                            <i class="fa fa-question-circle"></i>
-                                            <h4>Как получить код верификации</h4>
-                                        </div>
-                                        <div class="admin-card-body">
-                                            <div class="instruction-steps-compact">
-                                                <div class="instruction-step-compact">
-                                                    <div class="step-number">1</div>
-                                                    <div class="step-text">
-                                                        <strong>Яндекс:</strong> <a href="https://webmaster.yandex.ru/"
-                                                                                    target="_blank">webmaster.yandex.ru</a>
-                                                        → Добавить сайт → Подтвердить права<br>
-                                                        <strong>Google:</strong> <a
-                                                            href="https://search.google.com/search-console"
-                                                            target="_blank">Search Console</a> → Добавить ресурс →
-                                                        Подтвердить
-                                                    </div>
-                                                </div>
-                                                <div class="instruction-step-compact">
-                                                    <div class="step-number">2</div>
-                                                    <div class="step-text">
-                                                        Выберите удобный способ (рекомендуем <strong>Мета-тег</strong> —
-                                                        он работает мгновенно, без загрузки файлов).
-                                                    </div>
-                                                </div>
-                                                <div class="instruction-step-compact">
-                                                    <div class="step-number">3</div>
-                                                    <div class="step-text">
-                                                        Скопируйте предложенный код (например,
-                                                        <code>1234567890abcdef</code> для мета-тега или имя файла <code>yandex_123.html</code>).
-                                                    </div>
-                                                </div>
-                                                <div class="instruction-step-compact">
-                                                    <div class="step-number">4</div>
-                                                    <div class="step-text">
-                                                        Вставьте код в форму выше, сохраните, затем нажмите «Проверить»
-                                                        в панели поисковой системы.
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                             </section>
+                            </th:block>
                         </div>
                     </div>
                 </div>

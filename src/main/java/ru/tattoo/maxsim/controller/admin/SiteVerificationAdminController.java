@@ -56,14 +56,14 @@ public class SiteVerificationAdminController {
         verificationService.save(verification);
         model.addAttribute("verifications", verificationService.getAll());
 
-        return "fragment-admin :: verificationFragment";
+        return "fragment-admin/settings :: verificationFragment";
     }
 
-    @GetMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     public String deleteVerification(@PathVariable Long id, Model model) {
         verificationService.delete(id);
         model.addAttribute("verifications", verificationService.getAll());
-        return "fragment-admin :: verificationFragment";
+        return "fragment-admin/settings :: verificationFragment";
     }
 
     @PostMapping("/toggle/{id}")
@@ -74,6 +74,6 @@ public class SiteVerificationAdminController {
             verificationService.save(v);
         });
         model.addAttribute("verifications", verificationService.getAll());
-        return "fragment-admin :: verificationFragment";
+        return "fragment-admin/settings :: verificationFragment";
     }
 }
