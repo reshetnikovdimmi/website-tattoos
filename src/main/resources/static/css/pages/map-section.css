@@ -277,12 +277,49 @@
 }
 
 .map-contact-form .contact-form {
-    padding: 0;
+    padding: 22px;
     background: transparent;
 }
 
 .map-contact-form .contact-form__body {
     margin-top: 0;
+}
+
+/* Кнопка отправки внутри формы карты */
+.map-contact-form .contact-form__form .app-form__actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-contact-form .contact-form__form .app-form__actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(228, 56, 28, 0.3);
+}
+
+.map-contact-form .contact-form__form .app-form__actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* На /contact форма уже на 30% */
+.contact-map-page .map-contact-form {
+    width: 70%;
+    max-width: 900px;
 }
 
 /* ------------------------------
@@ -344,5 +381,10 @@
 
     .contact-map-page .map-showcase__aside {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-map-page .map-contact-form {
+        width: 100%;
+        max-width: none;
     }
 }
