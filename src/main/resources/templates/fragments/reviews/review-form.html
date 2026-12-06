@@ -17,6 +17,8 @@
                           action="/reviews/import" method="post"
                           class="app-form app-form--media review-form__form">
 
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
                         <div class="review-form__grid">
                             <div class="review-form__media">
                                 <button type="button" class="review-form__upload" onclick="showModals()">

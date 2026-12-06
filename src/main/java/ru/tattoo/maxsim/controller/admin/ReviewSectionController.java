@@ -25,7 +25,7 @@ public class ReviewSectionController extends CRUDController <ReviewSection, Long
 
     @Override
     protected String getFragmentName() {
-        return "fragment-admin";
+        return "fragment-admin/reviews";
     }
 
     @Override
@@ -37,7 +37,7 @@ public class ReviewSectionController extends CRUDController <ReviewSection, Long
     protected void updateSection(Model model) {
         List<ReviewSection> sections = reviewSectionService.findAll();
         log.info("Получено {} секций: {}", sections.size(), sections);
-        model.addAttribute("reviewsEntity", sections.get(0));
+        model.addAttribute("reviewsEntity", sections.isEmpty() ? new ReviewSection() : sections.get(0));
 
     }
 }

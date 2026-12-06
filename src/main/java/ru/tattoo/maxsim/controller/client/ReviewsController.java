@@ -86,6 +86,8 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
             return "redirect:/login";
         }
 
+        // Отзыв всегда создаётся заново: id из формы не должен перезаписывать чужую запись.
+        object.setId(null);
         getService().create(object);
         updateSection(model);
 
