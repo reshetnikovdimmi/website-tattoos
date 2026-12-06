@@ -370,6 +370,7 @@
 
 .contact-map-page .map-showcase__aside {
     display: flex;
+    flex-direction: row;
     flex-wrap: nowrap;
     align-items: flex-start;
     justify-content: center;
