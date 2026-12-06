@@ -316,10 +316,10 @@
     cursor: wait;
 }
 
-/* На /contact форма уже на 30% */
+/* На /contact карточка и форма центрируются как единый блок */
 .contact-map-page .map-contact-form {
-    width: 70%;
-    max-width: 900px;
+    width: 100%;
+    max-width: 720px;
 }
 
 /* ------------------------------
@@ -369,9 +369,23 @@
 }
 
 .contact-map-page .map-showcase__aside {
-    display: grid;
-    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.contact-map-page .map-contact-card {
+    flex: 0 0 320px;
+    max-width: 320px;
+}
+
+.contact-map-page .map-contact-form {
+    flex: 0 1 720px;
 }
 
 @media (max-width: 991px) {
@@ -380,10 +394,13 @@
     }
 
     .contact-map-page .map-showcase__aside {
-        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
+        align-items: stretch;
     }
 
+    .contact-map-page .map-contact-card,
     .contact-map-page .map-contact-form {
+        flex: 1 1 auto;
         width: 100%;
         max-width: none;
     }
