@@ -15,7 +15,7 @@
                 </div>
 
                 <div class="modal-body">
-                    <div class="review-picker" th:fragment="reviewPicker">
+                    <div class="review-picker" th:fragment="reviewPicker" th:if="${gallery != null}">
                         <div class="review-picker__grid">
                             <button type="button" class="review-picker__item"
                                     th:each="img : ${gallery.items}"

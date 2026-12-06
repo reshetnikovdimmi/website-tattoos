@@ -57,6 +57,13 @@ class ReviewPickerTemplateTest {
                 "Показывать:");
     }
 
+    @Test
+    void pickerDoesNotFailWithoutGalleryData() {
+        String html = render(new HashMap<>());
+
+        assertThat(html).doesNotContain("review-picker__grid");
+    }
+
     private String render(Map<String, Object> variables) {
         MockServletContext servletContext = new MockServletContext();
         JakartaServletWebApplication application =

@@ -55,6 +55,8 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
     protected void updateSection(Model model) {
         model.addAttribute("reviewsEntity", new ReviewsUser());
         model.addAttribute("reviews", reviewService.findAll());
+        model.addAttribute("gallery", imagesService.getGalleryPage(
+                GalleryQuery.of(PAGE_NUMBER, PageSize.IMG_9.getPageSize(), null), null));
     }
 
     @GetMapping({"", "/"})
