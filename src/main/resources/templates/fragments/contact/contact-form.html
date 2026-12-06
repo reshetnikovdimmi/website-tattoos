@@ -7,7 +7,6 @@
             <form th:fragment="contact-form-form"
                   method="post"
                   th:action="@{/contact/send-mail}"
-                  th:object="${details}"
                   onsubmit="submitForm(event)"
                   data-fragment-name="contact-form"
                   data-container-selector=".contact-form__body"
