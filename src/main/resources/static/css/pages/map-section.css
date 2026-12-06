@@ -21,7 +21,7 @@
 .map-showcase__grid {
     width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
     gap: 24px;
     align-items: stretch;
 }
@@ -93,6 +93,11 @@
     min-height: 500px;
     padding: 0;
     background: transparent;
+}
+
+/* Убираем подпись, которую Яндекс.Карты добавляют перед iframe. */
+.map-showcase .map-widget > div > a {
+    display: none;
 }
 
 .map-showcase .map-widget {
