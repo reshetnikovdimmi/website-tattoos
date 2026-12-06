@@ -4,9 +4,9 @@
 
 ## Задача
 
-Привести форму отзывов на `/reviews` и `/contact` к контракту:
+Привести форму отзывов на `/reviews` к контракту:
 
-- форма открывается на обеих страницах;
+- форма открывается на `/reviews`;
 - при клике на превью открывается модальное окно с работами из галереи;
 - при выборе работы она показывается в форме и сохраняется вместе с отзывом;
 - отзыв сохраняется без 500;
@@ -52,12 +52,11 @@
    - сохраняет через `reviewService.create`;
    - `updateSection` добавляет `reviewsEntity`, `reviews`, `gallery`;
    - возвращает `reviews::fragment-reviews`.
-8. `/contact` должен получать `reviewsEntity` и `gallery` из `ContactController`.
-9. CSS:
+8. CSS:
    - форма — `pages/review-form.css`;
    - модалка — `components/modal.css`;
    - не добавлять inline-стили.
-10. После изменения ассетов обновить cache-busting версии.
+9. После изменения ассетов обновить cache-busting версии.
 
 ## Запрещено
 
@@ -72,7 +71,7 @@
 ## Проверка
 
 ```bash
-./mvnw -Dtest=ReviewPickerTemplateTest,ContactControllerTest,MapTemplateTest,FormMarkupTest test
+./mvnw -Dtest=ReviewPickerTemplateTest,MapTemplateTest,FormMarkupTest test
 ```
 
 Вручную:
@@ -80,8 +79,7 @@
 1. `/reviews`: открыть модалку, выбрать изображение, проверить превью и `imageName`.
 2. Отправить отзыв под авторизованным пользователем.
 3. Проверить запись в БД и отсутствие 500.
-4. Повторить на `/contact`.
-5. Проверить пагинацию модалки.
+4. Проверить пагинацию модалки.
 
 В ответе укажи:
 

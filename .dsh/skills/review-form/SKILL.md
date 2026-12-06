@@ -1,13 +1,13 @@
 ---
 name: review-form
-description: Use when changing the public review form, the gallery image-picker modal, the review save flow, or the /reviews and /contact review sections in this project.
+description: Use when changing the public review form, the gallery image-picker modal, the review save flow, or the /reviews page in this project.
 ---
 
 # Review Form
 
 ## Overview
 
-Одна общая форма отзыва для `/reviews` и `/contact`. Изображение не загружается файлом, а
+Одна общая форма отзыва для `/reviews`. Изображение не загружается файлом, а
 выбирается из галереи через Bootstrap-модалку. Сохранение — AJAX POST на `/reviews/import`.
 
 ## When to Use
@@ -70,7 +70,7 @@ description: Use when changing the public review form, the gallery image-picker 
 ## Verification
 
 ```bash
-./mvnw -Dtest=ReviewPickerTemplateTest,ContactControllerTest,MapTemplateTest,FormMarkupTest test
+./mvnw -Dtest=ReviewPickerTemplateTest,MapTemplateTest,FormMarkupTest test
 ```
 
 Проверить вручную: открыть модалку, выбрать изображение, отправить отзыв, увидеть запись и превью.

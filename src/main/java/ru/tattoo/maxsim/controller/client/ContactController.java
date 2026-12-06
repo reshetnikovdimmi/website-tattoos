@@ -9,13 +9,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.model.ContactInfo;
 import ru.tattoo.maxsim.model.EmailDetails;
-import ru.tattoo.maxsim.model.ReviewsUser;
-import ru.tattoo.maxsim.model.DTO.GalleryQuery;
 import ru.tattoo.maxsim.service.interf.ContactInfoService;
 import ru.tattoo.maxsim.service.ContactRateLimitService;
 import ru.tattoo.maxsim.service.interf.EmailService;
-import ru.tattoo.maxsim.service.interf.ImagesQueryService;
-import ru.tattoo.maxsim.util.PageSize;
 
 import java.util.List;
 
@@ -31,16 +27,12 @@ public class ContactController {
     private final EmailService emailService;
     private final ContactInfoService contactInfoService;
     private final ContactRateLimitService rateLimitService;
-    private final ImagesQueryService imagesQueryService;
 
     @GetMapping({"", "/"})
     public String contact(Model model) {
         model.addAttribute("details", new EmailDetails());
         List<ContactInfo> contacts = contactInfoService.findAll();
         model.addAttribute("contact", contacts);
-        model.addAttribute("reviewsEntity", new ReviewsUser());
-        model.addAttribute("gallery", imagesQueryService.getGalleryPage(
-                GalleryQuery.of(0, PageSize.IMG_9.getPageSize(), null), null));
         return "contact";
     }
 
