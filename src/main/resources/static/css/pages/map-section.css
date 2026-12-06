@@ -318,3 +318,31 @@
         padding: 18px;
     }
 }
+
+
+/* ------------------------------
+   Контактная страница: карта сверху, форма снизу
+------------------------------ */
+.contact-map-page .map-showcase {
+    padding-top: 150px;
+}
+
+.contact-map-page .map-showcase__grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.contact-map-page .map-showcase__aside {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    align-items: start;
+}
+
+@media (max-width: 991px) {
+    .contact-map-page .map-showcase {
+        padding-top: 120px;
+    }
+
+    .contact-map-page .map-showcase__aside {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

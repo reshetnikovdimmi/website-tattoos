@@ -201,8 +201,8 @@ Pagination.load(url, target) // fetch + AbortController + history.pushState
 ### Этап 5. CSS + cache-bust
 
 1. `components/pagination.css`/`media-grid.css`; удалить старые `.row`-правила для сетки.
-2. `main.css`: `v=22` у изменённых импортов; `main.css?v=22` во всех шаблонах.
-3. Проверить Cloudflare: `?v=22` отдаёт новый CSS.
+2. `main.css`: `v=23` у изменённых импортов; `main.css?v=23` во всех шаблонах.
+3. Проверить Cloudflare: `?v=23` отдаёт новый CSS.
 
 ### Этап 6. Тесты/очистка ✅ ВЫПОЛНЕНО
 
@@ -243,7 +243,7 @@ grep -rn "pageSize\|number" src/main/java/ru/tattoo/maxsim/model/DTO  # пуст
 grep -n "RequestParam" src/main/java/ru/tattoo/maxsim/controller/*/Gallery*Controller.java
 
 # 4. cache
-grep -rl "main.css(v=22)" src/main/resources/templates --include=*.html | wc -l  # 11
+grep -rl "main.css(v=23)" src/main/resources/templates --include=*.html | wc -l  # 11
 grep -n "pagination.css?v=6\|media-grid.css?v=6" src/main/resources/static/css/main.css
 ```
 
