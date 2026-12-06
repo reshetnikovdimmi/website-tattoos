@@ -12,7 +12,9 @@ import ru.tattoo.maxsim.model.*;
 import ru.tattoo.maxsim.model.DTO.BackupSet;
 import ru.tattoo.maxsim.model.DTO.DiskItem;
 import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
+import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.service.BackupSettingsService;
+import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.HtmlSanitizerService;
 import ru.tattoo.maxsim.service.interf.*;
 
@@ -41,6 +43,8 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     private BackupSettingsService settingsService;
     @Autowired
     private HtmlSanitizerService htmlSanitizerService;
+    @Autowired
+    private SiteChromeService siteChromeService;
 
     @GetMapping({"", "/"})
     public String getGalleryFragment(Model model, HttpServletRequest request) {
@@ -62,6 +66,19 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     }
 
 
+    @Override
+    @PostMapping("/import")
+    public String createEntity(@ModelAttribute("entity") SettingWebsite object,
+                               @RequestParam(value = "fragment", required = false) String fragmentName,
+                               Model model) throws IOException, ParseException {
+        String view = super.createEntity(object, fragmentName, model);
+        siteChromeService.evict();
+        SiteChrome chrome = siteChromeService.load();
+        model.addAttribute("setting", chrome.settings());
+        model.addAttribute("contactInfo", chrome.contactInfo());
+        return view;
+    }
+
     @PostMapping("/contact/import")
     public String createContact(@ModelAttribute() ContactInfo object,
                          Model model) throws IOException, ParseException {
@@ -81,16 +98,18 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         }
 
         contactInfoService.create(object);
+        siteChromeService.evict();
+        SiteChrome chrome = siteChromeService.load();
         model.addAttribute("contactInfo",
-                contactInfoService.findAll().stream().findFirst().orElse(object));
+                chrome.contactInfo() != null ? chrome.contactInfo() : object);
         return getFragmentName() + "::contact-admin";
     }
 
     @GetMapping("/footer-fragment")
     public String getFooterFragment(Model model) {
-        model.addAttribute("setting", settingWebsiteService.findAll());
-        model.addAttribute("contactInfo",
-                contactInfoService.findAll().stream().findFirst().orElse(null));
+        SiteChrome chrome = siteChromeService.load();
+        model.addAttribute("setting", chrome.settings());
+        model.addAttribute("contactInfo", chrome.contactInfo());
         return "fragments::footer";
     }
 
@@ -101,10 +120,11 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         log.debug("ID объекта SettingWebsite до обработки: {}", object.getId());
 
         settingWebsiteService.create(object);
+        siteChromeService.evict();
+        SiteChrome chrome = siteChromeService.load();
 
-        model.addAttribute("setting", settingWebsiteService.findAll());
-        model.addAttribute("contactInfo",
-                contactInfoService.findAll().stream().findFirst().orElse(null));
+        model.addAttribute("setting", chrome.settings());
+        model.addAttribute("contactInfo", chrome.contactInfo());
 
         return "fragments::footer";
     }
@@ -119,8 +139,12 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         log.debug("Детали объекта до обработки: {}", object != null ? object.toString() : "null");
 
         getService().saveImg(fileImport, object);
+        siteChromeService.evict();
+        SiteChrome chrome = siteChromeService.load();
 
         updateSection(model);
+        model.addAttribute("setting", chrome.settings());
+        model.addAttribute("contactInfo", chrome.contactInfo());
 
         return getFragmentName() + "::" + fragmentName;
     }
@@ -137,8 +161,12 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
                 fragmentName);
 
         getService().saveImg(fileImport, object);
+        siteChromeService.evict();
+        SiteChrome chrome = siteChromeService.load();
 
         updateSection(model);
+        model.addAttribute("setting", chrome.settings());
+        model.addAttribute("contactInfo", chrome.contactInfo());
 
         return getFragmentName() + "::" + fragmentName;
     }
@@ -160,8 +188,6 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     @Override
     protected void updateSection(Model model) {
         model.addAttribute("users", userService.findAll());
-        model.addAttribute("setting", settingWebsiteService.findAll());
-        model.addAttribute("contactInfo", contactInfoService.findAll().stream().findFirst().orElse(null));
         model.addAttribute("mailSettings", mailSettingsService.getSettings());
         model.addAttribute("verifications", verificationService.getAll());
         model.addAttribute("backup", settingsService.getOrCreate());

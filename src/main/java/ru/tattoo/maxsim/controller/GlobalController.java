@@ -2,14 +2,12 @@ package ru.tattoo.maxsim.controller;
 
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import ru.tattoo.maxsim.model.ContactInfo;
-import ru.tattoo.maxsim.repository.ContactInfoRepository;
-import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
-import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
+import lombok.RequiredArgsConstructor;
+import ru.tattoo.maxsim.model.DTO.SiteChrome;
+import ru.tattoo.maxsim.service.SiteChromeService;
 
 /**
  * Глобальные атрибуты модели (футер) для контроллеров приложения.
@@ -17,17 +15,16 @@ import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
  * дергает БД на каждый health-check и ломает проверку живости.
  */
 @ControllerAdvice(basePackages = "ru.tattoo.maxsim.controller")
+@RequiredArgsConstructor
 public class GlobalController {
-    @Autowired
-    private ContactInfoRepository contactInfoRepository;
-    @Autowired
-    private SettingWebsiteService settingWebsiteService;
 
+    private final SiteChromeService siteChromeService;
 
     @ModelAttribute
     public void addGlobalData(Model model) {
-        model.addAttribute("contactInfo", contactInfoRepository.findLimit());
-        model.addAttribute("setting", settingWebsiteService.findAll());
+        SiteChrome chrome = siteChromeService.load();
+        model.addAttribute("contactInfo", chrome.contactInfo());
+        model.addAttribute("setting", chrome.settings());
     }
 
     @ModelAttribute("servletPath")

@@ -7,7 +7,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import ru.tattoo.maxsim.model.*;
-import ru.tattoo.maxsim.repository.ContactInfoRepository;
 import ru.tattoo.maxsim.service.interf.*;
 
 
@@ -22,9 +21,7 @@ public class AdminController {
     private final SketchesService sketchesService;
     private final CommitsService commitsService;
     private final HomeService homeService;
-    private final ContactInfoRepository contactInfoRepository;
     private final BlogService blogService;
-    private final SettingWebsiteService settingWebsiteService;
 
     // Конструктор (вместо @Autowired на полях)
     public AdminController(
@@ -34,18 +31,14 @@ public class AdminController {
             SketchesService sketchesService,
             CommitsService commitsService,
             HomeService homeService,
-            ContactInfoRepository contactInfoRepository,
-            BlogService blogService,
-            SettingWebsiteService settingWebsiteService) {
+            BlogService blogService) {
         this.imagesService = imagesService;
         this.reviewService = reviewService;
         this.userService = userService;
         this.sketchesService = sketchesService;
         this.commitsService = commitsService;
         this.homeService = homeService;
-        this.contactInfoRepository = contactInfoRepository;
         this.blogService = blogService;
-        this.settingWebsiteService = settingWebsiteService;
     }
 
     @GetMapping({"", "/"})
@@ -69,8 +62,6 @@ public class AdminController {
         model.addAttribute("commits", commitsService.findAll());
         model.addAttribute("gallery", imagesService.findAll());
         model.addAttribute("blog", blogService.findAll());
-        model.addAttribute("setting", settingWebsiteService.findAll());
-        model.addAttribute("contactInfo", contactInfoRepository.findAll().stream().findFirst().orElse(null));
 
         // Пустые сущности для форм
         model.addAttribute("sketchesEntity", new Sketches());

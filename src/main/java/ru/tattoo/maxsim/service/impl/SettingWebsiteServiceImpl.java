@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import ru.tattoo.maxsim.model.SettingWebsite;
 import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
@@ -30,6 +31,7 @@ public class SettingWebsiteServiceImpl extends AbstractCRUDService<SettingWebsit
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
     public void create(SettingWebsite entity) {
         if (entity.getId() != null) {
             log.debug("Сохранение сущности SettingWebsite с id: {}", entity.getId());

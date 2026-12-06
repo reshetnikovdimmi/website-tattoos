@@ -2,15 +2,19 @@ package ru.tattoo.maxsim.controller;
 
 import io.qameta.allure.Allure;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.tattoo.maxsim.controller.admin.HeroSectionController;
+import ru.tattoo.maxsim.model.DTO.SiteChrome;
+import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.HeroSectionService;
 import ru.tattoo.maxsim.service.interf.HomeService;
 import ru.tattoo.maxsim.storage.ImageStorage;
@@ -36,6 +40,15 @@ public class HeroSectionControllerTest {
 
     @Mock
     private ImageStorage imageStorage;
+
+    @MockitoBean
+    private SiteChromeService siteChromeService;
+
+    @BeforeEach
+    void setUpGlobalChrome() {
+        org.mockito.Mockito.when(siteChromeService.load())
+                .thenReturn(new SiteChrome(null, java.util.List.of()));
+    }
 
     @Nested
     @DisplayName("2.2.1 Получение главной страницы")

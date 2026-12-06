@@ -1,5 +1,6 @@
 package ru.tattoo.maxsim.templates;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -12,10 +13,12 @@ import ru.tattoo.maxsim.config.StorageProperties;
 import ru.tattoo.maxsim.controller.admin.BackupSettingsController;
 import ru.tattoo.maxsim.model.BackupSettings;
 import ru.tattoo.maxsim.model.DTO.DiskItem;
+import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.repository.ContactInfoRepository;
 import ru.tattoo.maxsim.service.BackupJobService;
 import ru.tattoo.maxsim.service.BackupSettingsService;
 import ru.tattoo.maxsim.service.RestoreJobService;
+import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
 import ru.tattoo.maxsim.service.interf.SiteVerificationService;
 
@@ -60,6 +63,14 @@ class AdminBackupTemplateTest {
 
     @MockitoBean
     private SiteVerificationService siteVerificationService;
+
+    @MockitoBean
+    private SiteChromeService siteChromeService;
+
+    @BeforeEach
+    void setUpGlobalChrome() {
+        when(siteChromeService.load()).thenReturn(new SiteChrome(null, List.of()));
+    }
 
     @Test
     @WithMockUser(authorities = "ADMIN")

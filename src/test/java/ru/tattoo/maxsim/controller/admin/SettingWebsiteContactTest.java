@@ -5,7 +5,9 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.ui.ExtendedModelMap;
 import ru.tattoo.maxsim.model.ContactInfo;
 import ru.tattoo.maxsim.model.SettingWebsite;
+import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.service.HtmlSanitizerService;
+import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.ContactInfoService;
 import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
 
@@ -22,16 +24,18 @@ class SettingWebsiteContactTest {
     private final ContactInfoService contactInfoService = mock(ContactInfoService.class);
     private final SettingWebsiteService settingWebsiteService = mock(SettingWebsiteService.class);
     private final HtmlSanitizerService htmlSanitizerService = mock(HtmlSanitizerService.class);
+    private final SiteChromeService siteChromeService = mock(SiteChromeService.class);
 
     @Test
     void contactSaveReturnsContactFragmentAndRefreshesFooterData() throws Exception {
         ReflectionTestUtils.setField(controller, "contactInfoService", contactInfoService);
         ReflectionTestUtils.setField(controller, "htmlSanitizerService", htmlSanitizerService);
+        ReflectionTestUtils.setField(controller, "siteChromeService", siteChromeService);
 
         ContactInfo contact = new ContactInfo();
         contact.setId(1L);
         contact.setTell("+7 900 000-00-00");
-        when(contactInfoService.findAll()).thenReturn(List.of(contact));
+        when(siteChromeService.load()).thenReturn(new SiteChrome(contact, List.of()));
 
         ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.createContact(contact, model);
@@ -45,8 +49,8 @@ class SettingWebsiteContactTest {
     void footerSaveReturnsExistingFooterFragment() throws Exception {
         ReflectionTestUtils.setField(controller, "contactInfoService", contactInfoService);
         ReflectionTestUtils.setField(controller, "settingWebsiteService", settingWebsiteService);
-        when(contactInfoService.findAll()).thenReturn(List.of());
-        when(settingWebsiteService.findAll()).thenReturn(List.of());
+        ReflectionTestUtils.setField(controller, "siteChromeService", siteChromeService);
+        when(siteChromeService.load()).thenReturn(new SiteChrome(null, List.of()));
 
         ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.createFooter(new SettingWebsite(), model);
@@ -58,10 +62,8 @@ class SettingWebsiteContactTest {
 
     @Test
     void footerFragmentUsesCurrentContactData() {
-        ReflectionTestUtils.setField(controller, "contactInfoService", contactInfoService);
-        ReflectionTestUtils.setField(controller, "settingWebsiteService", settingWebsiteService);
-        when(contactInfoService.findAll()).thenReturn(List.of());
-        when(settingWebsiteService.findAll()).thenReturn(List.of());
+        ReflectionTestUtils.setField(controller, "siteChromeService", siteChromeService);
+        when(siteChromeService.load()).thenReturn(new SiteChrome(null, List.of()));
 
         ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.getFooterFragment(model);

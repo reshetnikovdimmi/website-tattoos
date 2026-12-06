@@ -33,7 +33,6 @@ public class ContactController {
         model.addAttribute("details", new EmailDetails());
         List<ContactInfo> contacts = contactInfoService.findAll();
         model.addAttribute("contact", contacts);
-        model.addAttribute("contactInfo", contacts.stream().findFirst().orElse(null));
         return "contact";
     }
 
