@@ -1,45 +1,67 @@
 <!DOCTYPE html>
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="map">
     <!-- Map Section Begin -->
-    <section class="map-section" th:each="current : ${contact}">
-        <div class="container-fluid px-0">
-            <div class="row g-0">
-                <!-- Яндекс.Карта (iframe) -->
-                <div class="col-lg-8 position-relative">
-                    <div class="map-widget-wrapper">
-                        <div th:replace="~{fragments/contact/map-widget.html :: map-widget}"></div>
+    <section class="map-showcase">
+        <div class="container">
+            <div class="map-showcase__grid" th:each="current : ${contact}">
+                <div class="map-showcase__main">
+                    <div class="map-showcase__heading">
+                        <span class="map-showcase__eyebrow">Как нас найти</span>
+                        <h2>Приходите в студию</h2>
+                        <p>Мы находимся по адресу:
+                            <strong th:text="${current.address ?: 'адрес уточняется'}">г. Омск</strong>
+                        </p>
+                    </div>
+
+                    <div class="map-showcase__frame">
+                        <div class="map-widget-wrapper">
+                            <div th:if="${current.mapIframe != null and !current.mapIframe.isEmpty()}"
+                                 th:replace="~{fragments/contact/map-widget.html :: map-widget}"></div>
+                            <div class="map-showcase__empty"
+                                 th:unless="${current.mapIframe != null and !current.mapIframe.isEmpty()}">
+                                <i class="fa fa-map-o"></i>
+                                <span>Карта пока не настроена</span>
+                            </div>
+                        </div>
+                        <a th:href="'https://yandex.ru/maps/?rtext=~' + ${current.longitude} + ',' + ${current.latitude}"
+                           target="_blank" rel="noopener" class="map-showcase__route">
+                            <i class="fa fa-location-arrow"></i> Построить маршрут
+                        </a>
                     </div>
                 </div>
 
-                <!-- Блок с контактами -->
-                <div class="col-lg-4">
-                    <div class="map-contact-info">
-                        <div class="info-block">
-                            <div class="map-hover">
-                                <div class="map-hover-content">
-                                    <div class="map-hover-icon">
-                                        <i class="icon_pin_alt"></i>
-                                    </div>
-                                    <h5 th:text="${current.name}"></h5>
-                                    <p th:text="${current.address}"></p>
-                                    <ul class="work-time">
-                                        <!-- Динамические часы работы (можно хранить в БД) -->
-                                        <li th:each="hour : ${#strings.arraySplit(current.workHours, ',')}"
-                                            th:text="${hour}">
-                                            <span>Пн-Пт:</span> 09:00 - 18:00
-                                        </li>
-                                    </ul>
-                                    <a th:href="'https://yandex.ru/maps/?rtext=~' + ${current.longitude} + ',' + ${current.latitude}"
-                                       target="_blank"
-                                       class="map-btn">
-                                        Построить маршрут
-                                    </a>
+                <aside class="map-showcase__aside">
+                    <div class="map-contact-card">
+                        <span class="map-contact-card__eyebrow">Контакты</span>
+                        <h3 th:text="${current.name ?: 'R1-TATTOO'}">R1-TATTOO</h3>
+                        <p class="map-contact-card__address">
+                            <i class="fa fa-map-marker"></i>
+                            <span th:text="${current.address ?: 'Адрес уточняется'}">г. Омск</span>
+                        </p>
+
+                        <ul class="map-contact-list">
+                            <li th:if="${current.tell != null and !current.tell.isEmpty()}">
+                                <i class="fa fa-phone"></i>
+                                <a th:href="'tel:' + ${current.tell}" th:text="${current.tell}">+7 (XXX) XXX-XX-XX</a>
+                            </li>
+                            <li th:if="${current.email != null and !current.email.isEmpty()}">
+                                <i class="fa fa-envelope-o"></i>
+                                <a th:href="'mailto:' + ${current.email}" th:text="${current.email}">studio@example.com</a>
+                            </li>
+                            <li th:if="${current.workHours != null and !current.workHours.isEmpty()}">
+                                <i class="fa fa-clock-o"></i>
+                                <div class="map-contact-list__hours">
+                                    <span th:each="hour : ${#strings.arraySplit(current.workHours, ',')}"
+                                          th:text="${hour}">Пн-Пт: 10:00–20:00</span>
                                 </div>
-                            </div>
-                        </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="map-contact-form">
                         <div th:replace="~{fragments/contact/contact-form.html :: contact-form}"></div>
                     </div>
-                </div>
+                </aside>
             </div>
         </div>
     </section>
