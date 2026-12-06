@@ -91,6 +91,6 @@ public class GalleryController {
         GalleryQuery query = GalleryQuery.of(page, size, null);
         model.addAttribute("gallery", imagesService.getGalleryPage(query, null));
         model.addAttribute("images", new Images());
-        return "fragments/modals/image-picker :: image-picker";
+        return "fragments/modals/image-picker :: reviewPicker";
     }
 }

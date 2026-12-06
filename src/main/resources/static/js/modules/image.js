@@ -105,6 +105,13 @@
     }
 
     /**
+     * Открыть модальное окно выбора изображения из галереи.
+     */
+    function showModals() {
+        $('#infoModal').modal('show');
+    }
+
+    /**
      * Выбрать изображение отзыва
      */
     function selectReviewImage(imageName) {
@@ -261,12 +268,18 @@
         }
     }
 
+    $(document).on('click', '[data-review-image]', function (event) {
+        event.preventDefault();
+        selectReviewImage(this.dataset.reviewImage);
+    });
+
     // Экспорт в глобальную область
     window.ImageModule = {
         loadImage: loadImage,
         updateLogoImage: updateLogoImage,
         updateBreadcrumbBackground: updateBreadcrumbBackground,
         previewReviewImage: previewReviewImage,
+        showModals: showModals,
         selectReviewImage: selectReviewImage,
         resetReviewForm: resetReviewForm,
         toggleFeatured: toggleFeatured,
@@ -278,6 +291,7 @@
     window.updateLogoImage = updateLogoImage;
     window.updateBreadcrumbBackground = updateBreadcrumbBackground;
     window.previewReviewImage = previewReviewImage;
+    window.showModals = showModals;
     window.selectReviewImage = selectReviewImage;
     window.resetReviewForm = resetReviewForm;
     window.toggleFeatured = toggleFeatured;

@@ -10,6 +10,7 @@ import ru.tattoo.maxsim.model.EmailDetails;
 import ru.tattoo.maxsim.service.ContactRateLimitService;
 import ru.tattoo.maxsim.service.interf.ContactInfoService;
 import ru.tattoo.maxsim.service.interf.EmailService;
+import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -29,7 +30,8 @@ class ContactControllerTest {
     void setUp() {
         emailService = mock(EmailService.class);
         ContactController controller = new ContactController(
-                emailService, mock(ContactInfoService.class), new ContactRateLimitService());
+                emailService, mock(ContactInfoService.class), new ContactRateLimitService(),
+                mock(ImagesQueryService.class));
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .setViewResolvers(new InternalResourceViewResolver("/WEB-INF/views/", ".html"))
@@ -51,7 +53,8 @@ class ContactControllerTest {
     @Test
     void honeypotReturnsSuccessWithoutCallingEmailService() throws Exception {
         ContactController controller = new ContactController(
-                emailService, mock(ContactInfoService.class), new ContactRateLimitService());
+                emailService, mock(ContactInfoService.class), new ContactRateLimitService(),
+                mock(ImagesQueryService.class));
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .setViewResolvers(new InternalResourceViewResolver("/WEB-INF/views/", ".html"))

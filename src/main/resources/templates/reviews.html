@@ -24,7 +24,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=27)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=29)}" type="text/css">
 </head>
 
 <body>
@@ -73,69 +73,7 @@
                     <div th:replace="~{fragment-admin/reviews::blogreviews}"></div>
                 </div>
 
-                <!-- Форма добавления отзыва -->
-                <div class="contact-form">
-
-                        <h4>Оставить отзыв</h4>
-
-
-                    <div class="form-card-body">
-                        <form onsubmit="submitForm(event)"
-                              enctype="multipart/form-data"
-                              data-fragment-name="fragment-reviews"
-                              data-container-selector=".fragment-reviews"
-                              th:object="${reviewsEntity}"
-                              action="/reviews/import" method="post" class="app-form app-form--media">
-
-                            <!-- Две колонки -->
-                            <div class="form-two-columns">
-                                <div class="form-column-left">
-                                    <!-- Левая колонка - загрузка изображения -->
-
-                                    <div class="upload-area" onclick="showModals()">
-                                        <div class="upload-placeholder" id="reviewPlaceholder">
-                                            <i class="fa fa-cloud-upload"></i>
-                                            <span>Выбрать изображение</span>
-                                        </div>
-                                        <img id="reviewImage" src="#" alt="Preview" class="upload-preview"
-                                             style="display: none;">
-                                        <input type="file" id="fileInput" style="display: none;">
-                                    </div>
-                                    <div class="upload-hint">
-                                        <i class="fa fa-info-circle"></i>
-                                        JPG, PNG, GIF, WEBP (макс. 5MB)
-                                    </div>
-                                    <!-- Скрытое поле для имени изображения -->
-                                    <input type="hidden" id="reviewImageName" name="imageName">
-                                </div>
-
-                                <!-- Правая колонка - описание -->
-                                <div class="form-column-right">
-                                <textarea th:field="*{comment}"
-                                          placeholder="Ваш отзыв..."
-                                          id="Comment"
-                                          name="Comment"
-                                          required
-                                          rows="5"></textarea>
-                                </div>
-                            </div>
-
-                            <!-- Кнопка отправки для авторизованных -->
-                            <div sec:authorize="isAuthenticated()" class="text-center">
-                                <button type="submit" class="c-btn">Отправить отзыв</button>
-                            </div>
-
-                            <!-- Блок для неавторизованных пользователей -->
-                            <div sec:authorize="!isAuthenticated()" class="text-center">
-                                <a href="/login" class="site-btn">Войти</a>
-                                <p class="form-note">
-                                    <i class="fa fa-info-circle"></i>
-                                    Отзывы могут оставлять только зарегистрированные пользователи.
-                                </p>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                <div th:replace="~{fragments/reviews/review-form :: review-form}"></div>
             </div>
         </div>
     </div>

@@ -1,0 +1,229 @@
+/* ============================================================
+   REVIEW FORM — публичная форма отзыва
+   ============================================================ */
+
+.review-form {
+    position: relative;
+    max-width: 980px;
+    margin: 46px auto 0;
+    padding: 30px;
+    border: 1px solid rgba(228, 56, 28, 0.22);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 100% 0, rgba(228, 56, 28, 0.1), transparent 34%),
+        #1b1b1b;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}
+
+.review-form__intro {
+    margin-bottom: 22px;
+}
+
+.review-form__eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-family: "Oswald", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.review-form__intro h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.review-form__intro p {
+    margin: 0;
+    color: #8f8fa8;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.review-form__form {
+    gap: 20px;
+}
+
+.review-form__grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.review-form__media {
+    min-width: 0;
+}
+
+.review-form__upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    padding: 0;
+    border: 1px dashed rgba(228, 56, 28, 0.5);
+    border-radius: 12px;
+    background: #101010;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-form__upload:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(228, 56, 28, 0.1);
+}
+
+.review-form__preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-form__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #8f8fa8;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.review-form__placeholder i {
+    color: var(--color-primary);
+    font-size: 32px;
+    opacity: 0.8;
+}
+
+.review-form__placeholder strong {
+    color: #e8e8ee;
+    font-weight: 600;
+}
+
+.review-form__placeholder small {
+    color: #77778a;
+    font-size: 11px;
+}
+
+.review-form__hint {
+    margin: 10px 0 0;
+    color: #77778a;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.review-form__hint i {
+    margin-right: 4px;
+    color: var(--color-primary);
+}
+
+.review-form__label {
+    display: block;
+    margin-bottom: 7px;
+    color: #a8a8b8;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 12px;
+}
+
+.review-form__content textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.review-form__content textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(228, 56, 28, 0.1);
+}
+
+.review-form__actions,
+.review-form__login {
+    margin-top: 14px;
+}
+
+.review-form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-form__submit:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(228, 56, 28, 0.3);
+}
+
+.review-form__login .form-note {
+    margin: 10px 0 0;
+    color: #77778a;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 12px;
+}
+
+@media (max-width: 767px) {
+    .review-form {
+        padding: 20px;
+    }
+
+    .review-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .review-form__upload {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .review-form__hint {
+        max-width: 340px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+
+.review-form-section {
+    background: #141414;
+}
+
+.review-form-section .review-form {
+    margin-top: 0;
+}

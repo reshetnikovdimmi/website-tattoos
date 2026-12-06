@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+                <div class="review-form" th:fragment="review-form">
+                    <div class="review-form__intro">
+                        <span class="review-form__eyebrow">Ваше мнение</span>
+                        <h3>Оставить отзыв</h3>
+                        <p>Поделитесь впечатлением и прикрепите фото работы из галереи.</p>
+                    </div>
+
+                    <form onsubmit="submitForm(event)"
+                          enctype="multipart/form-data"
+                          data-fragment-name="fragment-reviews"
+                          data-container-selector=".fragment-reviews"
+                          th:object="${reviewsEntity}"
+                          action="/reviews/import" method="post"
+                          class="app-form app-form--media review-form__form">
+
+                        <div class="review-form__grid">
+                            <div class="review-form__media">
+                                <button type="button" class="review-form__upload" onclick="showModals()">
+                                    <img id="reviewImage" src="#" alt="Превью отзыва"
+                                         class="review-form__preview" style="display: none;">
+                                    <span id="reviewPlaceholder" class="review-form__placeholder">
+                                        <i class="fa fa-picture-o"></i>
+                                        <strong>Выбрать изображение</strong>
+                                        <small>Из галереи работ</small>
+                                    </span>
+                                </button>
+                                <p class="review-form__hint">
+                                    <i class="fa fa-info-circle"></i>
+                                    Нажмите на превью и выберите работу из галереи.
+                                </p>
+                                <input type="hidden" id="reviewImageName" name="imageName">
+                            </div>
+
+                            <div class="review-form__content">
+                                <label for="comment" class="review-form__label">Ваш отзыв</label>
+                                <textarea th:field="*{comment}"
+                                          id="comment"
+                                          placeholder="Расскажите о работе, мастере и результате..."
+                                          required
+                                          rows="7"></textarea>
+
+                                <div sec:authorize="isAuthenticated()" class="review-form__actions">
+                                    <button type="submit" class="review-form__submit">
+                                        <i class="fa fa-paper-plane"></i> Отправить отзыв
+                                    </button>
+                                </div>
+
+                                <div sec:authorize="!isAuthenticated()" class="review-form__login">
+                                    <a href="/login" class="review-form__submit">Войти</a>
+                                    <p class="form-note">
+                                        <i class="fa fa-info-circle"></i>
+                                        Отзывы могут оставлять только зарегистрированные пользователи.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+</body>
+</html>

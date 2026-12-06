@@ -94,7 +94,7 @@
      */
     function goToReviewsPage(page, size) {
         $.get('/gallery/reviews/' + page + '/' + size, {}, function (data) {
-            $('.modal-img').html(data);
+            $('.review-picker').replaceWith(data);
         });
     }
 
