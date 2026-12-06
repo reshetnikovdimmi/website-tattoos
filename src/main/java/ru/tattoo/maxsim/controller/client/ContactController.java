@@ -7,10 +7,13 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpServletRequest;
 import ru.tattoo.maxsim.exceptions.ValidationException;
+import ru.tattoo.maxsim.model.ContactInfo;
 import ru.tattoo.maxsim.model.EmailDetails;
 import ru.tattoo.maxsim.service.interf.ContactInfoService;
 import ru.tattoo.maxsim.service.ContactRateLimitService;
 import ru.tattoo.maxsim.service.interf.EmailService;
+
+import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
@@ -28,7 +31,9 @@ public class ContactController {
     @GetMapping({"", "/"})
     public String contact(Model model) {
         model.addAttribute("details", new EmailDetails());
-        model.addAttribute("contact", contactInfoService.findAll());
+        List<ContactInfo> contacts = contactInfoService.findAll();
+        model.addAttribute("contact", contacts);
+        model.addAttribute("contactInfo", contacts.stream().findFirst().orElse(null));
         return "contact";
     }
 

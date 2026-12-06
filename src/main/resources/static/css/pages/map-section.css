@@ -11,7 +11,15 @@
     overflow: hidden;
 }
 
+.map-showcase__container {
+    width: 100%;
+    max-width: none;
+    padding-right: clamp(20px, 3vw, 56px);
+    padding-left: clamp(20px, 3vw, 56px);
+}
+
 .map-showcase__grid {
+    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
     gap: 24px;

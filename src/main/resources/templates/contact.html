@@ -38,7 +38,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=19)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=20)}" type="text/css">
     <!-- Yandex.RTB -->
     <script>window.yaContextCb=window.yaContextCb||[]</script>
     <script src="https://yandex.ru/ads/system/context.js" async></script>
@@ -54,40 +54,9 @@
     <div th:replace="~{fragments/header/header :: header}"></div>
     <!-- Header End -->
 
-    <!-- Map Section Begin -->
-        <div class="map-widget-wrapper" th:each="current : ${contact}">
-
-                <div th:replace="~{fragments/contact/map-widget.html :: map-widget}"></div>
-
-        </div>
-    <!-- Map Section End -->
-
-    <!-- ContactController Section Begin -->
-    <section class="contact-section spad">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3" th:object="${contactInfo}">
-                    <div class="contact-info">
-                        <h4>Информация</h4>
-                        <ul>
-                            <li><i class="fa fa-phone"></i>[(*{tell})]</li>
-                            <li><i class="fa fa-envelope"></i>[(*{email})]</li>
-                        </ul>
-                    </div>
-                    <div class="contact-address">
-                        <h4>Адрес</h4>
-                        <ul>
-                            <li><i class="fa fa-map-marker"></i>[(*{address})]</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-8 offset-lg-1 info-block contact-form">
-                    <div th:replace="~{fragments/contact/contact-form.html :: contact-form}"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ContactController Section End -->
+    <!-- Map / Contact Section Begin -->
+    <div th:replace="~{fragments/index/map.html :: map}"></div>
+    <!-- Map / Contact Section End -->
 
     <!-- Cta Section Begin -->
     <section class="cta-section">
