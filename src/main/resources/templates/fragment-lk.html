@@ -258,7 +258,7 @@
                     <div class="avatar-preview-container">
                         <div class="avatar-preview">
                             <img id="avatar"
-                                 th:src="${UserDTO.avatar} ? @{'/images/'+${UserDTO.avatar}} : '/img/default-avatar.jpg'"
+                                 th:src="${UserDTO.avatar != null and !UserDTO.avatar.isEmpty()} ? @{'/images/'+${UserDTO.avatar}} : '/img/avatar.jpg'"
                                  alt="Ваш аватар"
                                  class="avatar-image">
                         </div>
@@ -335,7 +335,7 @@
                                  alt="Фото автора"
                                  class="avatar-img">
                             <img th:unless="${review.imageName}"
-                                 src="/img/default-avatar.jpg"
+                                 src="/img/avatar.jpg"
                                  alt="Фото автора"
                                  class="avatar-img">
                         </div>
@@ -401,7 +401,7 @@
                 <div class="form-col-image-small">
                     <div class="image-upload-container">
                         <div class="image-preview" id="reviewPreviewContainer">
-                            <img id="reviewImage" src="/img/placeholder-image.jpg" alt="Превью">
+                            <img id="reviewImage" src="#" alt="Превью" style="display: none;">
                             <div class="preview-placeholder small" id="reviewPlaceholder">
                                 <i class="fa fa-camera"></i>
                                 <span>Добавить фото</span>

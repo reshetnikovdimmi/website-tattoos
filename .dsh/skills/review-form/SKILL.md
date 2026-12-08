@@ -33,6 +33,7 @@ description: Use when changing the public review form, the gallery image-picker 
    - hidden `_csrf` в форме;
    - `forms.js` отправляет `X-CSRF-TOKEN`.
 5. `reviewPicker` обязан иметь `th:if="${gallery != null}"`.
+6. Публичный `fragments/scripts.html` обязан подключать `modules/forms.js`; без него `submitForm` не определён и форма уходит обычным POST.
 6. `ReviewsController.updateSection()` обязан добавлять `gallery`.
 7. `ReviewsController.createEntity()` обязан:
    - проверить авторизацию;

@@ -124,8 +124,12 @@
 
             if (response && containerSelector && $(containerSelector).length) {
                 $(containerSelector).html(response);
-                reinitSetBg();
-                reinitAfterFragmentUpdate(containerSelector);
+                if (typeof window.reinitSetBg === 'function') {
+                    window.reinitSetBg();
+                }
+                if (typeof window.reinitAfterFragmentUpdate === 'function') {
+                    window.reinitAfterFragmentUpdate(containerSelector);
+                }
             }
 
             refreshLinkedFragment(form);

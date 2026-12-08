@@ -179,6 +179,7 @@ $('.review-picker').replaceWith(data);
 | пользователь может перезаписать чужой отзыв | `id` из формы | `object.setId(null)` |
 | пагинация модалки ничего не меняет | ответ вставлялся в `.modal-img` | `replaceWith` в `.review-picker` |
 | модалка не открывается | не было `showModals()` | функция в `image.js` |
+| форма уходит обычным POST | в `fragments/scripts.html` не подключён `forms.js` | подключить `forms.js` до `main.js` |
 
 ## 7. CSS и кэш
 

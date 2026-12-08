@@ -141,7 +141,7 @@
         const textarea = document.getElementById('review-comment');
 
         if (preview) {
-            preview.src = '/img/placeholder-image.jpg';
+            preview.src = '#';
             preview.style.display = 'none';
         }
         if (container) container.classList.remove('has-image');

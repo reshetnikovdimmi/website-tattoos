@@ -47,7 +47,7 @@
                 <div class="profile-card" th:fragment="profile-card">
                     <!-- Аватар -->
                     <div class="profile-avatar" th:fragment="profile-avatar">
-                        <img th:src="${UserDTO.avatar} ? @{'/images/'+${UserDTO.avatar}} : '/img/avatar.jpg'"
+                        <img th:src="${UserDTO.avatar != null and !UserDTO.avatar.isEmpty()} ? @{'/images/'+${UserDTO.avatar}} : '/img/avatar.jpg'"
                              alt="Ваш аватар">
                     </div>
                     <!-- Информация -->

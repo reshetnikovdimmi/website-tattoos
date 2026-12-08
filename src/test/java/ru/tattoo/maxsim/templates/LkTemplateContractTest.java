@@ -35,6 +35,24 @@ class LkTemplateContractTest {
     }
 
     @Test
+    void publicAjaxSuccessDoesNotRequireAdminOnlyReinitHelpers() throws Exception {
+        String js = Files.readString(Path.of("src/main/resources/static/js/modules/forms.js"));
+
+        assertThat(js).contains(
+                "typeof window.reinitSetBg === 'function'",
+                "typeof window.reinitAfterFragmentUpdate === 'function'");
+        assertThat(js).doesNotContain("\n                reinitSetBg();");
+        assertThat(js).doesNotContain("\n                reinitAfterFragmentUpdate(containerSelector);");
+    }
+
+    @Test
+    void publicScriptsBundleIncludesAjaxFormsHandler() throws Exception {
+        String scripts = Files.readString(Path.of("src/main/resources/templates/fragments/scripts.html"));
+
+        assertThat(scripts).contains("modules/forms.js");
+    }
+
+    @Test
     void cabinetUsesWorkingPreviewAndResetHandlers() throws Exception {
         String js = Files.readString(Path.of("src/main/resources/static/js/lk.js"));
 
