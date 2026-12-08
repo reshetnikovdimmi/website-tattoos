@@ -11,7 +11,7 @@
     --lk-border: rgba(255, 255, 255, 0.09);
     --lk-muted: #8f8fa8;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     padding: 132px 0 82px;
     background-color: #101012;
 }
@@ -134,8 +134,11 @@
 }
 
 .lk-page .lk-sidebar {
+    position: -webkit-sticky;
     position: sticky;
     top: 108px;
+    z-index: 2;
+    align-self: start;
     flex: none;
     height: auto;
 }
