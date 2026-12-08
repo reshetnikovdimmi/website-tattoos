@@ -22,7 +22,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=30)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=32)}" type="text/css">
 </head>
 <body>
 <!-- Header Section Begin -->
@@ -34,11 +34,20 @@
 <div th:replace="~{fragments/modals/message :: message}"></div>
 
 <!-- Основной блок Личного кабинета -->
-<section class="breadcrumb-section-admin set-bg spad"
+<section class="breadcrumb-section-admin set-bg spad lk-page"
          th:each="current: ${setting}"
          th:if="${current.section=='breadcrumb'}"
          th:attr="data-setbg=@{'/images/'+${current.imageName}}">
     <div class="container" th:object="${UserDTO}">
+        <header class="lk-page-head">
+            <div class="lk-page-head__copy">
+                <span class="lk-page-head__eyebrow">R1-TATTOO / ACCOUNT</span>
+                <h1>Личный кабинет</h1>
+                <p>Ваши работы, отзывы и настройки профиля в одном месте.</p>
+            </div>
+            <span class="lk-page-head__badge"><i class="fa fa-circle" aria-hidden="true"></i> Аккаунт активен</span>
+        </header>
+
         <!-- Добавляем обертку lk-wrapper -->
         <div class="lk-wrapper" >
 
@@ -46,6 +55,7 @@
             <aside class="lk-sidebar" >
                 <div class="profile-card" th:fragment="profile-card">
                     <!-- Аватар -->
+                    <span class="profile-card__label">Участник R1</span>
                     <div class="profile-avatar" th:fragment="profile-avatar">
                         <img th:src="${UserDTO.avatar != null and !UserDTO.avatar.isEmpty()} ? @{'/images/'+${UserDTO.avatar}} : '/img/avatar.jpg'"
                              alt="Ваш аватар">
@@ -84,8 +94,12 @@
             <!-- Основной контент (фрагменты будут подгружаться сюда) -->
             <main class="lk-content">
                 <div class="content-header">
-                    <h2>Мои работы и отзывы</h2>
-                    <p>Управляйте своими татуировками и отзывами</p>
+                    <div>
+                        <span class="content-header__kicker">R1-TATTOO / CABINET</span>
+                        <h2>Мои работы и отзывы</h2>
+                        <p>Управляйте своими татуировками и отзывами</p>
+                    </div>
+                    <span class="content-header__status"><i class="fa fa-circle" aria-hidden="true"></i> Профиль активен</span>
                 </div>
                 <div class="content-body" id="lk-content-body">
                     <!-- Фрагмент по умолчанию (например, "Мои тату") -->

@@ -344,7 +344,7 @@
                             <div class="review-meta">
                                 <span class="review-date">
                                     <i class="fa fa-calendar"></i>
-                                    [[${review.date}]]
+                                    [[${review.date != null ? #dates.format(review.date, 'dd.MM.yyyy') : '—'}]]
                                 </span>
                             </div>
                         </div>
