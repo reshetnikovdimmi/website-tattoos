@@ -3,6 +3,7 @@ package ru.tattoo.maxsim.exceptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -63,6 +64,14 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
+    void normalAccessDeniedReturnsForbiddenPage() throws Exception {
+        mockMvc.perform(get("/test/forbidden"))
+                .andExpect(status().isForbidden())
+                .andExpect(view().name("error-403"))
+                .andExpect(model().attribute("errorCode", "ACCESS_DENIED"));
+    }
+
+    @Test
     void integrityViolationReturnsConflict() throws Exception {
         mockMvc.perform(get("/test/conflict")
                         .header("X-Requested-With", "XMLHttpRequest"))
@@ -86,6 +95,11 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/test/generic")
         String generic() {
             throw new IllegalStateException("boom");
+        }
+
+        @GetMapping("/test/forbidden")
+        String forbidden() {
+            throw new AccessDeniedException("forbidden");
         }
 
         @GetMapping("/test/conflict")

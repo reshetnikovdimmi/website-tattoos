@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Ошибка сервера</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Ошибка сервера — R1-TATTOO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/static/css/font-awesome.min.css}">
+    <link rel="stylesheet" th:href="@{/static/css/pages/error.css(v=1)}">
 </head>
-<body>
-<div class="error-container">
-    <div class="error-icon">
-        <i class="fa fa-warning"></i>
-    </div>
-    <div class="error-code">500</div>
-    <h1>Внутренняя ошибка сервера</h1>
-    <p class="error-message" th:text="${errorMessage}">Что-то пошло не так. Мы уже работаем над исправлением.</p>
-    <p class="error-message">Пожалуйста, попробуйте позже или свяжитесь с администратором.</p>
-    <a href="/" class="home-link">Вернуться на главную</a>
+<body class="error-page error-page--500">
+<div class="error-shell">
+    <a class="error-brand" href="/" aria-label="R1-TATTOO — на главную">
+        <span class="error-brand__mark">R1</span>
+        <span class="error-brand__name">TATTOO</span>
+    </a>
+
+    <main class="error-card">
+        <div class="error-icon" aria-hidden="true"><i class="fa fa-wrench"></i></div>
+        <div class="error-code" aria-hidden="true">500</div>
+        <h1 class="error-title">Что-то пошло не так</h1>
+        <p class="error-message" th:text="${errorMessage != null ? errorMessage : 'Мы уже разбираемся с проблемой. Попробуйте обновить страницу через минуту.'}">Мы уже разбираемся с проблемой. Попробуйте обновить страницу через минуту.</p>
+        <p class="error-hint">Если ошибка повторяется — напишите нам, и мы поможем.</p>
+        <div class="error-actions">
+            <a href="/" class="home-link"><i class="fa fa-home" aria-hidden="true"></i> На главную</a>
+            <a href="/gallery" class="error-link">Смотреть работы <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <small class="error-code-label" th:if="${errorCode != null}">Код: <span th:text="${errorCode}"></span></small>
+    </main>
+
+    <footer class="error-footer">
+        <span>R1-TATTOO · Омск</span>
+        <span aria-hidden="true">·</span>
+        <a href="/contact">Связаться</a>
+    </footer>
 </div>
 </body>
 </html>

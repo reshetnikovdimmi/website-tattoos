@@ -183,6 +183,15 @@ public class GlobalExceptionHandler {
         if (status == HttpStatus.NOT_FOUND) {
             return "error-404";
         }
+        if (status == HttpStatus.FORBIDDEN) {
+            return "error-403";
+        }
+        if (status == HttpStatus.METHOD_NOT_ALLOWED) {
+            return "error-405";
+        }
+        if (status == HttpStatus.CONFLICT) {
+            return "error-409";
+        }
         if (status.is4xxClientError()) {
             return "error-400";
         }

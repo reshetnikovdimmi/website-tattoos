@@ -1,213 +1,379 @@
-/* ============================================
-   ERROR PAGES - ACTIVITAR STYLE
-   ============================================ */
+/* ============================================================
+   ERROR PAGES — R1-TATTOO
+   Standalone styles: error pages must not depend on DB or site CSS.
+   ============================================================ */
 
-/*---------------------
-  Error Container
------------------------*/
+:root {
+    --error-bg: #0d0d0f;
+    --error-panel: #171719;
+    --error-primary: #e4381c;
+    --error-primary-light: #f06a3a;
+    --error-text: #f4f4f6;
+    --error-muted: #8f8fa8;
+    --error-border: rgba(255, 255, 255, 0.09);
+}
 
-.error-container {
-    text-align: center;
-    padding: 40px;
-    max-width: 650px;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.error-page {
+    --error-accent: var(--error-primary);
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(228, 56, 28, 0.13), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(228, 56, 28, 0.08), transparent 34%),
+        var(--error-bg);
+    color: var(--error-text);
+    font-family: "Nunito Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.error-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent 78%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.error-page--400 {
+    --error-accent: #e7a23a;
+}
+
+.error-page--403 {
+    --error-accent: #e7a23a;
+}
+
+.error-page--404 {
+    --error-accent: #e4381c;
+}
+
+.error-page--405 {
+    --error-accent: #e7a23a;
+}
+
+.error-page--409 {
+    --error-accent: #e7a23a;
+}
+
+.error-page--500 {
+    --error-accent: #e4381c;
+}
+
+.error-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 1120px);
+    min-height: 100vh;
     margin: 0 auto;
+    padding: 30px clamp(20px, 5vw, 64px) 22px;
 }
 
-/*---------------------
-  Error Code
------------------------*/
+/* Brand */
+.error-brand {
+    display: inline-flex;
+    align-items: baseline;
+    align-self: flex-start;
+    gap: 3px;
+    color: var(--error-text);
+    font-family: "Oswald", Arial, sans-serif;
+    line-height: 1;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
 
-.error-code {
-    font-size: 120px;
+.error-brand__mark {
+    color: var(--error-primary);
+    font-size: 23px;
     font-weight: 700;
-    font-family: "Oswald", sans-serif;
-    margin-bottom: 20px;
-    text-shadow: 0 0 30px rgba(228, 56, 28, 0.3);
 }
 
-.error-code-404 {
-    color: #ff9800;
+.error-brand__name {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 3px;
 }
 
-.error-code-400 {
-    color: #ffc107;
+.error-brand:hover {
+    color: var(--error-text);
+    text-decoration: none;
 }
 
-.error-code-500 {
-    color: #dc3545;
+/* Card */
+.error-card {
+    position: relative;
+    align-self: center;
+    width: min(100%, 620px);
+    margin: auto 0;
+    padding: clamp(30px, 5vw, 52px) clamp(20px, 5vw, 54px) 30px;
+    overflow: hidden;
+    border: 1px solid var(--error-border);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%),
+        var(--error-panel);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    text-align: center;
 }
 
-/*---------------------
-  Error Icon
------------------------*/
+.error-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--error-accent), transparent);
+}
+
+.error-card::after {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    width: 280px;
+    height: 200px;
+    border-radius: 50%;
+    background: var(--error-accent);
+    filter: blur(100px);
+    opacity: 0.12;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.error-card > * {
+    position: relative;
+    z-index: 1;
+}
 
 .error-icon {
-    font-size: 80px;
-    margin-bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 14px;
+    border: 1px solid color-mix(in srgb, var(--error-accent) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--error-accent) 9%, transparent);
+    color: var(--error-accent);
+    font-size: 25px;
 }
 
-.error-icon-404 {
-    color: #ff9800;
+.error-code {
+    margin: 0;
+    color: transparent;
+    font-family: "Oswald", Arial, sans-serif;
+    font-size: clamp(86px, 16vw, 142px);
+    font-weight: 700;
+    line-height: 0.83;
+    letter-spacing: -5px;
+    background: linear-gradient(180deg, var(--error-accent), rgba(228, 56, 28, 0.35));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    user-select: none;
 }
 
-.error-icon-400 {
-    color: #ffc107;
-}
-
-.error-icon-500 {
-    color: #dc3545;
-}
-
-/*---------------------
-  Typography
------------------------*/
-
-.error-container h1 {
-    font-size: 32px;
+.error-title {
+    margin: 22px 0 10px;
+    color: var(--error-text);
+    font-family: "Oswald", Arial, sans-serif;
+    font-size: clamp(22px, 3vw, 29px);
     font-weight: 600;
-    font-family: "Oswald", sans-serif;
+    letter-spacing: 0.6px;
+    line-height: 1.2;
     text-transform: uppercase;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    color: #ffffff;
 }
 
 .error-message {
-    font-size: 18px;
-    font-family: "Nunito Sans", sans-serif;
-    color: #8f8fa8;
-    margin-bottom: 15px;
+    max-width: 440px;
+    margin: 0 auto 8px;
+    color: #c4c4d0;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.error-hint {
+    max-width: 440px;
+    margin: 0 auto;
+    color: var(--error-muted);
+    font-size: 13px;
     line-height: 1.6;
 }
 
-/*---------------------
-  Error Details
------------------------*/
-
 .error-details {
-    font-size: 14px;
-    background: rgba(228, 56, 28, 0.1);
-    padding: 12px 18px;
-    border-radius: 8px;
-    margin: 20px 0;
     display: inline-block;
-    word-break: break-word;
     max-width: 100%;
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border: 1px solid color-mix(in srgb, var(--error-accent) 18%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--error-accent) 8%, transparent);
+    color: var(--error-muted);
     font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.error-details-404 {
-    color: #ff9800;
-    background: rgba(255, 152, 0, 0.1);
+/* Actions */
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
 }
 
-.error-details-400 {
-    color: #ffc107;
-    background: rgba(255, 193, 7, 0.1);
+.home-link,
+.error-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-family: "Oswald", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-
-.error-details-500 {
-    color: #dc3545;
-    background: rgba(220, 53, 69, 0.1);
-}
-
-/*---------------------
-  Home Link Button
------------------------*/
 
 .home-link {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 12px 30px;
-    background: -webkit-gradient(linear, left top, right top, from(var(--color-primary-light)), to(var(--color-primary)));
-    background: -o-linear-gradient(left, var(--color-primary-light), var(--color-primary));
-    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 4px;
-    font-family: "Oswald", sans-serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    -webkit-transition: all 0.3s ease;
-    -o-transition: all 0.3s ease;
-    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    background: linear-gradient(90deg, var(--error-primary-light), var(--error-primary));
+    color: #fff;
 }
 
 .home-link:hover {
-    -webkit-transform: translateY(-2px);
-    -ms-transform: translateY(-2px);
+    color: #fff;
     transform: translateY(-2px);
-    -webkit-box-shadow: 0 5px 15px rgba(228, 56, 28, 0.3);
-    box-shadow: 0 5px 15px rgba(228, 56, 28, 0.3);
-    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(228, 56, 28, 0.3);
     text-decoration: none;
 }
 
-/*---------------------
-  Suggestions Block (for 500)
------------------------*/
+.error-link {
+    border: 1px solid var(--error-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: #d8d8e0;
+}
 
-.suggestions {
-    text-align: left;
+.error-link:hover {
+    border-color: color-mix(in srgb, var(--error-accent) 55%, transparent);
+    color: #fff;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.home-link:focus-visible,
+.error-link:focus-visible,
+.error-brand:focus-visible {
+    outline: 2px solid var(--error-accent);
+    outline-offset: 3px;
+}
+
+.error-code-label {
+    display: block;
+    margin-top: 18px;
+    color: #686879;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.error-code-label span {
+    color: var(--error-muted);
+    font-family: monospace;
+}
+
+.error-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
     margin-top: 20px;
-    padding: 15px 20px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
+    color: #686879;
+    font-size: 11px;
+    letter-spacing: 0.5px;
 }
 
-.suggestions h4 {
-    color: var(--color-primary);
-    margin-bottom: 10px;
-    font-family: "Oswald", sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.suggestions ul {
-    padding-left: 20px;
-    margin: 0;
-}
-
-.suggestions li {
-    color: #8f8fa8;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-family: "Nunito Sans", sans-serif;
-}
-
-/*---------------------
-  Report Link
------------------------*/
-
-.report-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--color-primary);
+.error-footer a {
+    color: var(--error-muted);
     text-decoration: none;
-    font-family: "Nunito Sans", sans-serif;
-    font-size: 14px;
-    -webkit-transition: all 0.3s ease;
-    -o-transition: all 0.3s ease;
-    transition: all 0.3s ease;
 }
 
-.report-link:hover {
-    color: var(--color-primary-light);
-    text-decoration: underline;
+.error-footer a:hover {
+    color: var(--error-accent);
+    text-decoration: none;
 }
 
-/*---------------------
-  Separator
------------------------*/
+@supports not (border: 1px solid color-mix(in srgb, red 20%, transparent)) {
+    .error-icon {
+        border-color: var(--error-border);
+        background: rgba(255, 255, 255, 0.03);
+    }
 
-.error-separator {
-    margin: 20px 0;
-    border: none;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.1);
+    .error-details,
+    .error-link:hover {
+        border-color: var(--error-border);
+    }
 }
 
-/*---------------------
-  Responsive
------------------------*/
+@media (max-width: 560px) {
+    .error-shell {
+        padding-top: 22px;
+    }
+
+    .error-card {
+        border-radius: 14px;
+    }
+
+    .error-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 22px;
+    }
+
+    .error-code {
+        font-size: clamp(72px, 22vw, 108px);
+        letter-spacing: -3px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .home-link,
+    .error-link {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-link,
+    .error-link {
+        transition: none;
+    }
+}

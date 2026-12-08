@@ -35,6 +35,31 @@ class ErrorTemplateTest {
     }
 
     @Test
+    void custom404PageHasBrandAndStandaloneStyles() {
+        MockServletContext servletContext = new MockServletContext();
+        JakartaServletWebApplication application =
+                JakartaServletWebApplication.buildApplication(servletContext);
+        IWebExchange exchange = application.buildExchange(
+                new MockHttpServletRequest(servletContext),
+                new MockHttpServletResponse());
+
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("errorMessage", "Страница не найдена");
+        variables.put("errorCode", "RESOURCE_NOT_FOUND");
+
+        String html = engine.process("error-404",
+                new WebContext(exchange, Locale.ROOT, variables));
+
+        assertThat(html).contains(
+                "error-page--404",
+                "pages/error.css",
+                "R1",
+                "Страница не найдена",
+                "На главную",
+                "RESOURCE_NOT_FOUND");
+    }
+
+    @Test
     void rendersMessageFieldsAndCode() {
         MockServletContext servletContext = new MockServletContext();
         JakartaServletWebApplication application =
