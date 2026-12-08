@@ -57,7 +57,7 @@ public class BlogAdminController extends CRUDController<Blog, Long> {
         return getFragmentName()+"::blog";
     }
 
-    @GetMapping("/delete-commit/{id}")
+    @PostMapping("/delete-commit/{id}")
     public String deleteCommit(@PathVariable("id") Long id,
                                @RequestParam(value = "fragment", required = false) String fragmentName,
                                Model model,
