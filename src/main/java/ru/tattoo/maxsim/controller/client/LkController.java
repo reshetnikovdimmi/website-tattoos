@@ -117,6 +117,7 @@ public class LkController {
         }
 
         loadUserDataIntoModel(model, principal);
+        model.addAttribute("reviewsEntity", new ReviewsUser());
         return "fragment-lk::" + (fragmentName != null ? fragmentName : "review-fragment");
     }
 

@@ -64,11 +64,14 @@ class LkReviewUploadTest {
         when(imageStorage.generateUniqueFileName("photo.jpg")).thenReturn("stored-photo.jpg");
         when(imageStorage.saveImage(any(), eq("stored-photo.jpg"))).thenReturn("stored-photo.jpg");
 
+        ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.saveUserReview(file, review,
                 new BeanPropertyBindingResult(review, "reviewsEntity"),
-                "review-fragment", new ExtendedModelMap(), principal);
+                "review-fragment", model, principal);
 
         assertThat(view).isEqualTo("fragment-lk::review-fragment");
+        assertThat(model.get("reviewsEntity")).isInstanceOf(ReviewsUser.class);
+        assertThat(((ReviewsUser) model.get("reviewsEntity")).getComment()).isNull();
         assertThat(review.getImageName()).isEqualTo("stored-photo.jpg");
         verify(imageStorage).saveImage(file, "stored-photo.jpg");
         verify(reviewService).create(review);
@@ -100,11 +103,14 @@ class LkReviewUploadTest {
         ReviewsUser review = new ReviewsUser();
         review.setComment("Большой файл");
 
+        ExtendedModelMap model = new ExtendedModelMap();
+        model.addAttribute("reviewsEntity", review);
         String view = controller.saveUserReview(file, review,
                 new BeanPropertyBindingResult(review, "reviewsEntity"),
-                "review-fragment", new ExtendedModelMap(), principal);
+                "review-fragment", model, principal);
 
         assertThat(view).isEqualTo("fragment-lk::review-fragment");
+        assertThat(model.get("reviewsEntity")).isSameAs(review);
         verify(reviewService, never()).create(any());
         verify(imageStorage, never()).saveImage(any(), any());
     }
