@@ -71,6 +71,7 @@
               data-fragment-name="first-fragment"
               data-container-selector=".tattoos-reviews"
               th:object="${userTattoo}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
             <div class="form-row">
                 <!-- Левая колонка: загрузка изображения -->
@@ -165,6 +166,7 @@
                           data-container-selector=".profile-card"
                           th:id="*{id}"
                           th:object="${UserDTO}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                         <!-- Отображение общих ошибок -->
                         <div th:if="${error}" class="alert alert-danger" style="background: rgba(220, 53, 69, 0.2); border-left: 3px solid #dc3545; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px;">
                             <i class="fa fa-exclamation-circle" style="color: #dc3545; margin-right: 10px;"></i>
@@ -182,8 +184,8 @@
                                    name="login"
                                    class="lk-text-input"
                                    placeholder="Введите ваше имя пользователя"
-                                   required disabled>
-                            <span class="field-hint">Будет отображаться в профиле и отзывах</span>
+                                   required readonly>
+                            <span class="field-hint">Логин изменить нельзя — он используется в отзывах и работах</span>
                             <small th:if="${#fields.hasErrors('login')}" th:errors="*{login}" class="text-danger"></small>
                         </div>
 
@@ -268,6 +270,7 @@
                           data-fragment-name="profile-avatar"
                           data-container-selector=".profile-avatar"
                           action="/lk/update/avatar" method="post" enctype="multipart/form-data">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
                         <div class="upload-controls vertical">
                             <button type="button" class="upload-file-btn"
@@ -380,12 +383,18 @@
             </h4>
         </div>
 
+        <div th:if="${error}" class="alert alert-danger"
+             style="background: rgba(220, 53, 69, 0.2); border-left: 3px solid #dc3545; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px;"
+             th:text="${error}"></div>
+
         <form class="app-form app-form--media modern-form"
               onsubmit="submitForm(event)"
               method="POST"
+              th:object="${reviewsEntity}"
               action="lk/reviews/import"
               data-fragment-name="review-fragment"
               data-container-selector=".reviews-fragment" enctype="multipart/form-data">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
             <div class="form-row">
                 <!-- Левая колонка: фото -->
@@ -450,7 +459,7 @@
                             Ваш отзыв
                         </label>
                         <textarea id="review-comment"
-                                  name="Comment"
+                                  th:field="*{comment}"
                                   class="form-control"
                                   placeholder="Поделитесь своими впечатлениями..."
                                   rows="4"

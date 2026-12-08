@@ -74,3 +74,60 @@ function previewImage(input, previewElement) {
         // Очистить input file
         document.getElementById('tattoos').value = '';
     }
+/*------------------
+  Удаление татуировок и отзывов
+--------------------*/
+function lkCsrfHeaders() {
+    const token = $('meta[name="_csrf"]').attr('content');
+    return token ? { 'X-CSRF-TOKEN': token } : {};
+}
+
+function deleteCabinetItem(id, url, containerSelector, itemLabel) {
+    if (!window.confirm('Удалить ' + itemLabel + '?')) {
+        return;
+    }
+
+    $.ajax({
+        url: url + '/' + id,
+        type: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            ...lkCsrfHeaders()
+        },
+        success: function (response) {
+            if (typeof response === 'string' && response.includes('data-error-message')) {
+                if (window.ErrorModal) {
+                    window.ErrorModal.showFragment(response, 'Не удалось удалить запись');
+                }
+                return;
+            }
+
+            const $container = $(containerSelector);
+            if ($container.length) {
+                $container.replaceWith(response);
+            }
+            if (typeof window.reinitAfterFragmentUpdate === 'function') {
+                window.reinitAfterFragmentUpdate('.content-body');
+            }
+            if (typeof window.showModalMessage === 'function') {
+                window.showModalMessage('Запись удалена', 'success');
+            }
+        },
+        error: function (xhr) {
+            if (window.ErrorModal) {
+                window.ErrorModal.show(xhr, 'Не удалось удалить запись');
+            }
+        }
+    });
+}
+
+function deleteTattoo(id) {
+    deleteCabinetItem(id, '/lk/tattoos/delete', '.tattoos-reviews', 'татуировку');
+}
+
+function deleteReview(id) {
+    deleteCabinetItem(id, '/lk/reviews/delete', '.reviews-fragment', 'отзыв');
+}
+
+window.deleteTattoo = deleteTattoo;
+window.deleteReview = deleteReview;

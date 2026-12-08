@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -63,6 +64,7 @@ public class LkController {
     @GetMapping("/user-info")
     public String loadUserInfoFragment(Model model, Principal principal) {
         loadUserDataIntoModel(model, principal); // Извлекаем данные пользователя
+        model.addAttribute("reviewsEntity", new ReviewsUser());
         return "fragment-lk::review-fragment";
     }
 
@@ -71,9 +73,16 @@ public class LkController {
      */
     @PostMapping("/lk/reviews/import")
     public String saveUserReview(@RequestParam("file") MultipartFile fileImport,
-                                 @ModelAttribute("reviewsEntity") ReviewsUser object,
+                                 @Valid @ModelAttribute("reviewsEntity") ReviewsUser object,
+                                 BindingResult bindingResult,
                                  @RequestParam(value = "fragment", required = false) String fragmentName,
                                  Model model, Principal principal) throws IOException, ParseException {
+
+        if (bindingResult.hasErrors()) {
+            loadUserDataIntoModel(model, principal);
+            model.addAttribute("error", bindingResult.getAllErrors().get(0).getDefaultMessage());
+            return "fragment-lk::review-fragment";
+        }
 
         if (!fileImport.isEmpty()) {
             log.info("Получено file {}", fileImport.getOriginalFilename());
@@ -146,7 +155,7 @@ public class LkController {
             model.addAttribute("error", errorMessage.toString());
             model.addAttribute("message", null);
 
-            return "lk::profile-editing";
+            return "fragment-lk::profile-editing";
         }
 
         // Проверка пароля
@@ -157,7 +166,7 @@ public class LkController {
                 model.addAttribute("gallery", imagesService.getGalleryPage(GalleryQuery.of(0, PageSize.IMG_9.getPageSize(), null), null));
                 model.addAttribute("error", "Пароль должен содержать минимум 6 символов");
                 model.addAttribute("message", null);
-                return "lk::profile-editing";
+                return "fragment-lk::profile-editing";
             }
 
             if (!password.equals(confirmPassword)) {
@@ -166,7 +175,7 @@ public class LkController {
                 model.addAttribute("gallery", imagesService.getGalleryPage(GalleryQuery.of(0, PageSize.IMG_9.getPageSize(), null), null));
                 model.addAttribute("error", "Пароли не совпадают");
                 model.addAttribute("message", null);
-                return "lk::profile-editing";
+                return "fragment-lk::profile-editing";
             }
         }
 
@@ -205,6 +214,42 @@ public class LkController {
         model.addAttribute("userTattoo", new Images());
         loadUserDataIntoModel(model, principal); // Извлекаем данные пользователя
         return "fragment-lk::first-fragment";
+    }
+
+    /**
+     * Удаляет татуировку текущего пользователя.
+     */
+    @PostMapping("/lk/tattoos/delete/{id}")
+    public String deleteUserTattoo(@PathVariable("id") Long id,
+                                   Model model,
+                                   Principal principal) throws IOException {
+        Images tattoo = imagesCommandService.findById(id);
+        if (tattoo == null || principal == null || !principal.getName().equals(tattoo.getUserName())) {
+            throw new AccessDeniedException("Нельзя удалить чужую татуировку");
+        }
+
+        imagesCommandService.deleteById(id);
+        loadUserDataIntoModel(model, principal);
+        model.addAttribute("userTattoo", new Images());
+        return "fragment-lk::first-fragment";
+    }
+
+    /**
+     * Удаляет отзыв текущего пользователя.
+     */
+    @PostMapping("/lk/reviews/delete/{id}")
+    public String deleteUserReview(@PathVariable("id") Long id,
+                                   Model model,
+                                   Principal principal) throws IOException {
+        ReviewsUser review = reviewService.findById(id);
+        if (review == null || principal == null || !principal.getName().equals(review.getUserName())) {
+            throw new AccessDeniedException("Нельзя удалить чужой отзыв");
+        }
+
+        reviewService.deleteById(id);
+        loadUserDataIntoModel(model, principal);
+        model.addAttribute("reviewsEntity", new ReviewsUser());
+        return "fragment-lk::review-fragment";
     }
 
     /**
