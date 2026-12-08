@@ -105,7 +105,7 @@ public class GlobalExceptionHandler {
     public ModelAndView handleMaxUploadSize(MaxUploadSizeExceededException ex,
                                              HttpServletRequest request) {
         return render(HttpStatus.BAD_REQUEST, "FILE_TOO_LARGE",
-                "Файл слишком большой. Максимальный размер 5MB.", Map.of(), request, ex);
+                "Файл слишком большой.", Map.of(), request, ex);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

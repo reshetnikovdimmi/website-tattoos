@@ -21,6 +21,7 @@ import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 import ru.tattoo.maxsim.service.interf.UserService;
+import ru.tattoo.maxsim.storage.ImageStorage;
 import ru.tattoo.maxsim.util.PageSize;
 
 import java.io.IOException;
@@ -38,6 +39,12 @@ public class LkController {
 
     @Autowired
     private ImagesCommandService imagesCommandService;
+
+    @Autowired
+    private ImageStorage imageStorage;
+
+    private static final long MAX_REVIEW_IMAGE_SIZE = 5L * 1024 * 1024;
+    private static final long MAX_TATTOO_IMAGE_SIZE = 10L * 1024 * 1024;
 
     @Autowired
     private UserService userService;
@@ -72,33 +79,62 @@ public class LkController {
      * Сохраняет отзыв пользователя.
      */
     @PostMapping("/lk/reviews/import")
-    public String saveUserReview(@RequestParam("file") MultipartFile fileImport,
+    public String saveUserReview(@RequestParam(value = "file", required = false) MultipartFile fileImport,
                                  @Valid @ModelAttribute("reviewsEntity") ReviewsUser object,
                                  BindingResult bindingResult,
                                  @RequestParam(value = "fragment", required = false) String fragmentName,
                                  Model model, Principal principal) throws IOException, ParseException {
 
         if (bindingResult.hasErrors()) {
-            loadUserDataIntoModel(model, principal);
-            model.addAttribute("error", bindingResult.getAllErrors().get(0).getDefaultMessage());
-            return "fragment-lk::review-fragment";
+            return reviewFormError(model, principal,
+                    bindingResult.getAllErrors().get(0).getDefaultMessage());
         }
 
-        if (!fileImport.isEmpty()) {
-            log.info("Получено file {}", fileImport.getOriginalFilename());
-            Images images = new Images();
-            images.setDescription(object.getComment());
-            Images savedImage = imagesCommandService.saveImg(fileImport, images);
+        String uploadedImageName = null;
+        if (fileImport != null && !fileImport.isEmpty()) {
+            if (fileImport.getSize() > MAX_REVIEW_IMAGE_SIZE) {
+                return reviewFormError(model, principal, "Фото отзыва не должно превышать 5MB");
+            }
+            if (fileImport.getContentType() == null
+                    || !fileImport.getContentType().startsWith("image/")) {
+                return reviewFormError(model, principal, "Можно загрузить только изображение");
+            }
 
-            String savedImageName = savedImage.getImageName();
-            log.info("savedImageName {}", savedImageName);
-            object.setImageName(savedImageName);
+            log.info("Загрузка фото отзыва: '{}', {} байт",
+                    fileImport.getOriginalFilename(), fileImport.getSize());
+            String fileName = imageStorage.generateUniqueFileName(fileImport.getOriginalFilename());
+            uploadedImageName = imageStorage.saveImage(fileImport, fileName);
+            object.setImageName(uploadedImageName);
         }
+
         object.setUserName(principal.getName());
         object.setDate(new Date());
-        reviewService.create(object); // Сохраняем отзыв
-        loadUserDataIntoModel(model, principal);                         // Обновляем данные пользователя
-        return "fragment-lk::"+fragmentName;
+        try {
+            reviewService.create(object);
+        } catch (RuntimeException ex) {
+            deleteReviewImageQuietly(uploadedImageName);
+            throw ex;
+        }
+
+        loadUserDataIntoModel(model, principal);
+        return "fragment-lk::" + (fragmentName != null ? fragmentName : "review-fragment");
+    }
+
+    private String reviewFormError(Model model, Principal principal, String message) {
+        loadUserDataIntoModel(model, principal);
+        model.addAttribute("error", message);
+        return "fragment-lk::review-fragment";
+    }
+
+    private void deleteReviewImageQuietly(String fileName) {
+        if (fileName == null || fileName.isBlank()) {
+            return;
+        }
+        try {
+            imageStorage.deleteImage(fileName);
+        } catch (IOException ex) {
+            log.warn("Не удалось удалить фото отзыва {}: {}", fileName, ex.getMessage());
+        }
     }
 
     /**
@@ -110,6 +146,10 @@ public class LkController {
                                    @RequestParam(value = "fragment", required = false) String fragmentName,
                                    Model model,
                                    Principal principal) throws IOException, ParseException {
+        if (fileImport.getSize() > MAX_TATTOO_IMAGE_SIZE) {
+            model.addAttribute("error", "Размер файла не должен превышать 10MB");
+            return "fragments/modals/message :: message-body";
+        }
         object.setUserName(principal.getName());
         imagesCommandService.saveImg(fileImport, object); // Сохраняем изображение
         loadUserDataIntoModel(model, principal);                     // Обновляем данные пользователя

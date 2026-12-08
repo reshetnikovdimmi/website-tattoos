@@ -9,7 +9,7 @@
     <meta name="_csrf" th:content="${_csrf?.token}" />
     <meta name="_csrf_header" th:content="${_csrf?.headerName}" />
     <title>R1-TАТТОO | Личный кабинет</title>
-    <link href="img/logo.png" rel="icon" type="image/vnd.microsoft.icon">
+    <link th:href="@{/img/logo.png}" rel="icon" type="image/vnd.microsoft.icon">
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,600,700,800,900&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=29)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=30)}" type="text/css">
 </head>
 <body>
 <!-- Header Section Begin -->
@@ -105,4 +105,4 @@
 
 <!-- Js Plugins & Modules -->
 <div th:replace="~{fragments/scripts :: scripts}"></div>
-<script type="text/javascript" th:src="@{/static/js/lk.js}"></script>
+<script type="text/javascript" th:src="@{/static/js/lk.js(v=2)}"></script>

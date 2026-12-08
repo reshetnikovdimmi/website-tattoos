@@ -160,7 +160,7 @@
 
                 <div class="card-body">
                     <form class="app-form app-form--text modern-form profile-form"
-                          action="lk/update/profile"
+                          action="/lk/update/profile"
                           onsubmit="submitForm(event)"
                           data-fragment-name="profile-card"
                           data-container-selector=".profile-card"
@@ -391,7 +391,7 @@
               onsubmit="submitForm(event)"
               method="POST"
               th:object="${reviewsEntity}"
-              action="lk/reviews/import"
+              action="/lk/reviews/import"
               data-fragment-name="review-fragment"
               data-container-selector=".reviews-fragment" enctype="multipart/form-data">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">

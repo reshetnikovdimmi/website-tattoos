@@ -760,7 +760,9 @@
     box-shadow: 0 0 0 2px rgba(228, 56, 28, 0.2);
 }
 
-.form-group input:disabled {
+.form-group input:disabled,
+.form-group input[readonly],
+.modern-form input[readonly] {
     background: #1a1a1a;
     color: #8f8fa8;
     cursor: not-allowed;

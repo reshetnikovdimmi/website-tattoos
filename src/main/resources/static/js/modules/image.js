@@ -134,18 +134,18 @@
      */
     function resetReviewForm() {
         const preview = document.getElementById('reviewImage');
-        const container = preview?.closest('.review-image-preview');
-        const placeholder = document.getElementById('review-placeholder');
+        const container = preview?.closest('.image-preview');
+        const placeholder = document.getElementById('reviewPlaceholder');
         const fileInput = document.getElementById('review-image-file');
         const imageNameInput = document.getElementById('reviewImageName');
         const textarea = document.getElementById('review-comment');
 
         if (preview) {
             preview.src = '/img/placeholder-image.jpg';
-            preview.classList.remove('image-loaded');
+            preview.style.display = 'none';
         }
         if (container) container.classList.remove('has-image');
-        if (placeholder) placeholder.classList.remove('hidden');
+        if (placeholder) placeholder.style.display = 'flex';
         if (fileInput) fileInput.value = '';
         if (imageNameInput) imageNameInput.value = '';
         if (textarea) textarea.value = '';

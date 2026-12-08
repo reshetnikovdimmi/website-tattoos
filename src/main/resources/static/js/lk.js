@@ -34,46 +34,55 @@ console.log("load image");
     }
 }
 
-function loadImage(input, targetImage) {
+function handleAdminImageUpload(input) {
+    const previewImage = document.getElementById('adminPreviewImage');
+    const placeholder = document.getElementById('adminPlaceholder');
 
-    if (input.files && input.files[0]) {
-        var reader = new FileReader();
-        reader.onload = function(e) {
-            targetImage.src = e.target.result;
-        };
-        reader.readAsDataURL(input.files[0]);
+    if (!input.files || !input.files[0] || !previewImage || !placeholder) {
+        return;
+    }
+
+    const file = input.files[0];
+    if (!file.type.match('image.*')) {
+        input.value = '';
+        if (typeof window.showModalMessage === 'function') {
+            window.showModalMessage('Выберите файл изображения', 'error');
+        }
+        return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+        input.value = '';
+        if (typeof window.showModalMessage === 'function') {
+            window.showModalMessage('Файл больше 10MB', 'error');
+        }
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        previewImage.src = e.target.result;
+        previewImage.style.display = 'block';
+        placeholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+}
+
+function resetPreview() {
+    const previewImage = document.getElementById('adminPreviewImage');
+    const placeholder = document.getElementById('adminPlaceholder');
+    const fileInput = document.getElementById('adminFileInput');
+
+    if (previewImage) {
+        previewImage.src = '#';
+        previewImage.style.display = 'none';
+    }
+    if (placeholder) {
+        placeholder.style.display = 'flex';
+    }
+    if (fileInput) {
+        fileInput.value = '';
     }
 }
-function previewImage(input, previewElement) {
-        const placeholder = document.getElementById('preview-placeholder');
-
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                previewElement.src = e.target.result;
-                previewElement.style.display = 'block';
-                if (placeholder) {
-                    placeholder.style.display = 'none';
-                }
-            }
-
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function resetPreview() {
-        const previewImage = document.getElementById('previewimage');
-        const placeholder = document.getElementById('preview-placeholder');
-
-        previewImage.src = '/img/placeholder.jpg';
-        if (placeholder) {
-            placeholder.style.display = 'flex';
-        }
-
-        // Очистить input file
-        document.getElementById('tattoos').value = '';
-    }
 /*------------------
   Удаление татуировок и отзывов
 --------------------*/
