@@ -102,22 +102,26 @@
             autoplay: true,
         });
 
-        function applyTestimonialBackground(index) {
+        function applyActiveTestimonialBackground() {
             if (!$section.length) return;
-            var $item = $slider.find(".ts-item").eq(index);
-            var bg = $item.attr("data-testimonial-bg");
+
+            var $activeItem = $slider.find(".owl-item.active .ts-item").first();
+            if (!$activeItem.length) {
+                $activeItem = $slider.find(".ts-item").first();
+            }
+
+            var bg = $activeItem.attr("data-testimonial-bg");
             if (bg) {
                 $section.css("background-image", 'url("' + bg + '")');
             }
         }
 
-        $slider.on("initialized.owl.carousel changed.owl.carousel", function (event) {
-            if (typeof event.item === "number") {
-                applyTestimonialBackground(event.item);
-            }
+        $slider.on("initialized.owl.carousel changed.owl.carousel translated.owl.carousel", function () {
+            // Owl updates .owl-item.active before/around the event; wait for the DOM state.
+            window.setTimeout(applyActiveTestimonialBackground, 0);
         });
 
-        applyTestimonialBackground(0);
+        applyActiveTestimonialBackground();
     }
 
     /**

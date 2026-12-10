@@ -3,6 +3,9 @@ package ru.tattoo.maxsim.templates;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockServletContext;
 import org.thymeleaf.context.WebContext;
@@ -68,6 +71,15 @@ class AboutMeTestimonialsTemplateTest {
         assertThat(html).doesNotContain("class=\"author-pic\"");
         assertThat(html).contains("data-setbg=\"/img/testimonial-bg.jpg\"");
         assertThat(html).contains("оценк");
+    }
+
+    @Test
+    void carouselBackgroundFollowsTheActiveSlide() throws Exception {
+        String js = Files.readString(Path.of("src/main/resources/static/js/modules/ui.js"));
+
+        assertThat(js).contains("owl-item.active");
+        assertThat(js).contains("data-testimonial-bg");
+        assertThat(js).contains("changed.owl.carousel");
     }
 
     private String render(Map<String, Object> variables) {
