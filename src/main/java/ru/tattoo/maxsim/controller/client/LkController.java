@@ -173,8 +173,8 @@ public class LkController {
                                 Model model,
                                 Principal principal,
                                 @RequestParam(value = "fragment", required = false) String fragmentName,
-                                @Valid @RequestParam(value = "password", required = false) String password,
-                                @Valid @RequestParam(value = "confirm-password", required = false) String confirmPassword) {
+                                @RequestParam(value = "password", required = false) String password,
+                                @RequestParam(value = "confirm-password", required = false) String confirmPassword) {
 
         log.info("Обновление профиля для пользователя: {}", principal.getName());
         log.debug("UserDTO: login={}, email={}", userDTO.getLogin(), userDTO.getEmail());
@@ -287,7 +287,15 @@ public class LkController {
             throw new AccessDeniedException("Нельзя удалить чужой отзыв");
         }
 
+        String imageName = review.getImageName();
         reviewService.deleteById(id);
+
+        // Gallery images are shared with the gallery page; uploaded review photos are not.
+        if (imageName != null && !imageName.isBlank()
+                && !imagesService.existsByImageName(imageName)) {
+            deleteReviewImageQuietly(imageName);
+        }
+
         loadUserDataIntoModel(model, principal);
         model.addAttribute("reviewsEntity", new ReviewsUser());
         return "fragment-lk::review-fragment";
@@ -320,20 +328,5 @@ public class LkController {
      */
     private void loadUserDataIntoModel(Model model, Principal principal) {
         model.addAttribute("UserDTO", userService.findByLogin(principal.getName()));
-    }
-
-    /**
-     * Загружает галерею пользователя в модель.
-     */
-    private void loadUserGallery(Model model, Principal principal, int number, int page) {
-        model.addAttribute("gallery", imagesService.getGalleryPage(GalleryQuery.of(page, number, null),
-                principal != null ? principal.getName() : null));
-    }
-
-    /**
-     * Загружает галерею пользователя в модель (используется в личной странице).
-     */
-    private void loadUserGallery(Model model, Principal principal) {
-        loadUserGallery(model, principal, PageSize.IMG_9.getPageSize(), PAGE_NUMBER);
     }
 }

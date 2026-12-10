@@ -8,9 +8,9 @@ import org.springframework.ui.ExtendedModelMap;
 import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.DTO.UserDTO;
 import ru.tattoo.maxsim.model.Images;
-import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
+import ru.tattoo.maxsim.storage.ImageStorage;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 import ru.tattoo.maxsim.service.interf.UserService;
 
@@ -30,6 +30,7 @@ class LkDeleteControllerTest {
     private final ImagesCommandService imagesCommandService = mock(ImagesCommandService.class);
     private final ReviewService reviewService = mock(ReviewService.class);
     private final UserService userService = mock(UserService.class);
+    private final ImageStorage imageStorage = mock(ImageStorage.class);
     private final Principal principal = () -> "alice";
 
     @BeforeEach
@@ -38,6 +39,7 @@ class LkDeleteControllerTest {
         ReflectionTestUtils.setField(controller, "imagesCommandService", imagesCommandService);
         ReflectionTestUtils.setField(controller, "reviewService", reviewService);
         ReflectionTestUtils.setField(controller, "userService", userService);
+        ReflectionTestUtils.setField(controller, "imageStorage", imageStorage);
         when(userService.findByLogin("alice")).thenReturn(new UserDTO());
     }
 
@@ -80,6 +82,34 @@ class LkDeleteControllerTest {
         verify(reviewService).deleteById(9L);
         assertThat(view).isEqualTo("fragment-lk::review-fragment");
         assertThat(model.get("reviewsEntity")).isInstanceOf(ReviewsUser.class);
+    }
+
+    @Test
+    void ownerDeletesReviewImageWhenItIsNotAGalleryImage() throws Exception {
+        ReviewsUser review = new ReviewsUser();
+        review.setId(10L);
+        review.setUserName("alice");
+        review.setImageName("uploaded-review.jpg");
+        when(reviewService.findById(10L)).thenReturn(review);
+        when(imagesQueryService.existsByImageName("uploaded-review.jpg")).thenReturn(false);
+
+        controller.deleteUserReview(10L, new ExtendedModelMap(), principal);
+
+        verify(imageStorage).deleteImage("uploaded-review.jpg");
+    }
+
+    @Test
+    void ownerDoesNotDeleteReviewImageThatBelongsToTheGallery() throws Exception {
+        ReviewsUser review = new ReviewsUser();
+        review.setId(11L);
+        review.setUserName("alice");
+        review.setImageName("gallery.jpg");
+        when(reviewService.findById(11L)).thenReturn(review);
+        when(imagesQueryService.existsByImageName("gallery.jpg")).thenReturn(true);
+
+        controller.deleteUserReview(11L, new ExtendedModelMap(), principal);
+
+        verify(imageStorage, never()).deleteImage("gallery.jpg");
     }
 
     @Test

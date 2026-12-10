@@ -16,4 +16,6 @@ public interface ImagesQueryService {
     List<Images> findByFlagTrue();
 
     List<Images> findAll();
+
+    boolean existsByImageName(String imageName);
 }

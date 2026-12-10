@@ -146,4 +146,11 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
         log.debug("Найдено {} изображений с флагом 'лучшее'", result.size());
         return result;
     }
+
+    @Override
+    public boolean existsByImageName(String imageName) {
+        return imageName != null
+                && !imageName.isBlank()
+                && imagesRepository.existsByImageName(imageName);
+    }
 }

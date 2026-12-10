@@ -26,6 +26,7 @@ public class User{
     private String login;
     @NotBlank(message = "Пароль не может быть пустым")
     @Size(min = 6, max = 100, message = "Пароль должен содержать от 6 до 100 символов")
+    @ToString.Exclude
     private String password;
     private String role;
     @Column(unique=true)

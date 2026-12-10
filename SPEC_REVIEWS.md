@@ -190,7 +190,7 @@ $('.review-picker').replaceWith(data);
 
 Кэш на момент спецификации:
 
-- `main.css(v=36)`;
+- `main.css(v=37)`;
 - `review-form.css?v=2`;
 - `modal.css?v=4`;
 - `image.js(v=2)`, `gallery.js(v=2)`.
