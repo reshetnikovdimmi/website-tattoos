@@ -52,6 +52,9 @@ class AboutMeTestimonialsTemplateTest {
         assertThat(html).contains("Мария", "Отличная работа", "/images/review.jpg");
         assertThat(html).contains("fa-star-o");
         assertThat(html).contains("fa-star");
+        assertThat(html).doesNotContain("class=\"author-pic\"");
+        assertThat(html).contains("data-testimonial-bg=\"/images/review.jpg\"");
+        assertThat(html).contains("data-setbg=\"/images/review.jpg\"");
     }
 
     @Test
@@ -62,7 +65,8 @@ class AboutMeTestimonialsTemplateTest {
 
         String html = render(variables);
 
-        assertThat(html).contains("author-pic.png");
+        assertThat(html).doesNotContain("class=\"author-pic\"");
+        assertThat(html).contains("data-setbg=\"/img/testimonial-bg.jpg\"");
         assertThat(html).contains("оценк");
     }
 

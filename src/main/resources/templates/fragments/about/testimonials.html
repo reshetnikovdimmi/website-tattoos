@@ -2,12 +2,21 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 <th:block th:fragment="testimonials">
-    <section class="testimonial-section set-bg spad" data-setbg="/img/testimonial-bg.jpg">
+    <section class="testimonial-section set-bg spad"
+             th:attr="data-setbg=${hasRatedReviews
+                 and ratedReviews[0].imageName != null
+                 and !ratedReviews[0].imageName.isEmpty()
+                 ? '/images/' + ratedReviews[0].imageName
+                 : '/img/testimonial-bg.jpg'}">
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 offset-lg-1">
                     <div class="testimonial-slider owl-carousel" th:if="${hasRatedReviews}">
-                        <div class="ts-item" th:each="current : ${ratedReviews}">
+                        <div class="ts-item"
+                             th:each="current : ${ratedReviews}"
+                             th:attr="data-testimonial-bg=${current.imageName != null and !current.imageName.isEmpty()
+                                 ? '/images/' + current.imageName
+                                 : '/img/testimonial-bg.jpg'}">
                             <div class="rating" th:attr="aria-label='Оценка ' + ${current.rating} + ' из 5'">
                                 <i th:each="star : ${#numbers.sequence(1, 5)}"
                                    class="fa"
@@ -20,21 +29,10 @@
                                       th:if="${current.date != null}"
                                       th:text="${#dates.format(current.date, 'dd.MM.yyyy')}">01.01.2026</span>
                             </div>
-                            <div class="author-pic">
-                                <img th:if="${current.imageName != null and !current.imageName.isEmpty()}"
-                                     th:src="@{'/images/' + ${current.imageName}}"
-                                     th:alt="'Работа пользователя ' + ${current.userName}">
-                                <img th:unless="${current.imageName != null and !current.imageName.isEmpty()}"
-                                     th:src="@{/img/author-pic.png}"
-                                     alt="R1-TATTOO">
-                            </div>
                         </div>
                     </div>
 
                     <div class="ts-item ts-item--empty" th:unless="${hasRatedReviews}">
-                        <div class="author-pic">
-                            <img th:src="@{/img/author-pic.png}" alt="R1-TATTOO">
-                        </div>
                         <div class="rating" aria-label="Нет оценок">
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>

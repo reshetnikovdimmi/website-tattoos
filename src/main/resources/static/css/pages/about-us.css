@@ -337,21 +337,8 @@
 ------------------------------ */
 
 /* ------------------------------
-   TESTIMONIAL AUTHOR IMAGE / RATING STATES
+   TESTIMONIAL RATING STATES
 ------------------------------ */
-.ts-item .author-pic {
-    margin-top: 20px;
-}
-
-.ts-item .author-pic img {
-    width: 64px;
-    height: 64px;
-    border: 2px solid var(--color-primary);
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 0 5px rgba(228, 56, 28, 0.1);
-}
-
 .ts-item .rating i.fa-star-o {
     color: rgba(255, 255, 255, 0.22);
 }
@@ -367,10 +354,6 @@
 .ts-item--empty {
     max-width: 560px;
     margin: 0 auto;
-}
-
-.ts-item--empty .author-pic {
-    margin: 0 0 18px;
 }
 
 .ts-item--empty .rating {
