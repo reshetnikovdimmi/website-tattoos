@@ -757,6 +757,20 @@
     padding: 14px 15px;
 }
 
+.lk-page .review-stars {
+    margin-bottom: 8px;
+}
+
+.lk-page .review-stars i {
+    margin-right: 2px;
+    color: #f0a33a;
+    font-size: 12px;
+}
+
+.lk-page .review-stars i.fa-star-o {
+    color: #464650;
+}
+
 .lk-page .review-content {
     margin: 0;
     color: #c6c6d0;

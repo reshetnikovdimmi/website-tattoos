@@ -360,6 +360,12 @@
 
                     <!-- Тело отзыва -->
                     <div class="review-card-body">
+                        <div class="review-stars" th:if="${review.rating != null}"
+                             th:attr="aria-label='Оценка ' + ${review.rating} + ' из 5'">
+                            <i th:each="star : ${#numbers.sequence(1, 5)}"
+                               class="fa"
+                               th:classappend="${star <= review.rating} ? 'fa-star' : 'fa-star-o'"></i>
+                        </div>
                         <p class="review-content" th:text="${review.comment}">Текст отзыва</p>
                     </div>
                 </div>

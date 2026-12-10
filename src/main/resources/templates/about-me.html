@@ -22,7 +22,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=33)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=35)}" type="text/css">
 </head>
 
 <body>
@@ -103,34 +103,8 @@
 </section>
 <!-- Aboutus Section End -->
 
-<!-- Testimonial Section End -->
-<section class="testimonial-section set-bg spad" data-setbg="img/testimonial-bg.jpg">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-10 offset-lg-1">
-                <div class="testimonial-slider owl-carousel">
-                    <div class="ts-item" th:each="current, item : ${reviewsLimit}" >
-                        <div class="rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <h4 th:text="${current.comment}"></h4>
-                        <div class="author-name">
-                            <h5 th:text="${current.userName}"></h5>
-                         <!--   <span>CEP’s Director</span>-->
-                        </div>
-                        <div class="author-pic">
-                       <!--     <img src="img/author-pic.png" alt="">-->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Testimonial Section Begin -->
+<div th:replace="~{fragments/about/testimonials :: testimonials}"></div>
 <!-- Testimonial Section End -->
 
 <!-- Trainer Section Begin -->

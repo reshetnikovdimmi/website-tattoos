@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-reviews-rating
+      author: Dmitrii
+      changes:
+        - addColumn:
+            tableName: reviews_user
+            columns:
+              - column:
+                  name: rating
+                  type: int

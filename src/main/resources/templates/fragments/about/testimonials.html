@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="testimonials">
+    <section class="testimonial-section set-bg spad" data-setbg="/img/testimonial-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="testimonial-slider owl-carousel" th:if="${hasRatedReviews}">
+                        <div class="ts-item" th:each="current : ${ratedReviews}">
+                            <div class="rating" th:attr="aria-label='Оценка ' + ${current.rating} + ' из 5'">
+                                <i th:each="star : ${#numbers.sequence(1, 5)}"
+                                   class="fa"
+                                   th:classappend="${star <= current.rating} ? 'fa-star' : 'fa-star-o'"></i>
+                            </div>
+                            <h4 th:text="${current.comment}">Текст отзыва</h4>
+                            <div class="author-name">
+                                <h5 th:text="${current.userName}">Пользователь</h5>
+                                <span class="testimonial-date"
+                                      th:if="${current.date != null}"
+                                      th:text="${#dates.format(current.date, 'dd.MM.yyyy')}">01.01.2026</span>
+                            </div>
+                            <div class="author-pic">
+                                <img th:if="${current.imageName != null and !current.imageName.isEmpty()}"
+                                     th:src="@{'/images/' + ${current.imageName}}"
+                                     th:alt="'Работа пользователя ' + ${current.userName}">
+                                <img th:unless="${current.imageName != null and !current.imageName.isEmpty()}"
+                                     th:src="@{/img/author-pic.png}"
+                                     alt="R1-TATTOO">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ts-item ts-item--empty" th:unless="${hasRatedReviews}">
+                        <div class="author-pic">
+                            <img th:src="@{/img/author-pic.png}" alt="R1-TATTOO">
+                        </div>
+                        <div class="rating" aria-label="Нет оценок">
+                            <i class="fa fa-star-o"></i>
+                            <i class="fa fa-star-o"></i>
+                            <i class="fa fa-star-o"></i>
+                            <i class="fa fa-star-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <h4>Пока нет отзывов с оценкой</h4>
+                        <div class="author-name">
+                            <h5>R1-TATTOO</h5>
+                            <span class="testimonial-date">Оставьте первый отзыв в личном кабинете</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>
