@@ -754,7 +754,11 @@
 }
 
 .lk-page .review-card-body {
+    margin: 10px 14px 14px;
     padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.16);
 }
 
 .lk-page .review-stars {
