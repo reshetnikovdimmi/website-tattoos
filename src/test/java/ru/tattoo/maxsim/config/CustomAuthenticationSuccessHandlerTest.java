@@ -62,6 +62,34 @@ class CustomAuthenticationSuccessHandlerTest {
     }
 
     @Test
+    void userReturnsToThePageThatOpenedLogin() {
+        request.getSession().setAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL, "/contact");
+
+        assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/contact");
+        assertThat(request.getSession().getAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL)).isNull();
+    }
+
+    @Test
+    void externalLoginCallerPageIsRejected() {
+        request.getSession().setAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL,
+                "https://evil.example/phish");
+
+        assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/");
+        assertThat(request.getSession().getAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL)).isNull();
+    }
+
+    @Test
+    void savedRequestStillWinsOverTheLoginCallerPage() {
+        SavedRequest saved = mock(SavedRequest.class);
+        when(saved.getRedirectUrl()).thenReturn("http://localhost:8081/lk");
+        when(requestCache.getRequest(request, response)).thenReturn(saved);
+        request.getSession().setAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL, "/contact");
+
+        assertThat(handler.determineTargetUrl(auth("USER"), request, response))
+                .isEqualTo("http://localhost:8081/lk");
+    }
+
+    @Test
     void externalSavedRequestIsRejected() {
         SavedRequest saved = mock(SavedRequest.class);
         when(saved.getRedirectUrl()).thenReturn("https://evil.example/steal");
