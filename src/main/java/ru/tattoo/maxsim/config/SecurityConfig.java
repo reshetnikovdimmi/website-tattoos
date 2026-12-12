@@ -64,6 +64,8 @@ public class SecurityConfig {
                         .successHandler(customSuccessHandler(requestCache))
                         .permitAll()
                 )
+                .exceptionHandling(exceptions -> exceptions
+                        .accessDeniedHandler(new CsrfAccessDeniedHandler()))
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/")

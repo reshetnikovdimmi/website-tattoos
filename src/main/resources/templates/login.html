@@ -53,6 +53,11 @@
                 <p><i class="fa fa-exclamation-triangle"></i> Неверный логин или пароль</p>
             </div>
 
+            <!-- Истёкшая сессия формы входа -->
+            <div th:if="${param.expired}" class="login-error">
+                <p><i class="fa fa-exclamation-triangle"></i> Сессия входа истекла. Введите данные ещё раз.</p>
+            </div>
+
             <!-- Сообщение о выходе -->
             <div th:if="${param.logout}" class="login-success">
                 <p><i class="fa fa-check-circle"></i> Вы успешно вышли из системы</p>
