@@ -8,6 +8,7 @@ import org.springframework.ui.ExtendedModelMap;
 import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.DTO.UserDTO;
 import ru.tattoo.maxsim.model.Images;
+import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.storage.ImageStorage;
@@ -47,7 +48,7 @@ class LkDeleteControllerTest {
     void ownerCanDeleteOwnTattoo() throws Exception {
         Images tattoo = new Images();
         tattoo.setId(7L);
-        tattoo.setUserName("alice");
+        tattoo.setUser(user("alice"));
         when(imagesCommandService.findById(7L)).thenReturn(tattoo);
 
         String view = controller.deleteUserTattoo(7L, new ExtendedModelMap(), principal);
@@ -60,7 +61,7 @@ class LkDeleteControllerTest {
     void otherUserCannotDeleteTattoo() throws Exception {
         Images tattoo = new Images();
         tattoo.setId(7L);
-        tattoo.setUserName("bob");
+        tattoo.setUser(user("bob"));
         when(imagesCommandService.findById(7L)).thenReturn(tattoo);
 
         assertThatThrownBy(() -> controller.deleteUserTattoo(7L, new ExtendedModelMap(), principal))
@@ -73,7 +74,7 @@ class LkDeleteControllerTest {
     void ownerCanDeleteOwnReview() throws Exception {
         ReviewsUser review = new ReviewsUser();
         review.setId(9L);
-        review.setUserName("alice");
+        review.setUser(user("alice"));
         when(reviewService.findById(9L)).thenReturn(review);
 
         ExtendedModelMap model = new ExtendedModelMap();
@@ -88,7 +89,7 @@ class LkDeleteControllerTest {
     void ownerDeletesReviewImageWhenItIsNotAGalleryImage() throws Exception {
         ReviewsUser review = new ReviewsUser();
         review.setId(10L);
-        review.setUserName("alice");
+        review.setUser(user("alice"));
         review.setImageName("uploaded-review.jpg");
         when(reviewService.findById(10L)).thenReturn(review);
         when(imagesQueryService.existsByImageName("uploaded-review.jpg")).thenReturn(false);
@@ -102,7 +103,7 @@ class LkDeleteControllerTest {
     void ownerDoesNotDeleteReviewImageThatBelongsToTheGallery() throws Exception {
         ReviewsUser review = new ReviewsUser();
         review.setId(11L);
-        review.setUserName("alice");
+        review.setUser(user("alice"));
         review.setImageName("gallery.jpg");
         when(reviewService.findById(11L)).thenReturn(review);
         when(imagesQueryService.existsByImageName("gallery.jpg")).thenReturn(true);
@@ -116,7 +117,7 @@ class LkDeleteControllerTest {
     void otherUserCannotDeleteReview() throws Exception {
         ReviewsUser review = new ReviewsUser();
         review.setId(9L);
-        review.setUserName("bob");
+        review.setUser(user("bob"));
         when(reviewService.findById(9L)).thenReturn(review);
 
         assertThatThrownBy(() -> controller.deleteUserReview(9L, new ExtendedModelMap(), principal))
@@ -124,4 +125,10 @@ class LkDeleteControllerTest {
 
         verify(reviewService, never()).deleteById(9L);
     }
+    private User user(String login) {
+        User user = new User();
+        user.setLogin(login);
+        return user;
+    }
+
 }

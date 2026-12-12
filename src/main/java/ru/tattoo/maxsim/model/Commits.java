@@ -1,13 +1,9 @@
 package ru.tattoo.maxsim.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.LocalDateTime;
 import java.util.Date;
 
 
@@ -21,15 +17,18 @@ public class Commits {
     @Id
     @GeneratedValue(strategy = GenerationType.TABLE)
     private Long id;
-    private String userName;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    private User user;
+
     private String comment;
     @Temporal(TemporalType.DATE)
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private Date date;
 
-    @ManyToOne(targetEntity = User.class)
-    @JoinColumn(name = "userName", referencedColumnName = "login", insertable = false, updatable = false,  foreignKey = @ForeignKey(value = ConstraintMode.NO_CONSTRAINT))
-
-    private User user;
-
+    public String getUserName() {
+        return user != null ? user.getLogin() : null;
+    }
 }

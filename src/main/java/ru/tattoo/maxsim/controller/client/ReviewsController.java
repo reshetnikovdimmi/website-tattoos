@@ -71,7 +71,7 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
         return getFragmentName();
     }
 
-    // H2 FIX: Пользователи могут создавать отзывы, но userName берётся из Principal, а не из формы
+    // Владелец отзыва берётся из Principal, а не из формы.
     @Override
     @PostMapping("/import")
     public String createEntity(@ModelAttribute() ReviewsUser object,
@@ -79,10 +79,9 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
                                Model model) throws IOException, ParseException {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        // Игнорируем userName из формы, всегда используем текущего пользователя
+        // Игнорируем пользователя из формы: сервис берёт его из текущей аутентификации.
         if (authentication != null && authentication.isAuthenticated()) {
-            object.setUserName(authentication.getName());
-            log.info("Создание отзыва от имени: {}", object.getUserName());
+            log.info("Создание отзыва от имени: {}", authentication.getName());
         } else {
             log.warn("Попытка создания отзыва без авторизации");
             return "redirect:/login";
@@ -96,7 +95,7 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
         return getFragmentName() + "::" + fragmentName;
     }
 
-    // H2 FIX: Удаление только своего отзыва — проверка по userName
+    // Удаление только своего отзыва.
     @Override
     @PostMapping("/delete-section/{id}")
     public String deleteEntity(@PathVariable("id") Long id,
@@ -126,7 +125,7 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
         return getFragmentName() + "::" + fragmentName;
     }
 
-    // H2 FIX: Изменение только своего отзыва — проверка по userName
+    // Изменение только своего отзыва.
     @Override
     @PostMapping("/image-import")
     public String uploadImage(@ModelAttribute("entity") ReviewsUser object,

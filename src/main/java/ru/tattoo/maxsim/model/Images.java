@@ -6,7 +6,7 @@ import lombok.*;
 @Entity
 @Table(name = "images", indexes = {
         @Index(name = "idx_images_category", columnList = "category"),
-        @Index(name = "idx_images_user_name", columnList = "userName"),
+        @Index(name = "idx_images_user_id", columnList = "user_id"),
         @Index(name = "idx_images_flag", columnList = "flag")
 })
 @NoArgsConstructor
@@ -26,7 +26,14 @@ public class Images {
     private String category;
     private String description;
 
-    private String userName;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    private User user;
 
     private boolean flag;
+
+    public String getUserName() {
+        return user != null ? user.getLogin() : null;
+    }
 }

@@ -14,6 +14,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 import org.thymeleaf.web.IWebExchange;
 import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.model.User;
 
 import java.util.HashMap;
 import java.util.List;
@@ -42,7 +43,9 @@ class AboutMeTestimonialsTemplateTest {
         ReviewsUser review = new ReviewsUser();
         review.setId(1L);
         review.setComment("Отличная работа");
-        review.setUserName("Мария");
+        User author = new User();
+        author.setLogin("Мария");
+        review.setUser(author);
         review.setImageName("review.jpg");
         review.setRating(4);
 

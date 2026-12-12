@@ -42,13 +42,11 @@ public class User{
     @Transient
     private Integer pagesPerSheet;
 
-    @OneToMany(targetEntity = ReviewsUser.class, cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "userName", referencedColumnName = "login")
-
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ToString.Exclude
     private List<ReviewsUser> reviews;
 
-    @OneToMany(targetEntity = Images.class, cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "userName", referencedColumnName = "login")
-
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ToString.Exclude
     private List<Images> images;
 }

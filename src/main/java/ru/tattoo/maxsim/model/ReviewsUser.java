@@ -21,7 +21,11 @@ public class ReviewsUser{
     @GeneratedValue(strategy = GenerationType.TABLE)
     private Long id;
     private String imageName;
-    private String userName;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    private User user;
     @NotBlank(message = "Текст отзыва не может быть пустым")
     @Size(max = 1000, message = "Текст отзыва не должен превышать 1000 символов")
     private String comment;
@@ -34,4 +38,7 @@ public class ReviewsUser{
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private Date date;
 
+    public String getUserName() {
+        return user != null ? user.getLogin() : null;
+    }
 }

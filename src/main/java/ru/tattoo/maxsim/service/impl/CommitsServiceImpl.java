@@ -7,8 +7,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import ru.tattoo.maxsim.model.Commits;
+import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.model.DTO.CommitsDTO;
 import ru.tattoo.maxsim.repository.CommitsRepository;
+import ru.tattoo.maxsim.repository.UserRepository;
 import ru.tattoo.maxsim.service.interf.CommitsService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
@@ -28,6 +30,9 @@ public class CommitsServiceImpl extends AbstractCRUDService<Commits, Long> imple
     @Autowired
     private ImageStorage imageStorage;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @Override
     protected ImageStorage getImageStorage() {
         return imageStorage;
@@ -35,19 +40,17 @@ public class CommitsServiceImpl extends AbstractCRUDService<Commits, Long> imple
 
     @Override
     protected String getImageFileName(Commits entity) {
-        return entity != null ? entity.getUserName() : null;
+        return null;
     }
 
     @Override
     protected void setImageFileName(Commits entity, String fileName) {
-        if (entity != null) {
-            entity.setUserName(fileName);
-        }
+        // Комментарии не имеют изображений.
     }
 
     @Override
     void prepareObject(Commits entity, String fileName) {
-        setImageFileName(entity, fileName);
+        // Комментарии не имеют изображений.
     }
 
     @Override
@@ -59,22 +62,24 @@ public class CommitsServiceImpl extends AbstractCRUDService<Commits, Long> imple
     public List<CommitsDTO> findLimit() {
         return commitsRepository.findLimit()
                 .stream()
-                .map(commit -> modelMapper.map(commit, CommitsDTO.class))
+                .map(commit -> {
+                    CommitsDTO dto = modelMapper.map(commit, CommitsDTO.class);
+                    dto.setUserName(commit.getUserName());
+                    return dto;
+                })
                 .collect(Collectors.toList());
     }
 
     @Override
     public void create(Commits entity) {
 
-        String username = getCurrentUsername();
-        entity.setUserName(username);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.isAuthenticated()
+                && !(authentication instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)) {
+            userRepository.findByLogin(authentication.getName()).ifPresent(entity::setUser);
+        }
         entity.setDate(new Date());
 
         getRepository().save(entity);
-    }
-
-    private String getCurrentUsername() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        return authentication.getName();
     }
 }

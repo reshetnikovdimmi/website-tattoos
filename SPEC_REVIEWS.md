@@ -156,7 +156,7 @@ $('.review-picker').replaceWith(data);
 Порядок:
 
 1. Проверить, что пользователь авторизован.
-2. Взять `userName` только из `Principal`, не из формы.
+2. Брать владельца отзыва из `Principal`, не из формы.
 3. Сбросить `object.setId(null)` — нельзя перезаписывать чужой отзыв.
 4. `reviewService.create(object)`.
 5. `updateSection(model)` должен добавить:
@@ -165,7 +165,7 @@ $('.review-picker').replaceWith(data);
    - `gallery`.
 6. Вернуть `reviews::fragment-reviews`.
 
-`ReviewService.create()` устанавливает `userName`, `date` и сохраняет `imageName`, пришедший из формы.
+`ReviewService.create()` устанавливает `user` (по `user_id`), `date` и сохраняет `imageName`, пришедший из формы.
 
 `gallery` в `updateSection` обязателен, даже если форма не показывает модалку: Thymeleaf
 рендерит шаблон `reviews` и модалку, а без `gallery` падает на `gallery.items`.

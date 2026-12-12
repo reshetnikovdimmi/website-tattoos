@@ -105,8 +105,8 @@ public class UserServiceImpl extends AbstractCRUDService<User, Long> implements 
         User existingUser = userRepository.findByLogin(currentLogin)
                 .orElseThrow(() -> new UserNotFoundException("Пользователь " + currentLogin + " не найден"));
 
-        // Логин — ключ, на который ссылаются отзывы и изображения через userName.
-        // Его смена требует обновления Principal и всех связанных записей в одной транзакции.
+        // Пока логин остаётся неизменяемым: после его смены текущий Principal
+        // станет недействительным до повторного входа в систему.
         if (!existingUser.getLogin().equals(userDTO.getLogin())) {
             throw new IllegalArgumentException("Логин изменить нельзя");
         }

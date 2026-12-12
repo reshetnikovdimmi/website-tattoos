@@ -13,9 +13,9 @@ public interface ImagesRepository extends JpaRepository<Images, Long> {
 
     Page<Images> findByCategory(String category, Pageable pageable);
 
-    Page<Images> findAllByUserName(String userName, Pageable pageable);
+    Page<Images> findAllByUserLogin(String login, Pageable pageable);
 
-    Page<Images> findByCategoryAndUserName(String category, String userName, Pageable pageable);
+    Page<Images> findByCategoryAndUserLogin(String category, String login, Pageable pageable);
 
     List<Images> findByFlagTrue();
 

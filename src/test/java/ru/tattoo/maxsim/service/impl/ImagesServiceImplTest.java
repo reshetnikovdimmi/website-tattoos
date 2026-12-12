@@ -12,6 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.model.DTO.GalleryQuery;
 import ru.tattoo.maxsim.model.Images;
 import ru.tattoo.maxsim.repository.ImagesRepository;
+import ru.tattoo.maxsim.repository.UserRepository;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
 import javax.imageio.ImageIO;
@@ -33,13 +34,15 @@ class ImagesServiceImplTest {
 
     private ImagesRepository imagesRepository;
     private ImageStorage imageStorage;
+    private UserRepository userRepository;
     private ImagesServiceImpl imagesService;
 
     @BeforeEach
     void setUp() {
         imagesRepository = mock(ImagesRepository.class);
         imageStorage = mock(ImageStorage.class);
-        imagesService = new ImagesServiceImpl(imageStorage, imagesRepository);
+        userRepository = mock(UserRepository.class);
+        imagesService = new ImagesServiceImpl(imageStorage, imagesRepository, userRepository);
     }
 
     @Test
@@ -55,22 +58,22 @@ class ImagesServiceImplTest {
     @Test
     void userCategoryUsesCategoryAndUserQuery() {
         Page<Images> page = new PageImpl<>(List.of(), PageRequest.of(0, 9), 0);
-        when(imagesRepository.findByCategoryAndUserName(eq("Реализм"), eq("alice"), any(Pageable.class)))
+        when(imagesRepository.findByCategoryAndUserLogin(eq("Реализм"), eq("alice"), any(Pageable.class)))
                 .thenReturn(page);
 
         imagesService.getGalleryPage(GalleryQuery.of(0, 9, "Реализм"), "alice");
 
-        verify(imagesRepository).findByCategoryAndUserName(eq("Реализм"), eq("alice"), any(Pageable.class));
+        verify(imagesRepository).findByCategoryAndUserLogin(eq("Реализм"), eq("alice"), any(Pageable.class));
     }
 
     @Test
     void userWithoutCategoryUsesUserNameQuery() {
         Page<Images> page = new PageImpl<>(List.of(), PageRequest.of(0, 9), 0);
-        when(imagesRepository.findAllByUserName(eq("alice"), any(Pageable.class))).thenReturn(page);
+        when(imagesRepository.findAllByUserLogin(eq("alice"), any(Pageable.class))).thenReturn(page);
 
         imagesService.getGalleryPage(GalleryQuery.of(0, 9, null), "alice");
 
-        verify(imagesRepository).findAllByUserName(eq("alice"), any(Pageable.class));
+        verify(imagesRepository).findAllByUserLogin(eq("alice"), any(Pageable.class));
     }
 
     @Test

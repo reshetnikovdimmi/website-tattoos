@@ -11,7 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.tattoo.maxsim.model.DTO.GalleryQuery;
 import ru.tattoo.maxsim.model.DTO.PageResult;
 import ru.tattoo.maxsim.model.Images;
+import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.repository.ImagesRepository;
+import ru.tattoo.maxsim.repository.UserRepository;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.storage.ImageStorage;
@@ -27,6 +29,7 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
 
     private final ImageStorage imageStorage;
     private final ImagesRepository imagesRepository;
+    private final UserRepository userRepository;
 
     @Override
     CrudRepository<Images, Long> getRepository() {
@@ -54,6 +57,11 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
     @Override
     void prepareObject(Images entity, String fileName) {
         // Имя файла уже установлено в saveImg() через setImageFileName().
+        var authentication = org.springframework.security.core.context.SecurityContextHolder
+                .getContext().getAuthentication();
+        if (authentication != null && authentication.isAuthenticated()) {
+            userRepository.findByLogin(authentication.getName()).ifPresent(entity::setUser);
+        }
         log.debug("Изображение готово к сохранению: {}", fileName);
     }
     @Override
@@ -105,7 +113,7 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
     private Page<Images> findByCategoryAndUserName(String category, String name, Pageable p) {
         log.debug("Запрос изображений пользователя '{}' по категории'{}' с пагинацией: page={}, size={}",
                 name, category, p.getPageNumber(), p.getPageSize());
-        return imagesRepository.findByCategoryAndUserName(category, name, p);
+        return imagesRepository.findByCategoryAndUserLogin(category, name, p);
     }
 
     private Page<Images> getPagedImages(Pageable p) {
@@ -117,7 +125,7 @@ public class ImagesServiceImpl extends AbstractCRUDService<Images, Long> impleme
     private Page<Images> getPagedImages(String userName, Pageable p) {
         log.debug("Запрос изображений пользователя '{}' с пагинацией: page={}, size={}",
                 userName, p.getPageNumber(), p.getPageSize());
-        return imagesRepository.findAllByUserName(userName, p);
+        return imagesRepository.findAllByUserLogin(userName, p);
     }
 
     private Page<Images> findByCategory(String style, Pageable p) {

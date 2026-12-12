@@ -107,7 +107,6 @@ public class LkController {
             object.setImageName(uploadedImageName);
         }
 
-        object.setUserName(principal.getName());
         object.setDate(new Date());
         try {
             reviewService.create(object);
@@ -151,7 +150,6 @@ public class LkController {
             model.addAttribute("error", "Размер файла не должен превышать 10MB");
             return "fragments/modals/message :: message-body";
         }
-        object.setUserName(principal.getName());
         imagesCommandService.saveImg(fileImport, object); // Сохраняем изображение
         loadUserDataIntoModel(model, principal);                     // Обновляем данные пользователя
         model.addAttribute("userTattoo", new Images());

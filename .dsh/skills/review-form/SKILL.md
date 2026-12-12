@@ -37,7 +37,7 @@ description: Use when changing the public review form, the gallery image-picker 
 6. `ReviewsController.updateSection()` обязан добавлять `gallery`.
 7. `ReviewsController.createEntity()` обязан:
    - проверить авторизацию;
-   - взять `userName` из `Principal`;
+   - взять пользователя из `Principal` и сохранять `user_id`;
    - вызвать `object.setId(null)`;
    - вернуть `reviews::fragment-reviews`.
 8. Пагинация модалки:

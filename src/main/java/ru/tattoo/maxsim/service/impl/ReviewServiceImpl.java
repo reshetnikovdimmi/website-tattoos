@@ -7,7 +7,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.repository.ReviewsUserRepository;
+import ru.tattoo.maxsim.repository.UserRepository;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
@@ -25,6 +27,9 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
 
     @Autowired
     private ImageStorage imageStorage;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Override
     protected ImageStorage getImageStorage() {
@@ -48,9 +53,10 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
         // 1. Устанавливаем имя изображения
         entity.setImageName(imageName);
 
-        // 2. БЕЗОПАСНО получаем имя пользователя
-        String username = getCurrentUsername();
-        entity.setUserName(username);
+        // 2. Владелец всегда берётся из текущей аутентификации.
+        User user = getCurrentUser();
+        entity.setUser(user);
+        String username = user.getLogin();
 
         // 3. Устанавливаем дату
         entity.setDate(new Date());
@@ -61,8 +67,9 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
 
     @Override
     public void create(ReviewsUser entity) {
-        String username = getCurrentUsername();
-        entity.setUserName(username);
+        User user = getCurrentUser();
+        entity.setUser(user);
+        String username = user.getLogin();
         entity.setDate(new Date());
         log.info("Объект подготовлен: image={}, user={}, date={}",
                 entity.getImageName(), username, entity.getDate());
@@ -70,9 +77,13 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
     }
 
 
-    private String getCurrentUsername() {
+    private User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        return authentication.getName();
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new IllegalStateException("Пользователь не авторизован");
+        }
+        return userRepository.findByLogin(authentication.getName())
+                .orElseThrow(() -> new IllegalStateException("Текущий пользователь не найден"));
     }
 
     @Override
