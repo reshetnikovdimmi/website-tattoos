@@ -17,6 +17,10 @@ jobs:
 
       # Обычный docker login вместо docker/login-action:
       # на раннере не скачиваются экшены (codeload.github.com отваливается по таймауту).
+      - name: Run test suite
+        timeout-minutes: 25
+        run: ./mvnw -B test
+
       - name: Build Docker image
         run: |
           docker build -t website-tattoos:latest .
