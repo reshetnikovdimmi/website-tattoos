@@ -14,6 +14,8 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+import org.springframework.security.web.savedrequest.RequestCache;
 import ru.tattoo.maxsim.model.UserRole;
 
 @Configuration
@@ -23,7 +25,7 @@ import ru.tattoo.maxsim.model.UserRole;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, RequestCache requestCache) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasAuthority(UserRole.ADMIN.toString())
@@ -56,9 +58,10 @@ public class SecurityConfig {
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
+                .requestCache(cache -> cache.requestCache(requestCache))
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .successHandler(customSuccessHandler())
+                        .successHandler(customSuccessHandler(requestCache))
                         .permitAll()
                 )
                 .logout(logout -> logout
@@ -76,8 +79,13 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationSuccessHandler customSuccessHandler() {
-        return new CustomAuthenticationSuccessHandler();
+    public RequestCache requestCache() {
+        return new HttpSessionRequestCache();
+    }
+
+    @Bean
+    public AuthenticationSuccessHandler customSuccessHandler(RequestCache requestCache) {
+        return new CustomAuthenticationSuccessHandler(requestCache);
     }
 
     @Bean

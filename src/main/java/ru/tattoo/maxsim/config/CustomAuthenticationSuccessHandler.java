@@ -3,8 +3,6 @@ package ru.tattoo.maxsim.config;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
@@ -13,22 +11,28 @@ import org.springframework.security.web.DefaultRedirectStrategy;
 import org.springframework.security.web.RedirectStrategy;
 import org.springframework.security.web.WebAttributes;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.savedrequest.SavedRequest;
 import ru.tattoo.maxsim.model.UserRole;
 
 import java.io.IOException;
-import java.util.*;
+import java.net.URI;
+import java.util.Set;
 import java.util.stream.Collectors;
-
 
 public class CustomAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(CustomAuthenticationSuccessHandler.class);
 
-    private RedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+    private final RedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+    private final RequestCache requestCache;
+
+    public CustomAuthenticationSuccessHandler(RequestCache requestCache) {
+        this.requestCache = requestCache;
+    }
 
     @Override
-    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
+    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
+                                        Authentication authentication) throws IOException {
         try {
             handle(request, response, authentication);
         } finally {
@@ -36,7 +40,8 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         }
     }
 
-    protected void handle(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
+    protected void handle(HttpServletRequest request, HttpServletResponse response,
+                          Authentication authentication) throws IOException {
         String targetUrl = determineTargetUrl(authentication, request, response);
 
         if (response.isCommitted()) {
@@ -44,31 +49,77 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             return;
         }
 
+        LOGGER.info("Authentication success: user={}, target={}", authentication.getName(), targetUrl);
         redirectStrategy.sendRedirect(request, response, targetUrl);
     }
 
-    protected String determineTargetUrl(Authentication authentication, HttpServletRequest request, HttpServletResponse response) {
-        SavedRequest savedRequest = new HttpSessionRequestCache().getRequest(request, response);
-
-        if (savedRequest != null && savedRequest.getRedirectUrl() != null) {
-            return savedRequest.getRedirectUrl();
+    protected String determineTargetUrl(Authentication authentication, HttpServletRequest request,
+                                        HttpServletResponse response) {
+        SavedRequest savedRequest = requestCache.getRequest(request, response);
+        if (savedRequest != null) {
+            String redirectUrl = savedRequest.getRedirectUrl();
+            if (isSafeRedirect(redirectUrl, request)) {
+                requestCache.removeRequest(request, response);
+                return redirectUrl;
+            }
+            LOGGER.warn("Rejected saved redirect URL: {}", redirectUrl);
         }
-
-        Map<String, String> roleTargetUrlMap = new HashMap<>();
-
-        roleTargetUrlMap.put(UserRole.USER.toString(), "/");
-        roleTargetUrlMap.put(UserRole.ADMIN.toString(), "/admin");
 
         Set<String> roles = authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toSet());
 
-        Optional<String> targetUrlOptional = roles.stream()
-                .filter(roleTargetUrlMap::containsKey)
-                .map(roleTargetUrlMap::get)
-                .findFirst();
+        if (roles.contains(UserRole.ADMIN.name())) {
+            return "/admin";
+        }
+        if (roles.contains(UserRole.USER.name())) {
+            return "/";
+        }
+        return "/";
+    }
 
-        return targetUrlOptional.orElse("/"); // По умолчанию перенаправляем на главную страницу
+    /**
+     * Only allow redirects back to this application. The saved request is normally generated
+     * by Spring, but validating it protects against Host-header manipulation and stale values.
+     */
+    protected boolean isSafeRedirect(String target, HttpServletRequest request) {
+        if (target == null || target.isBlank() || target.startsWith("//")) {
+            return false;
+        }
+
+        try {
+            URI uri = URI.create(target);
+            if (uri.isAbsolute()) {
+                if (!request.getScheme().equalsIgnoreCase(uri.getScheme())) {
+                    return false;
+                }
+                if (!request.getServerName().equalsIgnoreCase(uri.getHost())) {
+                    return false;
+                }
+                int targetPort = uri.getPort() == -1 ? defaultPort(uri.getScheme()) : uri.getPort();
+                if (targetPort != request.getServerPort()) {
+                    return false;
+                }
+            } else if (!target.startsWith("/")) {
+                return false;
+            }
+
+            String path = uri.getPath();
+            if (path == null) {
+                return false;
+            }
+            String contextPath = request.getContextPath();
+            if (contextPath.isEmpty()) {
+                return path.startsWith("/");
+            }
+            return path.equals(contextPath) || path.startsWith(contextPath + "/");
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
+    private int defaultPort(String scheme) {
+        return "https".equalsIgnoreCase(scheme) ? 443 : 80;
     }
 
     protected void clearAuthenticationAttributes(HttpServletRequest request) {
