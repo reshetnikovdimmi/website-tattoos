@@ -16,8 +16,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.multipart.MultipartFile;
+import ru.tattoo.maxsim.exceptions.FileUploadException;
+import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -449,7 +454,7 @@ public class AbstractCRUDServiceTest {
             TestEntity entity = new TestEntity();
             entity.setName("Test Entity");
 
-            byte[] content = "test image content".getBytes();
+            byte[] content = validImageBytes();
             MultipartFile file = new MockMultipartFile(
                     "file",
                     "test-image.jpg",
@@ -468,7 +473,7 @@ public class AbstractCRUDServiceTest {
 
             // 2. Сохранение файла - важно: используем eq() для точного сравнения имени
             when(imageStorage.saveImage(any(MultipartFile.class), eq(expectedUniqueName)))
-                    .thenReturn(expectedUrl);
+                    .thenReturn(expectedUniqueName);
 
             // 3. Сохранение сущности в БД
             when(repository.save(any(TestEntity.class)))
@@ -539,7 +544,7 @@ public class AbstractCRUDServiceTest {
                     "file",
                     TEST_FILE_NAME,
                     "image/jpeg",
-                    "content".getBytes()
+                    validImageBytes()
             );
 
             // Настраиваем мок: генерация имени проходит успешно
@@ -553,7 +558,7 @@ public class AbstractCRUDServiceTest {
 
             // ========== ACT & ASSERT ==========
             // Проверяем, что метод выбрасывает IOException
-            IOException exception = assertThrows(IOException.class,
+            FileUploadException exception = assertThrows(FileUploadException.class,
                     () -> service.saveImg(file, entity));
 
             // Проверяем, что исключение не null (assertThrows уже гарантирует это,
@@ -591,7 +596,7 @@ public class AbstractCRUDServiceTest {
                     "file",
                     TEST_FILE_NAME,
                     "image/jpeg",
-                    "content".getBytes()
+                    validImageBytes()
             );
 
             // Настраиваем мок: генерация имени проходит успешно
@@ -603,7 +608,7 @@ public class AbstractCRUDServiceTest {
 
             // ========== ACT & ASSERT ==========
             // Проверяем, что метод выбрасывает исключение
-            assertThrows(IOException.class, () -> service.saveImg(file, entity));
+            assertThrows(FileUploadException.class, () -> service.saveImg(file, entity));
 
             // Проверяем, что repository.save() НЕ вызывался
             verify(repository, never()).save(any());
@@ -646,7 +651,7 @@ public class AbstractCRUDServiceTest {
             TestEntity entity2 = new TestEntity();
 
             // Создаем два файла с одинаковым именем И одинаковым содержимым
-            byte[] sameContent = "same content".getBytes();
+            byte[] sameContent = validImageBytes();
             MultipartFile file = new MockMultipartFile(
                     "file",
                     "photo.jpg",
@@ -655,10 +660,10 @@ public class AbstractCRUDServiceTest {
             );
 
 
-            // Настраиваем моки для saveImage - возвращаем разные URL
-            // Важно: saveImage вызывается с оригинальным именем, а не с уникальным
-            doReturn("/images/unique1_photo.jpg", "/images/unique2_photo.jpg")
-                    .when(imageStorage).saveImage(any(MultipartFile.class), eq("photo.jpg"));
+            when(imageStorage.generateUniqueFileName("photo.jpg"))
+                    .thenReturn("unique1_photo.jpg", "unique2_photo.jpg");
+            when(imageStorage.saveImage(any(MultipartFile.class), anyString()))
+                    .thenAnswer(i -> i.getArgument(1));
 
             doAnswer(i -> i.getArgument(0)).when(repository).save(any(TestEntity.class));
 
@@ -674,11 +679,8 @@ public class AbstractCRUDServiceTest {
             assertNotEquals(result1.getImageName(), result2.getImageName(),
                     "URL файлов для одинакового содержимого должны различаться");
 
-            // Проверяем, что saveImage был вызван дважды с правильным именем
-            verify(imageStorage, times(2)).saveImage(any(MultipartFile.class), eq("photo.jpg"));
-
-            // Проверяем, что generateUniqueFileName НЕ вызывался (если он не используется)
-            verify(imageStorage, never()).generateUniqueFileName(anyString());
+            verify(imageStorage, times(2)).generateUniqueFileName("photo.jpg");
+            verify(imageStorage, times(2)).saveImage(any(MultipartFile.class), anyString());
 
             Allure.addAttachment("Результат",
                     "Сгенерированы URL: " + result1.getImageName() + " и " + result2.getImageName());
@@ -726,25 +728,14 @@ public class AbstractCRUDServiceTest {
                     "file",
                     emptyName,
                     "image/jpeg",
-                    "content".getBytes()
+                    validImageBytes()
             );
-            // Настраиваем моки
-            String generatedName = "auto_generated.jpg";
-            doReturn(generatedName).when(imageStorage).generateUniqueFileName(emptyName);
-            doReturn("/images/" + generatedName).when(imageStorage).saveImage(any(MultipartFile.class), eq(generatedName));
-            doAnswer(i -> i.getArgument(0)).when(repository).save(any(TestEntity.class));
             Allure.addAttachment("Сценарий",
                     "Имя файла: '" + emptyName + "' (длина: " + emptyName.length() + ")");
 
-            // ========== ACT & ASSERT ==========
-            // Проверяем, что метод не выбрасывает исключение
-            assertDoesNotThrow(() -> service.saveImg(file, entity));
-
-            // Проверяем, что сущность была сохранена
-            verify(repository).save(entityCaptor.capture());
-
-            TestEntity savedEntity = entityCaptor.getValue();
-            assertNotNull(savedEntity.getImageName(), "Имя файла должно быть установлено");
+            assertThrows(ValidationException.class, () -> service.saveImg(file, entity),
+                    "Пустое имя файла должно быть отклонено");
+            verify(repository, never()).save(any());
         }
 
         /**
@@ -769,11 +760,11 @@ public class AbstractCRUDServiceTest {
                     "file",
                     fileNameWithSpaces,
                     "image/jpeg",
-                    "content".getBytes()
+                    validImageBytes()
             );
 
             doReturn(uniqueName).when(imageStorage).generateUniqueFileName(fileNameWithSpaces);
-            doReturn("/images/" + uniqueName).when(imageStorage)
+            doReturn(uniqueName).when(imageStorage)
                     .saveImage(any(MultipartFile.class), eq(uniqueName));
             doAnswer(i -> i.getArgument(0)).when(repository).save(any(TestEntity.class));
 
@@ -810,7 +801,7 @@ public class AbstractCRUDServiceTest {
             );
 
             // ========== ACT & ASSERT ==========
-            assertThrows(IOException.class, () -> service.saveImg(file, entity),
+            assertThrows(ValidationException.class, () -> service.saveImg(file, entity),
                     "PDF файл должен быть отклонен");
             verify(repository, never()).save(any());
         }
@@ -835,7 +826,7 @@ public class AbstractCRUDServiceTest {
                     "file",
                     "test.jpg",
                     "image/jpeg",
-                    "content".getBytes()
+                    validImageBytes()
             );
 
             doReturn("unique.jpg").when(imageStorage).generateUniqueFileName("test.jpg");
@@ -1004,4 +995,11 @@ public class AbstractCRUDServiceTest {
             this.section = section;
         }
     }
+    private static byte[] validImageBytes() throws IOException {
+        BufferedImage image = new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", out);
+        return out.toByteArray();
+    }
+
 }

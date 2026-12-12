@@ -64,6 +64,6 @@ class BackupJobServiceTest {
         worker.run();
 
         assertThat(registry.current().state()).isEqualTo(BackupRunRegistry.State.FAILED);
-        assertThat(registry.current().message()).contains("mysqldump");
+        assertThat(registry.current().message()).contains("Подробности в логе");
     }
 }

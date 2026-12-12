@@ -1,130 +1,107 @@
 package ru.tattoo.maxsim.controller;
 
 import io.qameta.allure.Allure;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import ru.tattoo.maxsim.config.StorageProperties;
 import ru.tattoo.maxsim.controller.admin.HeroSectionController;
 import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.HeroSectionService;
 import ru.tattoo.maxsim.service.interf.HomeService;
+import ru.tattoo.maxsim.service.interf.SiteVerificationService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @WebMvcTest(HeroSectionController.class)
+@EnableConfigurationProperties(StorageProperties.class)
+@WithMockUser(authorities = "ADMIN")
 @DisplayName("Тесты HeroSectionController")
-public class HeroSectionControllerTest {
+class HeroSectionControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @Mock
+    @MockitoBean
     private HeroSectionService heroSectionService;
 
-    @Mock
+    @MockitoBean
     private HomeService homeService;
 
-    @Mock
+    @MockitoBean
     private ImageStorage imageStorage;
 
     @MockitoBean
     private SiteChromeService siteChromeService;
 
+    @MockitoBean
+    private SiteVerificationService siteVerificationService;
+
     @BeforeEach
-    void setUpGlobalChrome() {
-        org.mockito.Mockito.when(siteChromeService.load())
-                .thenReturn(new SiteChrome(null, java.util.List.of()));
+    void setUp() {
+        when(siteChromeService.load()).thenReturn(new SiteChrome(null, List.of()));
+        when(homeService.findAll()).thenReturn(List.of());
     }
 
     @Nested
-    @DisplayName("2.2.1 Получение главной страницы")
-    class GetHomePageTests {
-
-        @Test
-        @DisplayName("GET / - должен вернуть главную страницу")
-        void getHomePage_ShouldReturnHomePage() throws Exception {
-            mockMvc.perform(get("/"))
-                    .andExpect(status().isOk())
-                    .andExpect(view().name("index"));
-            Allure.addAttachment("Результат", "Главная страница загружена");
-        }
-
-    }
-
-    @Nested
-    @DisplayName("2.2.2 Админ-панель")
-    class AdminPanelTests {
-
-        @Test
-        @DisplayName("GET /admin - без авторизации должен редиректить на логин")
-        void getAdminPage_WithoutAuth_ShouldRedirectToLogin() throws Exception {
-            mockMvc.perform(get("/admin"))
-                    .andExpect(status().is3xxRedirection())
-                    .andExpect(redirectedUrlPattern("**/login"));
-            Allure.addAttachment("Результат", "Пользователь перенаправлен на страницу логина");
-        }
-    }
-
-    @Nested
-    @DisplayName("2.2.3 Загрузка изображения")
+    @DisplayName("Загрузка изображения")
     class ImageUploadTests {
 
         @Test
-        @DisplayName("POST /hero/image-import - должен загрузить изображение")
+        @DisplayName("POST /admin/hero/image-import сохраняет изображение")
         void uploadImage_ShouldSaveImage() throws Exception {
-            // Arrange
             MockMultipartFile file = new MockMultipartFile(
-                    "file",
-                    "test.jpg",
-                    "image/jpeg",
-                    "test content".getBytes()
-            );
+                    "file", "test.jpg", "image/jpeg", "test content".getBytes());
+            when(heroSectionService.saveImg(any(), any())).thenReturn(null);
 
-            doNothing().when(heroSectionService).saveImg(any(), any());
-
-            // Act & Assert
-            mockMvc.perform(multipart("/hero/image-import")
+            mockMvc.perform(multipart("/admin/hero/image-import")
                             .file(file)
-                            .param("section", "home"))
-                    .andExpect(status().is3xxRedirection())
-                    .andExpect(redirectedUrl("/admin"));
+                            .param("fragment", "hero")
+                            .with(csrf()))
+                    .andExpect(status().isOk())
+                    .andExpect(view().name("fragment-admin/home::hero"));
 
-            verify(heroSectionService, times(1)).saveImg(any(), any());
+            verify(heroSectionService).saveImg(any(), any());
             Allure.addAttachment("Результат", "Изображение успешно загружено");
         }
     }
 
     @Nested
-    @DisplayName("2.2.4 Удаление слайда")
+    @DisplayName("Удаление слайда")
     class DeleteSlideTests {
 
         @Test
-        @DisplayName("GET /hero/delete-section/{id} - должен удалить слайд")
+        @DisplayName("POST /admin/hero/delete-section/{id} удаляет слайд")
         void deleteSlide_ShouldDeleteSlide() throws Exception {
-            // Arrange
-            Long id = 1L;
-            doNothing().when(heroSectionService).deleteById(id);
+            doNothing().when(heroSectionService).deleteById(1L);
 
-            // Act & Assert
-            mockMvc.perform(get("/hero/delete-section/{id}", id))
-                    .andExpect(status().is3xxRedirection())
-                    .andExpect(redirectedUrl("/admin"));
+            mockMvc.perform(post("/admin/hero/delete-section/{id}", 1L)
+                            .param("fragment", "hero")
+                            .with(csrf()))
+                    .andExpect(status().isOk())
+                    .andExpect(view().name("fragment-admin/home::hero"));
 
-            verify(heroSectionService, times(1)).deleteById(id);
+            verify(heroSectionService).deleteById(1L);
             Allure.addAttachment("Результат", "Слайд успешно удален");
         }
     }

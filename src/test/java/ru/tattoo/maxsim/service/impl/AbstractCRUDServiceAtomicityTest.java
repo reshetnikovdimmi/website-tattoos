@@ -8,6 +8,9 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.exceptions.FileUploadException;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -36,7 +39,7 @@ class AbstractCRUDServiceAtomicityTest {
     @Test
     void deletesNewFileWhenDatabaseSaveFails() throws Exception {
         MultipartFile file = new MockMultipartFile(
-                "file", "photo.jpg", "image/jpeg", "bytes".getBytes());
+                "file", "photo.jpg", "image/jpeg", validImageBytes());
         when(imageStorage.generateUniqueFileName("photo.jpg")).thenReturn("saved.jpg");
         when(imageStorage.saveImage(file, "saved.jpg")).thenReturn("saved.jpg");
         when(repository.save(any(TestEntity.class))).thenThrow(new RuntimeException("db down"));
@@ -80,6 +83,13 @@ class AbstractCRUDServiceAtomicityTest {
         List<TestEntity> result = service.findAll();
 
         assertThat(result).containsExactly(second, first);
+    }
+
+    private static byte[] validImageBytes() throws IOException {
+        BufferedImage image = new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", out);
+        return out.toByteArray();
     }
 
     private static final class TestEntity {

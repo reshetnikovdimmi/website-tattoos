@@ -10,7 +10,9 @@ import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.service.interf.CRUDService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
+import javax.imageio.ImageIO;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -167,6 +169,8 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
     /**
      * Валидация загружаемого файла
      */
+    private static final long MAX_IMAGE_FILE_SIZE = 10L * 1024 * 1024;
+
     private void validateFile(MultipartFile file) {
         if (file == null) {
             throw new ValidationException("Файл не может быть null");
@@ -176,9 +180,13 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
             throw new ValidationException("Файл не может быть пустым");
         }
 
+        if (file.getSize() > MAX_IMAGE_FILE_SIZE) {
+            throw new ValidationException("Размер файла не должен превышать 10MB");
+        }
+
         // Проверка расширения
         String originalFilename = file.getOriginalFilename();
-        if (originalFilename == null || originalFilename.isEmpty()) {
+        if (originalFilename == null || originalFilename.isBlank()) {
             throw new ValidationException("Имя файла не может быть пустым");
         }
 
@@ -186,6 +194,14 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
         String contentType = file.getContentType();
         if (contentType != null && !contentType.startsWith("image/")) {
             throw new ValidationException("Файл должен быть изображением");
+        }
+
+        try (InputStream input = file.getInputStream()) {
+            if (ImageIO.read(input) == null) {
+                throw new ValidationException("Файл должен быть изображением");
+            }
+        } catch (IOException ex) {
+            throw new ValidationException("Не удалось проверить изображение");
         }
     }
 

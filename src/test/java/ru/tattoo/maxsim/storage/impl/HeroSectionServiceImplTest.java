@@ -201,10 +201,13 @@ public class HeroSectionServiceImplTest {
         @Description("Проверяет удаление сущности по идентификатору")
         void deleteById_ShouldDeleteEntity() throws IOException {
             Long id = 1L;
+            HomeHeroSection entity = new HomeHeroSection();
+            entity.setId(id);
+            when(repository.findById(id)).thenReturn(Optional.of(entity));
 
             service.deleteById(id);
 
-            verify(repository).deleteById(id);
+            verify(repository).delete(entity);
             Allure.addAttachment("Результат", "Сущность удалена по ID: " + id);
         }
 
