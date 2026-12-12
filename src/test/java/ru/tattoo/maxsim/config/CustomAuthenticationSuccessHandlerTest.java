@@ -90,13 +90,55 @@ class CustomAuthenticationSuccessHandlerTest {
     }
 
     @Test
-    void externalSavedRequestIsRejected() {
+    void externalSavedRequestIsRejectedAndRemoved() {
         SavedRequest saved = mock(SavedRequest.class);
         when(saved.getRedirectUrl()).thenReturn("https://evil.example/steal");
         when(requestCache.getRequest(request, response)).thenReturn(saved);
 
         assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/");
-        verify(requestCache, never()).removeRequest(request, response);
+        verify(requestCache).removeRequest(request, response);
+    }
+
+    @Test
+    void backslashRedirectIsRejected() {
+        SavedRequest saved = mock(SavedRequest.class);
+        when(saved.getRedirectUrl()).thenReturn("/\\evil.example/steal");
+        when(requestCache.getRequest(request, response)).thenReturn(saved);
+
+        assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/");
+        verify(requestCache).removeRequest(request, response);
+    }
+
+    @Test
+    void loginPageSavedRequestFallsBackToRoleTarget() {
+        SavedRequest saved = mock(SavedRequest.class);
+        when(saved.getRedirectUrl()).thenReturn("http://localhost:8081/login");
+        when(requestCache.getRequest(request, response)).thenReturn(saved);
+
+        assertThat(handler.determineTargetUrl(auth("ADMIN"), request, response)).isEqualTo("/admin");
+        verify(requestCache).removeRequest(request, response);
+    }
+
+    @Test
+    void successHandlerRedirectsAndClearsAuthenticationException() throws Exception {
+        request.getSession().setAttribute(
+                org.springframework.security.web.WebAttributes.AUTHENTICATION_EXCEPTION,
+                new IllegalStateException("old"));
+
+        handler.onAuthenticationSuccess(request, response, auth("ADMIN"));
+
+        assertThat(response.getRedirectedUrl()).isEqualTo("/admin");
+        assertThat(request.getSession().getAttribute(
+                org.springframework.security.web.WebAttributes.AUTHENTICATION_EXCEPTION)).isNull();
+    }
+
+    @Test
+    void committedResponseDoesNotRedirect() throws Exception {
+        response.setCommitted(true);
+
+        handler.onAuthenticationSuccess(request, response, auth("USER"));
+
+        assertThat(response.getRedirectedUrl()).isNull();
     }
 
     @Test

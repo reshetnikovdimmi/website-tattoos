@@ -17,6 +17,8 @@ import ru.tattoo.maxsim.model.UserRole;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -59,10 +61,11 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         SavedRequest savedRequest = requestCache.getRequest(request, response);
         if (savedRequest != null) {
             String redirectUrl = savedRequest.getRedirectUrl();
-            if (isSafeRedirect(redirectUrl, request)) {
+            if (isSafeRedirect(redirectUrl, request) && !isLoginPage(redirectUrl)) {
                 requestCache.removeRequest(request, response);
                 return redirectUrl;
             }
+            requestCache.removeRequest(request, response);
             LOGGER.warn("Rejected saved redirect URL: {}", redirectUrl);
         }
 
@@ -99,7 +102,9 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         }
         try {
             String path = URI.create(target).getPath();
-            return path != null && (path.equals("/login") || path.endsWith("/login/"));
+            return path != null && (path.equals("/login")
+                    || path.endsWith("/login")
+                    || path.endsWith("/login/"));
         } catch (IllegalArgumentException ex) {
             return false;
         }
@@ -110,7 +115,8 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
      * by Spring, but validating it protects against Host-header manipulation and stale values.
      */
     protected boolean isSafeRedirect(String target, HttpServletRequest request) {
-        if (target == null || target.isBlank() || target.startsWith("//")) {
+        if (target == null || target.isBlank() || target.startsWith("//")
+                || target.contains("\\") || hasControlCharacter(target)) {
             return false;
         }
 
@@ -132,9 +138,15 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             }
 
             String path = uri.getPath();
-            if (path == null) {
+            if (path == null || path.startsWith("//") || path.contains("\\")) {
                 return false;
             }
+
+            String decodedPath = URLDecoder.decode(path, StandardCharsets.UTF_8);
+            if (decodedPath.startsWith("//") || decodedPath.contains("\\")) {
+                return false;
+            }
+
             String contextPath = request.getContextPath();
             if (contextPath.isEmpty()) {
                 return path.startsWith("/");
@@ -143,6 +155,10 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         } catch (IllegalArgumentException ex) {
             return false;
         }
+    }
+
+    private boolean hasControlCharacter(String value) {
+        return value.chars().anyMatch(Character::isISOControl);
     }
 
     private int defaultPort(String scheme) {
