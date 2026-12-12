@@ -22,7 +22,7 @@ public class User{
     @NotBlank(message = "Логин не может быть пустым")
     @Size(min = 2, max = 20, message = "Логин должен содержать от 2 до 20 символов")
     @Pattern(regexp = "^[a-zA-Z0-9_.-]+$", message = "Логин может содержать только буквы, цифры, точки, дефисы и нижнее подчеркивание")
-    @Column(unique=true)
+    @Column(unique = true, nullable = false)
     private String login;
     @NotBlank(message = "Пароль не может быть пустым")
     @Size(min = 6, max = 100, message = "Пароль должен содержать от 6 до 100 символов")

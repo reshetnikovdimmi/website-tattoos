@@ -1,6 +1,7 @@
 package ru.tattoo.maxsim.security;
 
 import io.qameta.allure.*;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import ru.tattoo.maxsim.model.Home;
+import ru.tattoo.maxsim.model.HomeHeroSection;
+import ru.tattoo.maxsim.repository.HomeRepository;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -24,6 +29,25 @@ class SecurityTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private HomeRepository homeRepository;
+
+    @BeforeEach
+    void seedHomePage() {
+        if (homeRepository.count() == 0) {
+            Home home = new Home();
+            home.setSection("home");
+            HomeHeroSection banner = new HomeHeroSection();
+            banner.setSection("home");
+            banner.setImageName("test-banner.jpg");
+            banner.setTitle("Test banner");
+            banner.setSubtitle("Test subtitle");
+            banner.setDisplayOrder(1);
+            home.getBanners().add(banner);
+            homeRepository.save(home);
+        }
+    }
 
     @Nested
     @DisplayName("3.1 Доступ к публичным страницам")
@@ -73,7 +97,7 @@ class SecurityTest {
         void contactsPageShouldBePublic() throws Exception {
             Allure.step("Запрос GET /contacts без авторизации");
 
-            mockMvc.perform(get("/contacts"))
+            mockMvc.perform(get("/contact"))
                     .andExpect(status().isOk());
 
             Allure.addAttachment("Результат", "✅ Страница контактов доступна");
@@ -85,7 +109,7 @@ class SecurityTest {
         void masterPageShouldBePublic() throws Exception {
             Allure.step("Запрос GET /master без авторизации");
 
-            mockMvc.perform(get("/master"))
+            mockMvc.perform(get("/about-me"))
                     .andExpect(status().isOk());
 
             Allure.addAttachment("Результат", "✅ Страница мастера доступна");
@@ -114,7 +138,7 @@ class SecurityTest {
         @Test
         @Severity(SeverityLevel.CRITICAL)
         @DisplayName("Админ-панель должна быть доступна для пользователя с ролью ADMIN")
-        @WithMockUser(roles = "ADMIN")
+        @WithMockUser(authorities = "ADMIN")
         void adminPanelShouldBeAccessibleForAdmin() throws Exception {
             Allure.step("Запрос GET /admin с ролью ADMIN");
 
@@ -127,7 +151,7 @@ class SecurityTest {
         @Test
         @Severity(SeverityLevel.CRITICAL)
         @DisplayName("Админ-панель должна быть недоступна для пользователя с ролью USER")
-        @WithMockUser(roles = "USER")
+        @WithMockUser(authorities = "USER")
         void adminPanelShouldNotBeAccessibleForUser() throws Exception {
             Allure.step("Запрос GET /admin с ролью USER");
 
@@ -143,7 +167,7 @@ class SecurityTest {
         void imageUploadShouldRequireAuth() throws Exception {
             Allure.step("POST /hero/image-import без авторизации");
 
-            mockMvc.perform(multipart("/hero/image-import"))
+            mockMvc.perform(multipart("/admin/hero/image-import").with(csrf()))
                     .andExpect(status().is3xxRedirection());
 
             Allure.addAttachment("Результат", "✅ Перенаправление на страницу логина");

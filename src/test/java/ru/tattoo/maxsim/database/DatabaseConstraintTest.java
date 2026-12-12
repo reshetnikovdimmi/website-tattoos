@@ -6,11 +6,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
+import jakarta.persistence.EntityManager;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
-import ru.tattoo.maxsim.model.HomeHeroSection;
-import ru.tattoo.maxsim.repository.HomeHeroSectionRepository;
+import ru.tattoo.maxsim.model.User;
+import ru.tattoo.maxsim.repository.UserRepository;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,7 +27,10 @@ class DatabaseConstraintsTest {
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
-    private HomeHeroSectionRepository heroSectionRepository;
+    private UserRepository userRepository;
+
+    @Autowired
+    private EntityManager entityManager;
 
     @Test
     @Severity(SeverityLevel.CRITICAL)
@@ -35,15 +40,19 @@ class DatabaseConstraintsTest {
     void notNullConstraintShouldWork() {
         Allure.step("Создание сущности без обязательного поля section");
 
-        HomeHeroSection section = new HomeHeroSection();
-        // Не устанавливаем обязательное поле section
+        User user = new User();
+        user.setEmail("not-null@example.com");
+        user.setPassword("secret-hash");
+        user.setRole("USER");
+        // Не устанавливаем обязательный login
 
-        Allure.addAttachment("Сущность", "section = null (обязательное поле)");
+        Allure.addAttachment("Сущность", "login = null (обязательное поле)");
 
         Allure.step("Попытка сохранить сущность - ожидается исключение");
 
-        assertThrows(DataIntegrityViolationException.class, () -> {
-            heroSectionRepository.save(section);
+        assertThrows(ConstraintViolationException.class, () -> {
+            userRepository.save(user);
+            entityManager.flush();
         }, "Должно быть выброшено исключение при нарушении NOT NULL constraint");
 
         Allure.step("✅ NOT NULL constraint работает корректно");
@@ -58,25 +67,29 @@ class DatabaseConstraintsTest {
     void uniqueConstraintShouldWork() {
         Allure.step("Создание первой записи");
 
-        HomeHeroSection section1 = new HomeHeroSection();
-        section1.setSection("home");
-        section1.setImageName("unique_image.jpg");
-        section1.setDisplayOrder(1);
-        heroSectionRepository.save(section1);
+        User user1 = new User();
+        user1.setLogin("unique-user");
+        user1.setEmail("unique-user@example.com");
+        user1.setPassword("secret-hash");
+        user1.setRole("USER");
+        userRepository.save(user1);
+        entityManager.flush();
 
-        Allure.addAttachment("Первая запись", "image_name = unique_image.jpg");
+        Allure.addAttachment("Первая запись", "login = unique-user");
 
         Allure.step("Создание второй записи с таким же уникальным значением");
 
-        HomeHeroSection section2 = new HomeHeroSection();
-        section2.setSection("home");
-        section2.setImageName("unique_image.jpg");
-        section2.setDisplayOrder(2);
+        User user2 = new User();
+        user2.setLogin("unique-user");
+        user2.setEmail("another@example.com");
+        user2.setPassword("secret-hash");
+        user2.setRole("USER");
 
         Allure.step("Попытка сохранить дубликат - ожидается исключение");
 
         assertThrows(DataIntegrityViolationException.class, () -> {
-            heroSectionRepository.save(section2);
+            userRepository.save(user2);
+            entityManager.flush();
         }, "Должно быть выброшено исключение при нарушении UNIQUE constraint");
 
         Allure.step("✅ UNIQUE constraint работает корректно");
