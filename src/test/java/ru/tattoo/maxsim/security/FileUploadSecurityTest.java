@@ -8,6 +8,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@WithMockUser(authorities = "ADMIN")
 @DisplayName("Тесты проверки загружаемых файлов")
 class FileUploadSecurityTest {
 
@@ -41,11 +43,10 @@ class FileUploadSecurityTest {
         Allure.step("Попытка загрузить PHP файл");
         Allure.addAttachment("Файл", "malicious.php (PHP скрипт)");
 
-        mockMvc.perform(multipart("/hero/image-import")
+        mockMvc.perform(multipart("/admin/hero/image-import")
                         .file(phpFile)
                         .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/admin?error=*"));
+                .andExpect(status().isBadRequest());
 
         Allure.step("✅ PHP файл отклонен");
     }
@@ -66,11 +67,10 @@ class FileUploadSecurityTest {
         Allure.step("Попытка загрузить текстовый файл");
         Allure.addAttachment("Файл", "test.txt (не изображение)");
 
-        mockMvc.perform(multipart("/hero/image-import")
+        mockMvc.perform(multipart("/admin/hero/image-import")
                         .file(txtFile)
                         .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/admin?error=*"));
+                .andExpect(status().isBadRequest());
 
         Allure.step("✅ Текстовый файл отклонен");
     }
@@ -92,11 +92,10 @@ class FileUploadSecurityTest {
         Allure.step("Попытка загрузить файл размером 11 MB");
         Allure.addAttachment("Размер файла", "11 MB (превышает лимит 10 MB)");
 
-        mockMvc.perform(multipart("/hero/image-import")
+        mockMvc.perform(multipart("/admin/hero/image-import")
                         .file(largeFile)
                         .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/admin?error=*"));
+                .andExpect(status().isBadRequest());
 
         Allure.step("✅ Файл превышающий лимит отклонен");
     }
@@ -117,11 +116,10 @@ class FileUploadSecurityTest {
         Allure.step("Попытка загрузить файл с неправильным содержимым");
         Allure.addAttachment("Файл", "test.jpg (содержимое не изображение)");
 
-        mockMvc.perform(multipart("/hero/image-import")
+        mockMvc.perform(multipart("/admin/hero/image-import")
                         .file(fakeImage)
                         .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/admin?error=*"));
+                .andExpect(status().isBadRequest());
 
         Allure.step("✅ Файл с неверным MIME-типом отклонен");
     }
@@ -142,11 +140,10 @@ class FileUploadSecurityTest {
         Allure.step("Попытка загрузить файл с path traversal в имени");
         Allure.addAttachment("Имя файла", "../../../etc/passwd.jpg");
 
-        mockMvc.perform(multipart("/hero/image-import")
+        mockMvc.perform(multipart("/admin/hero/image-import")
                         .file(maliciousFile)
                         .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/admin?error=*"));
+                .andExpect(status().isBadRequest());
 
         Allure.step("✅ Файл с опасным именем отклонен");
     }

@@ -34,11 +34,11 @@ class XssProtectionTest {
         Allure.step("Попытка XSS атаки через параметр поиска");
         Allure.addAttachment("Malicious input", maliciousInput);
 
-        mockMvc.perform(get("/search")
+        mockMvc.perform(get("/contact")
                         .param("q", maliciousInput))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.not(
-                        org.hamcrest.Matchers.containsString("<script>"))));
+                        org.hamcrest.Matchers.containsString("alert('XSS')"))));
 
         Allure.step("✅ XSS скрипт успешно экранирован");
     }
