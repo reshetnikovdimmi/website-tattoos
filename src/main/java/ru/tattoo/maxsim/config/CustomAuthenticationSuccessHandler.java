@@ -57,7 +57,6 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
     protected String determineTargetUrl(Authentication authentication, HttpServletRequest request,
                                         HttpServletResponse response) {
-        String loginCallerUrl = consumeLoginCallerUrl(request);
         SavedRequest savedRequest = requestCache.getRequest(request, response);
         if (savedRequest != null) {
             String redirectUrl = savedRequest.getRedirectUrl();
@@ -69,10 +68,6 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             LOGGER.warn("Rejected saved redirect URL: {}", redirectUrl);
         }
 
-        if (isSafeRedirect(loginCallerUrl, request) && !isLoginPage(loginCallerUrl)) {
-            return loginCallerUrl;
-        }
-
         Set<String> roles = authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toSet());
@@ -81,19 +76,9 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             return "/admin";
         }
         if (roles.contains(UserRole.USER.name())) {
-            return "/";
+            return "/lk";
         }
-        return "/";
-    }
-
-    private String consumeLoginCallerUrl(HttpServletRequest request) {
-        HttpSession session = request.getSession(false);
-        if (session == null) {
-            return null;
-        }
-        Object value = session.getAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL);
-        session.removeAttribute(AuthenticationRedirectAttributes.LOGIN_RETURN_URL);
-        return value instanceof String stringValue ? stringValue : null;
+        return "/lk";
     }
 
     private boolean isLoginPage(String target) {
