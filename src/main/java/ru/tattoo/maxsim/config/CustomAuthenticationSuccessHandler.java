@@ -57,10 +57,17 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
     protected String determineTargetUrl(Authentication authentication, HttpServletRequest request,
                                         HttpServletResponse response) {
+        Set<String> roles = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.toSet());
+        boolean admin = roles.contains(UserRole.ADMIN.name());
+
         SavedRequest savedRequest = requestCache.getRequest(request, response);
         if (savedRequest != null) {
             String redirectUrl = savedRequest.getRedirectUrl();
-            if (isSafeRedirect(redirectUrl, request) && !isLoginPage(redirectUrl)) {
+            if (isSafeRedirect(redirectUrl, request)
+                    && !isLoginPage(redirectUrl)
+                    && (admin || !isAdminPath(redirectUrl, request))) {
                 requestCache.removeRequest(request, response);
                 return redirectUrl;
             }
@@ -68,17 +75,23 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             LOGGER.warn("Rejected saved redirect URL: {}", redirectUrl);
         }
 
-        Set<String> roles = authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .collect(Collectors.toSet());
-
-        if (roles.contains(UserRole.ADMIN.name())) {
+        if (admin) {
             return "/admin";
         }
         if (roles.contains(UserRole.USER.name())) {
             return "/lk";
         }
         return "/lk";
+    }
+
+    private boolean isAdminPath(String target, HttpServletRequest request) {
+        try {
+            String path = URI.create(target).getPath();
+            String adminPath = request.getContextPath() + "/admin";
+            return path != null && (path.equals(adminPath) || path.startsWith(adminPath + "/"));
+        } catch (IllegalArgumentException ex) {
+            return true;
+        }
     }
 
     private boolean isLoginPage(String target) {

@@ -34,6 +34,16 @@ class CustomAuthenticationSuccessHandlerTest {
     }
 
     @Test
+    void nonAdminSavedAdminRequestFallsBackToCabinet() {
+        SavedRequest saved = mock(SavedRequest.class);
+        when(saved.getRedirectUrl()).thenReturn("http://localhost:8081/admin");
+        when(requestCache.getRequest(request, response)).thenReturn(saved);
+
+        assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/lk");
+        verify(requestCache).removeRequest(request, response);
+    }
+
+    @Test
     void userGoesToCabinet() {
         assertThat(handler.determineTargetUrl(auth("USER"), request, response)).isEqualTo("/lk");
     }
