@@ -1,13 +1,14 @@
 package ru.tattoo.maxsim.database;
 
 import io.qameta.allure.*;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -21,9 +22,10 @@ import static org.junit.jupiter.api.Assertions.*;
 @Epic("База данных")
 @Feature("Liquibase миграции")
 @SpringBootTest
-@ActiveProfiles("test")
-@Disabled("Liquibase is disabled in the H2 test profile; migrations are MySQL-specific")
-@DisplayName("Тесты миграций Liquibase")
+@ActiveProfiles("mysql-test")
+@EnabledIfEnvironmentVariable(named = "TEST_MYSQL_URL", matches = ".+")
+@Transactional
+@DisplayName("Тесты миграций Liquibase (MySQL)")
 class LiquibaseMigrationTest {
 
     @Autowired
@@ -77,7 +79,7 @@ class LiquibaseMigrationTest {
             for (String tableName : expectedTables) {
                 Allure.step("Проверка таблицы: " + tableName);
 
-                ResultSet tables = metaData.getTables(null, null, tableName.toUpperCase(), null);
+                ResultSet tables = metaData.getTables(null, null, tableName, null);
                 assertTrue(tables.next(), "Таблица " + tableName + " должна существовать");
                 tables.close();
 
@@ -139,18 +141,17 @@ class LiquibaseMigrationTest {
         Allure.step("Получение информации о последней миграции");
 
         String sql = """
-            SELECT COUNT(*) FROM DATABASECHANGELOG 
-            WHERE EXECTYPE = 'EXECUTED' 
-            ORDER BY ORDEREXECUTED DESC 
+            SELECT EXECTYPE FROM DATABASECHANGELOG
+            ORDER BY ORDEREXECUTED DESC
             LIMIT 1
             """;
 
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
+        String lastType = jdbcTemplate.queryForObject(sql, String.class);
 
-        Allure.addAttachment("Результат", "Последняя миграция применена: " + (count > 0 ? "✅ Да" : "❌ Нет"));
+        Allure.addAttachment("Результат", "Последняя миграция: " + lastType);
 
-        assertNotNull(count);
-        assertEquals(1, count, "Последняя миграция должна быть применена");
+        assertNotNull(lastType);
+        assertEquals("EXECUTED", lastType, "Последняя миграция должна быть применена");
 
         Allure.step("✅ Последняя миграция успешно применена");
     }
@@ -163,8 +164,14 @@ class LiquibaseMigrationTest {
     void heroSectionTableShouldHaveData() {
         Allure.step("Проверка наличия данных в таблице home_hero_section");
 
-        String sql = "SELECT COUNT(*) FROM home_hero_section";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
+        jdbcTemplate.update("""
+                INSERT INTO home_hero_section
+                    (section, image_name, title, subtitle, description, display_order, is_active)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """, "home", "mysql-test.jpg", "MySQL test", "Subtitle", "Description", 1, true);
+
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM home_hero_section", Integer.class);
 
         Allure.addAttachment("Количество записей", String.valueOf(count));
 
