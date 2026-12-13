@@ -3,18 +3,18 @@ package ru.tattoo.maxsim.controller.client;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.validation.BeanPropertyBindingResult;
 import ru.tattoo.maxsim.model.DTO.UserDTO;
 import ru.tattoo.maxsim.model.Images;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.service.LkModelService;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
+import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 import ru.tattoo.maxsim.service.interf.UserService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
-import java.io.IOException;
 import java.security.Principal;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,19 +27,19 @@ import static org.mockito.Mockito.when;
 
 class LkReviewUploadTest {
 
-    private final LkController controller = new LkController();
     private final ImageStorage imageStorage = mock(ImageStorage.class);
     private final ReviewService reviewService = mock(ReviewService.class);
     private final ImagesCommandService imagesCommandService = mock(ImagesCommandService.class);
+    private final ImagesQueryService imagesQueryService = mock(ImagesQueryService.class);
     private final UserService userService = mock(UserService.class);
     private final Principal principal = () -> "alice";
+    private final LkModelService modelService = new LkModelService(userService, imagesQueryService);
+    private final LkTattooController tattooController = new LkTattooController(modelService, imagesCommandService);
+    private final LkReviewController reviewController =
+            new LkReviewController(modelService, reviewService, imagesQueryService, imageStorage);
 
     @BeforeEach
     void setUp() {
-        ReflectionTestUtils.setField(controller, "imageStorage", imageStorage);
-        ReflectionTestUtils.setField(controller, "reviewService", reviewService);
-        ReflectionTestUtils.setField(controller, "imagesCommandService", imagesCommandService);
-        ReflectionTestUtils.setField(controller, "userService", userService);
         when(userService.findByLogin("alice")).thenReturn(new UserDTO());
     }
 
@@ -49,7 +49,7 @@ class LkReviewUploadTest {
                 new byte[10 * 1024 * 1024 + 1]);
         ExtendedModelMap model = new ExtendedModelMap();
 
-        String view = controller.uploadUserTattoo(file, new Images(), "first-fragment", model, principal);
+        String view = tattooController.uploadUserTattoo(file, new Images(), "first-fragment", model, principal);
 
         assertThat(view).isEqualTo("fragments/modals/message :: message-body");
         assertThat(model.get("error")).asString().contains("10MB");
@@ -65,7 +65,7 @@ class LkReviewUploadTest {
         when(imageStorage.saveImage(any(), eq("stored-photo.jpg"))).thenReturn("stored-photo.jpg");
 
         ExtendedModelMap model = new ExtendedModelMap();
-        String view = controller.saveUserReview(file, review,
+        String view = reviewController.saveUserReview(file, review,
                 new BeanPropertyBindingResult(review, "reviewsEntity"),
                 "review-fragment", model, principal);
 
@@ -88,7 +88,7 @@ class LkReviewUploadTest {
         org.mockito.Mockito.doThrow(new IllegalStateException("db down"))
                 .when(reviewService).create(review);
 
-        org.assertj.core.api.Assertions.assertThatThrownBy(() -> controller.saveUserReview(file, review,
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> reviewController.saveUserReview(file, review,
                         new BeanPropertyBindingResult(review, "reviewsEntity"),
                         "review-fragment", new ExtendedModelMap(), principal))
                 .isInstanceOf(IllegalStateException.class);
@@ -105,7 +105,7 @@ class LkReviewUploadTest {
 
         ExtendedModelMap model = new ExtendedModelMap();
         model.addAttribute("reviewsEntity", review);
-        String view = controller.saveUserReview(file, review,
+        String view = reviewController.saveUserReview(file, review,
                 new BeanPropertyBindingResult(review, "reviewsEntity"),
                 "review-fragment", model, principal);
 
