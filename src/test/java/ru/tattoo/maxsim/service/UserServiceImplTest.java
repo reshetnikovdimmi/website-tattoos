@@ -114,6 +114,7 @@ class UserServiceImplTest {
                 .isInstanceOf(IllegalStateException.class);
 
         verify(imageStorage).deleteImage("new-avatar.jpg");
+        verify(imageStorage, never()).deleteImage("old-avatar.jpg");
         assertThat(existing.getAvatar()).isEqualTo("new-avatar.jpg");
     }
 

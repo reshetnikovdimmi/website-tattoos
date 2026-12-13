@@ -11,6 +11,7 @@ import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.repository.ReviewsUserRepository;
 import ru.tattoo.maxsim.repository.UserRepository;
+import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
@@ -32,17 +33,34 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ImagesQueryService imagesQueryService;
+
     @Override
     protected ImageStorage getImageStorage() {
         return imageStorage;
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) throws IOException {
-
+        ReviewsUser review = getRepository().findById(id).orElse(null);
+        // DB is the source of truth: delete the row first, then remove only an uploaded
+        // review photo. Gallery images are shared and must never be deleted here.
         getRepository().deleteById(id);
+
+        if (review != null && review.getImageName() != null && !review.getImageName().isBlank()
+                && !imagesQueryService.existsByImageName(review.getImageName())) {
+            deleteReviewImageQuietly(review.getImageName());
+        }
         log.debug("Сущность с ID {} удалена", id);
+    }
+
+    private void deleteReviewImageQuietly(String imageName) {
+        try {
+            imageStorage.deleteImage(imageName);
+        } catch (IOException ex) {
+            log.warn("Не удалось удалить фото отзыва {}: {}", imageName, ex.getMessage());
+        }
     }
 
     @Override

@@ -13,6 +13,7 @@ import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.repository.ReviewsUserRepository;
 import ru.tattoo.maxsim.repository.UserRepository;
+import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
 import java.util.Optional;
@@ -34,6 +35,9 @@ class ReviewServiceImplTest {
     @Mock
     private ImageStorage imageStorage;
 
+    @Mock
+    private ImagesQueryService imagesQueryService;
+
     private ReviewServiceImpl service;
 
     @BeforeEach
@@ -42,6 +46,7 @@ class ReviewServiceImplTest {
         ReflectionTestUtils.setField(service, "reviewsUserRepository", reviewsUserRepository);
         ReflectionTestUtils.setField(service, "userRepository", userRepository);
         ReflectionTestUtils.setField(service, "imageStorage", imageStorage);
+        ReflectionTestUtils.setField(service, "imagesQueryService", imagesQueryService);
     }
 
     @AfterEach
@@ -65,6 +70,34 @@ class ReviewServiceImplTest {
         assertThat(review.getUserName()).isEqualTo("alice");
         assertThat(review.getDate()).isNotNull();
         verify(reviewsUserRepository).save(review);
+    }
+
+    @Test
+    void deleteByIdRemovesUploadedReviewPhoto() throws Exception {
+        ReviewsUser review = new ReviewsUser();
+        review.setId(9L);
+        review.setImageName("review-photo.jpg");
+        when(reviewsUserRepository.findById(9L)).thenReturn(Optional.of(review));
+        when(imagesQueryService.existsByImageName("review-photo.jpg")).thenReturn(false);
+
+        service.deleteById(9L);
+
+        verify(reviewsUserRepository).deleteById(9L);
+        verify(imageStorage).deleteImage("review-photo.jpg");
+    }
+
+    @Test
+    void deleteByIdKeepsGalleryImage() throws Exception {
+        ReviewsUser review = new ReviewsUser();
+        review.setId(10L);
+        review.setImageName("gallery.jpg");
+        when(reviewsUserRepository.findById(10L)).thenReturn(Optional.of(review));
+        when(imagesQueryService.existsByImageName("gallery.jpg")).thenReturn(true);
+
+        service.deleteById(10L);
+
+        verify(reviewsUserRepository).deleteById(10L);
+        org.mockito.Mockito.verify(imageStorage, org.mockito.Mockito.never()).deleteImage("gallery.jpg");
     }
 
     @Test
