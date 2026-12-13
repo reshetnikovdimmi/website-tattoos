@@ -17,6 +17,7 @@ import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.repository.ContactInfoRepository;
 import ru.tattoo.maxsim.service.BackupJobService;
 import ru.tattoo.maxsim.service.BackupSettingsService;
+import ru.tattoo.maxsim.service.RateLimitService;
 import ru.tattoo.maxsim.service.RestoreJobService;
 import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
@@ -63,6 +64,9 @@ class AdminBackupTemplateTest {
 
     @MockitoBean
     private SiteVerificationService siteVerificationService;
+
+    @MockitoBean
+    private RateLimitService rateLimitService;
 
     @MockitoBean
     private SiteChromeService siteChromeService;

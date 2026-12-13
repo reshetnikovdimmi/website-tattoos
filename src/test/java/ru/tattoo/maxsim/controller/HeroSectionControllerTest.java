@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import ru.tattoo.maxsim.config.StorageProperties;
 import ru.tattoo.maxsim.controller.admin.HeroSectionController;
 import ru.tattoo.maxsim.model.DTO.SiteChrome;
+import ru.tattoo.maxsim.service.RateLimitService;
 import ru.tattoo.maxsim.service.SiteChromeService;
 import ru.tattoo.maxsim.service.interf.HeroSectionService;
 import ru.tattoo.maxsim.service.interf.HomeService;
@@ -56,6 +57,9 @@ class HeroSectionControllerTest {
 
     @MockitoBean
     private SiteVerificationService siteVerificationService;
+
+    @MockitoBean
+    private RateLimitService rateLimitService;
 
     @BeforeEach
     void setUp() {

@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.savedrequest.SavedRequest;
+import ru.tattoo.maxsim.service.RateLimitService;
 
 import java.util.List;
 
@@ -21,7 +22,9 @@ import static org.mockito.Mockito.when;
 class CustomAuthenticationSuccessHandlerTest {
 
     private final RequestCache requestCache = mock(RequestCache.class);
-    private final CustomAuthenticationSuccessHandler handler = new CustomAuthenticationSuccessHandler(requestCache);
+    private final RateLimitService rateLimitService = mock(RateLimitService.class);
+    private final CustomAuthenticationSuccessHandler handler =
+            new CustomAuthenticationSuccessHandler(requestCache, rateLimitService);
     private final MockHttpServletRequest request = new MockHttpServletRequest("GET", "/login");
     private final MockHttpServletResponse response = new MockHttpServletResponse();
 

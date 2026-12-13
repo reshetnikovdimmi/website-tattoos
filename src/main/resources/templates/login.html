@@ -53,6 +53,10 @@
                 <p><i class="fa fa-exclamation-triangle"></i> Неверный логин или пароль</p>
             </div>
 
+            <div th:if="${param.blocked}" class="login-error">
+                <p><i class="fa fa-exclamation-triangle"></i> Слишком много попыток входа. Попробуйте через 10 минут.</p>
+            </div>
+
             <!-- Истёкшая сессия формы входа -->
             <div th:if="${param.expired}" class="login-error">
                 <p><i class="fa fa-exclamation-triangle"></i> Сессия входа истекла. Введите данные ещё раз.</p>

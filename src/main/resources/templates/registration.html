@@ -48,6 +48,7 @@
 
             <div class="form-signin">
                 <h2>Регистрация</h2>
+                    <div th:if="${rateLimitError}" class="login-error" th:text="${rateLimitError}"></div>
                     <form class="map-contact-form" th:action="@{/process-registration}" method="post" th:object="${registrationForm}">
                         <div class="form-group">
                             <input type="text" th:field="*{login}" id="login" name="login" placeholder="Логин" required>

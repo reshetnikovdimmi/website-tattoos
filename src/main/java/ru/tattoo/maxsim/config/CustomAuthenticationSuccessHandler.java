@@ -14,6 +14,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.savedrequest.SavedRequest;
 import ru.tattoo.maxsim.model.UserRole;
+import ru.tattoo.maxsim.service.RateLimitService;
 
 import java.io.IOException;
 import java.net.URI;
@@ -27,9 +28,11 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
     private final RedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
     private final RequestCache requestCache;
+    private final RateLimitService rateLimitService;
 
-    public CustomAuthenticationSuccessHandler(RequestCache requestCache) {
+    public CustomAuthenticationSuccessHandler(RequestCache requestCache, RateLimitService rateLimitService) {
         this.requestCache = requestCache;
+        this.rateLimitService = rateLimitService;
     }
 
     @Override
@@ -51,6 +54,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             return;
         }
 
+        rateLimitService.reset(LoginRateLimitFilter.key(request.getRemoteAddr(), authentication.getName()));
         LOGGER.info("Authentication success: user={}, target={}", authentication.getName(), targetUrl);
         redirectStrategy.sendRedirect(request, response, targetUrl);
     }

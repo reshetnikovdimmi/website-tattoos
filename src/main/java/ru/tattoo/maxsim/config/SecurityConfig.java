@@ -16,6 +16,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
 import org.springframework.security.web.savedrequest.RequestCache;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import ru.tattoo.maxsim.service.RateLimitService;
 import ru.tattoo.maxsim.model.UserRole;
 
 @Configuration
@@ -25,7 +27,9 @@ import ru.tattoo.maxsim.model.UserRole;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, RequestCache requestCache) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, RequestCache requestCache,
+                                                   LoginRateLimitFilter loginRateLimitFilter,
+                                                   RateLimitService rateLimitService) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasAuthority(UserRole.ADMIN.toString())
@@ -59,9 +63,10 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .requestCache(cache -> cache.requestCache(requestCache))
+                .addFilterBefore(loginRateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .successHandler(customSuccessHandler(requestCache))
+                        .successHandler(customSuccessHandler(requestCache, rateLimitService))
                         .permitAll()
                 )
                 .exceptionHandling(exceptions -> exceptions
@@ -86,8 +91,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationSuccessHandler customSuccessHandler(RequestCache requestCache) {
-        return new CustomAuthenticationSuccessHandler(requestCache);
+    public AuthenticationSuccessHandler customSuccessHandler(RequestCache requestCache,
+                                                             RateLimitService rateLimitService) {
+        return new CustomAuthenticationSuccessHandler(requestCache, rateLimitService);
     }
 
     @Bean

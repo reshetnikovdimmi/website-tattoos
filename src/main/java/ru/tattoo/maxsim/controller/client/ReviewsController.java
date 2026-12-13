@@ -12,7 +12,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.tattoo.maxsim.controller.CRUDController;
+import ru.tattoo.maxsim.exceptions.RateLimitException;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.service.RateLimitService;
 import ru.tattoo.maxsim.service.interf.CRUDService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
@@ -21,6 +23,7 @@ import ru.tattoo.maxsim.util.PageSize;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 
@@ -40,6 +43,9 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
 
     @Autowired
     private ImagesQueryService imagesService;
+
+    @Autowired
+    private RateLimitService rateLimitService;
 
     @Override
     protected String getFragmentName() {
@@ -81,6 +87,10 @@ public class ReviewsController extends CRUDController<ReviewsUser, Long> {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         // Игнорируем пользователя из формы: сервис берёт его из текущей аутентификации.
         if (authentication != null && authentication.isAuthenticated()) {
+            if (!rateLimitService.tryAcquire("review:create:" + authentication.getName(),
+                    5, Duration.ofMinutes(10))) {
+                throw new RateLimitException("Слишком много отзывов. Попробуйте позже.");
+            }
             log.info("Создание отзыва от имени: {}", authentication.getName());
         } else {
             log.warn("Попытка создания отзыва без авторизации");
