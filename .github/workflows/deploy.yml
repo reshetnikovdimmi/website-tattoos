@@ -19,7 +19,8 @@ jobs:
       # на раннере не скачиваются экшены (codeload.github.com отваливается по таймауту).
       - name: Run test suite
         timeout-minutes: 25
-        run: ./mvnw -B test
+        shell: bash
+        run: .github/scripts/run-tests.sh
 
       - name: Build Docker image
         run: |
