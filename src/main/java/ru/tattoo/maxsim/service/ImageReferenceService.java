@@ -21,6 +21,8 @@ import java.util.Set;
 @Slf4j
 public class ImageReferenceService {
 
+    private static final Set<String> FILE_ATTRIBUTES = Set.of("imageName", "avatar", "previewImage");
+
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -29,25 +31,29 @@ public class ImageReferenceService {
         Set<String> referenced = new HashSet<>();
 
         for (EntityType<?> type : entityManager.getMetamodel().getEntities()) {
-            boolean hasImageName = type.getAttributes().stream()
-                    .anyMatch(attribute -> "imageName".equals(attribute.getName()));
-            if (!hasImageName) {
-                continue;
-            }
-
             String entityName = type.getName();
-            try {
-                List<String> names = entityManager.createQuery(
-                                "select e.imageName from " + entityName
-                                        + " e where e.imageName is not null and e.imageName <> ''",
-                                String.class)
-                        .getResultList();
-                referenced.addAll(names);
-            } catch (RuntimeException e) {
-                // Не удаляем файлы, если не смогли прочитать хотя бы одну таблицу:
-                // ошибка чтения не должна приводить к массовому удалению.
-                log.error("Не удалось собрать imageName из сущности {}: {}", entityName, e.getMessage(), e);
-                throw new IllegalStateException("Не удалось собрать ссылки на изображения", e);
+            for (String attributeName : FILE_ATTRIBUTES) {
+                boolean present = type.getAttributes().stream()
+                        .anyMatch(attribute -> attributeName.equals(attribute.getName()));
+                if (!present) {
+                    continue;
+                }
+
+                try {
+                    List<String> names = entityManager.createQuery(
+                                    "select e." + attributeName + " from " + entityName
+                                            + " e where e." + attributeName
+                                            + " is not null and e." + attributeName + " <> ''",
+                                    String.class)
+                            .getResultList();
+                    referenced.addAll(names);
+                } catch (RuntimeException e) {
+                    // Не удаляем файлы, если не смогли прочитать хотя бы одну таблицу:
+                    // ошибка чтения не должна приводить к массовому удалению.
+                    log.error("Не удалось собрать {}.{}: {}", entityName, attributeName,
+                            e.getMessage(), e);
+                    throw new IllegalStateException("Не удалось собрать ссылки на изображения", e);
+                }
             }
         }
 
