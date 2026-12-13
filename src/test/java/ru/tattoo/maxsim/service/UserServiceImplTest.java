@@ -99,6 +99,25 @@ class UserServiceImplTest {
     }
 
     @Test
+    void removesTheNewAvatarWhenTheUserUpdateFails() throws Exception {
+        User existing = new User();
+        existing.setLogin("alice");
+        existing.setAvatar("old-avatar.jpg");
+        when(userRepository.findByLogin("alice")).thenReturn(Optional.of(existing));
+        when(imageStorage.generateUniqueFileName("avatar.jpg")).thenReturn("new-avatar.jpg");
+        when(imageStorage.saveImage(any(), eq("new-avatar.jpg"))).thenReturn("new-avatar.jpg");
+        when(userRepository.save(existing)).thenThrow(new IllegalStateException("db down"));
+
+        MockMultipartFile file = new MockMultipartFile("file", "avatar.jpg", "image/jpeg", new byte[]{1});
+
+        assertThatThrownBy(() -> service.updateUserAvatar(file, () -> "alice"))
+                .isInstanceOf(IllegalStateException.class);
+
+        verify(imageStorage).deleteImage("new-avatar.jpg");
+        assertThat(existing.getAvatar()).isEqualTo("new-avatar.jpg");
+    }
+
+    @Test
     void userToStringDoesNotExposeThePassword() {
         User user = new User();
         user.setLogin("alice");

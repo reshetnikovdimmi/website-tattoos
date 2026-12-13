@@ -6,6 +6,7 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.repository.ReviewsUserRepository;
@@ -37,6 +38,7 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) throws IOException {
 
         getRepository().deleteById(id);
@@ -66,6 +68,7 @@ public class ReviewServiceImpl extends AbstractCRUDService<ReviewsUser,Long> imp
     }
 
     @Override
+    @Transactional
     public void create(ReviewsUser entity) {
         User user = getCurrentUser();
         entity.setUser(user);

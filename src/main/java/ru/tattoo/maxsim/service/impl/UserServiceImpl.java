@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.exceptions.UserNotFoundException;
 import ru.tattoo.maxsim.model.DTO.UserDTO;
@@ -76,17 +77,33 @@ public class UserServiceImpl extends AbstractCRUDService<User, Long> implements 
         String oldAvatar = user.getAvatar();
 
         String uniqueFileName = imageStorage.generateUniqueFileName(fileImport.getOriginalFilename());
-        imageStorage.saveImage(fileImport, uniqueFileName);
+        String savedFileName = imageStorage.saveImage(fileImport, uniqueFileName);
 
-        user.setAvatar(uniqueFileName);
-        userRepository.save(user);
+        user.setAvatar(savedFileName);
+        try {
+            userRepository.save(user);
+        } catch (RuntimeException ex) {
+            // The DB is the source of truth. Do not leave the new file behind if the user row
+            // could not be updated; the periodic orphan cleanup is the final safety net.
+            deleteAvatarQuietly(savedFileName);
+            throw ex;
+        }
 
-        if (!StringUtils.isBlank(oldAvatar) && imageStorage.existsImage(oldAvatar)) {
-            try {
-                imageStorage.deleteImage(oldAvatar);
-            } catch (IOException e) {
-                log.warn("Не удалось удалить старый аватар {}: {}", oldAvatar, e.getMessage());
-            }
+        if (!StringUtils.isBlank(oldAvatar) && !oldAvatar.equals(savedFileName)
+                && imageStorage.existsImage(oldAvatar)) {
+            deleteAvatarQuietly(oldAvatar);
+        }
+    }
+
+    private void deleteAvatarQuietly(String fileName) {
+        if (StringUtils.isBlank(fileName)) {
+            return;
+        }
+        try {
+            imageStorage.deleteImage(fileName);
+        } catch (IOException e) {
+            log.warn("Не удалось удалить аватар {}: {}. Будет очищен планировщиком.",
+                    fileName, e.getMessage());
         }
     }
 
@@ -98,6 +115,7 @@ public class UserServiceImpl extends AbstractCRUDService<User, Long> implements 
     }
 
     @Override
+    @Transactional
     public void updateUserProfile(UserDTO userDTO, String currentLogin, String password, String confirmPassword) {
         log.info("Обновление профиля пользователя: {}", currentLogin);
 

@@ -6,6 +6,7 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.tattoo.maxsim.model.Commits;
 import ru.tattoo.maxsim.model.User;
 import ru.tattoo.maxsim.model.DTO.CommitsDTO;
@@ -71,6 +72,7 @@ public class CommitsServiceImpl extends AbstractCRUDService<Commits, Long> imple
     }
 
     @Override
+    @Transactional
     public void create(Commits entity) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
