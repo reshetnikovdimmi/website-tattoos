@@ -28,10 +28,12 @@ fi
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   echo "Java is not installed on the runner; running tests in Docker"
   exec docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -e HOME=/tmp \
     -v "$PWD":/workspace \
     -w /workspace \
     maven:3.9-eclipse-temurin-21-alpine \
-    ./mvnw -B test
+    mvn -B -Dmaven.repo.local=/tmp/maven-repo test
 fi
 
 echo "Neither Java nor a working Docker daemon is available" >&2
