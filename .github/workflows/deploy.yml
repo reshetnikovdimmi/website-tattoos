@@ -14,9 +14,9 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/target" ]; then
             if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
               docker run --rm -v "$GITHUB_WORKSPACE":/workspace alpine \
-                sh -c 'rm -rf /workspace/target'
+                sh -c 'rm -rf /workspace/target /workspace/uploads /workspace/uploads-local /workspace/backups'
             else
-              rm -rf "$GITHUB_WORKSPACE/target" || true
+              rm -rf "$GITHUB_WORKSPACE/target" "$GITHUB_WORKSPACE/uploads" "$GITHUB_WORKSPACE/uploads-local" "$GITHUB_WORKSPACE/backups" || true
             fi
           fi
 
