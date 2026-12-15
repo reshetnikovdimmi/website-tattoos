@@ -17,10 +17,22 @@ if ! command -v java >/dev/null 2>&1; then
   done
 fi
 
-if ! command -v java >/dev/null 2>&1; then
-  echo "Java is not installed or not on PATH" >&2
-  exit 1
+if command -v java >/dev/null 2>&1; then
+  java -version
+  exec ./mvnw -B test
 fi
 
-java -version
-exec ./mvnw -B test
+# The self-hosted runner may have Docker but no JDK installed. Build and test
+# in the same Maven image that the Dockerfile uses, so CI does not depend on
+# the host's Java installation.
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  echo "Java is not installed on the runner; running tests in Docker"
+  exec docker run --rm \
+    -v "$PWD":/workspace \
+    -w /workspace \
+    maven:3.9-eclipse-temurin-21-alpine \
+    ./mvnw -B test
+fi
+
+echo "Neither Java nor a working Docker daemon is available" >&2
+exit 1
