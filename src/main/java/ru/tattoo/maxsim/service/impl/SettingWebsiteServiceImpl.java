@@ -11,6 +11,10 @@ import ru.tattoo.maxsim.model.SettingWebsite;
 import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
 import ru.tattoo.maxsim.service.interf.SettingWebsiteService;
 import ru.tattoo.maxsim.storage.ImageStorage;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.util.List;
 
 import java.util.Optional;
 
@@ -50,6 +54,42 @@ public class SettingWebsiteServiceImpl extends AbstractCRUDService<SettingWebsit
         log.debug("Сущность создана: {}", entity);
     }
 
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public SettingWebsite update(SettingWebsite entity) {
+        return super.update(entity);
+    }
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public void delete(SettingWebsite entity) {
+        super.delete(entity);
+    }
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public void deleteById(Long id) throws IOException {
+        super.deleteById(id);
+    }
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public void deleteAll() {
+        super.deleteAll();
+    }
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public List<SettingWebsite> saveAll(List<SettingWebsite> entities) {
+        return super.saveAll(entities);
+    }
+
+    @Override
+    @CacheEvict(cacheNames = "siteChrome", allEntries = true)
+    public SettingWebsite saveImg(MultipartFile fileImport, SettingWebsite entity) throws IOException {
+        return super.saveImg(fileImport, entity);
+    }
 
     @Override
     void prepareObject(SettingWebsite entity, String s) {
