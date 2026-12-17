@@ -45,3 +45,7 @@ databaseChangeLog:
       file: db/changelog/changeset/create-backup-settings-table.yaml
   - include:
       file: db/changelog/changeset/migrate-user-references-to-user-id.yaml
+  - include:
+      file: db/changelog/changeset/create-seo-settings-table.yaml
+  - include:
+      file: db/changelog/changeset/add-seo-admin-sections.yaml

@@ -34,8 +34,11 @@ public record SeoMeta(
         SettingWebsite home = setting(chrome, "home-title");
         SettingWebsite logo = setting(chrome, "logo");
         String studio = home != null && notBlank(home.getTitle()) ? home.getTitle() : "R1-TATTOO";
-        String pageTitle = titleFor(normalizedPath, studio);
-        String description = descriptionFor(normalizedPath, home, chrome);
+        SettingWebsite pageSetting = setting(chrome, sectionFor(normalizedPath));
+        String pageTitle = pageSetting != null && notBlank(pageSetting.getTitle())
+                ? pageSetting.getTitle() : titleFor(normalizedPath, studio);
+        String description = pageSetting != null && notBlank(pageSetting.getDescription())
+                ? pageSetting.getDescription() : descriptionFor(normalizedPath, home, chrome);
         boolean noindex = isPrivate(normalizedPath);
         String canonical = baseUrl + (normalizedPath.equals("/") ? "/" : normalizedPath);
         String imageName = logo != null && notBlank(logo.getImageName()) ? logo.getImageName() : null;
@@ -53,6 +56,19 @@ public record SeoMeta(
                 noindex ? null : localBusinessJson(studio, baseUrl, description, chrome),
                 baseUrl
         );
+    }
+
+    private static String sectionFor(String path) {
+        return switch (path) {
+            case "/" -> "home-title";
+            case "/gallery" -> "gallery-title";
+            case "/sketches" -> "sketchers-title";
+            case "/blog" -> "blog-title";
+            case "/reviews" -> "reviews-title";
+            case "/about-me" -> "about-title";
+            case "/contact" -> "contact-title";
+            default -> null;
+        };
     }
 
     private static String titleFor(String path, String studio) {

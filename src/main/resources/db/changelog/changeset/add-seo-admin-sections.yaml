@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-seo-admin-sections
+      author: Dmitrii
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO setting_website (section, title, description)
+              SELECT 'about-title', 'О мастере и студии — R1-TATTOO', 'О мастере, студии и подходе к индивидуальной татуировке в Омске.'
+              FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM setting_website WHERE section = 'about-title');
+              INSERT INTO setting_website (section, title, description)
+              SELECT 'contact-title', 'Контакты и запись — R1-TATTOO', 'Контакты тату-студии в Омске, адрес, телефон и онлайн-запись.'
+              FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM setting_website WHERE section = 'contact-title');

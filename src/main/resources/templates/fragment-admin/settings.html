@@ -373,6 +373,9 @@
                                               data-fragment-name="home-title"
                                               data-container-selector=".home-title" class="app-form app-form--text">
 
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
+
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
                                                 <input type="text" th:name="title" th:value="${current.title}"
@@ -411,6 +414,9 @@
                                               enctype="multipart/form-data"
                                               data-fragment-name="gallery-title"
                                               data-container-selector=".gallery-title" class="app-form app-form--text">
+
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -451,6 +457,9 @@
                                               data-fragment-name="sketchers-title"
                                               data-container-selector=".sketchers-title" class="app-form app-form--text">
 
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
+
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
                                                 <input type="text" th:name="title" th:value="${current.title}"
@@ -489,6 +498,9 @@
                                               enctype="multipart/form-data"
                                               data-fragment-name="blog-title"
                                               data-container-selector=".blog-title" class="app-form app-form--text">
+
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
 
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
@@ -529,6 +541,9 @@
                                               data-fragment-name="reviews-title"
                                               data-container-selector=".reviews-title" class="app-form app-form--text">
 
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
+
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-header"></i> Заголовок (H1):</label>
                                                 <input type="text" th:name="title" th:value="${current.title}"
@@ -552,6 +567,141 @@
                             </div>
 
                         </div>
+
+                            <!-- О мастере / About -->
+                            <div class="about-title" th:fragment="about-title">
+                                <div class="admin-card" th:each="current: ${setting}"
+                                     th:if="${current.section == 'about-title'}">
+                                    <div class="admin-card-header">
+                                        <i class="fa fa-user"></i>
+                                        <h4>О мастере / About</h4>
+                                        <span class="section-badge">SEO мета-теги</span>
+                                    </div>
+                                    <div class="admin-card-body">
+                                        <form th:id="${current.id}" action="/admin/setting/import"
+                                              onsubmit="submitForm(event)"
+                                              method="post"
+                                              enctype="multipart/form-data"
+                                              data-fragment-name="about-title"
+                                              data-container-selector=".about-title" class="app-form app-form--text">
+
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
+
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-header"></i> Заголовок (Title):</label>
+                                                <input type="text" name="title" th:value="${current.title}"
+                                                       class="description-input" disabled>
+                                            </div>
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-align-left"></i> Мета-описание (Description):</label>
+                                                <textarea rows="4" name="description"
+                                                          th:text="${current.description}"
+                                                          class="description-textarea" disabled></textarea>
+                                            </div>
+                                            <button type="submit" class="description-edit-btn">
+                                                <i class="fa fa-pencil"></i> Изменить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Контакты -->
+                            <div class="contact-title" th:fragment="contact-title">
+                                <div class="admin-card" th:each="current: ${setting}"
+                                     th:if="${current.section == 'contact-title'}">
+                                    <div class="admin-card-header">
+                                        <i class="fa fa-map-marker"></i>
+                                        <h4>Контакты</h4>
+                                        <span class="section-badge">SEO мета-теги</span>
+                                    </div>
+                                    <div class="admin-card-body">
+                                        <form th:id="${current.id}" action="/admin/setting/import"
+                                              onsubmit="submitForm(event)"
+                                              method="post"
+                                              enctype="multipart/form-data"
+                                              data-fragment-name="contact-title"
+                                              data-container-selector=".contact-title" class="app-form app-form--text">
+
+                                            <input type="hidden" name="id" th:value="${current.id}">
+                                            <input type="hidden" name="section" th:value="${current.section}">
+
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-header"></i> Заголовок (Title):</label>
+                                                <input type="text" name="title" th:value="${current.title}"
+                                                       class="description-input" disabled>
+                                            </div>
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-align-left"></i> Мета-описание (Description):</label>
+                                                <textarea rows="4" name="description"
+                                                          th:text="${current.description}"
+                                                          class="description-textarea" disabled></textarea>
+                                            </div>
+                                            <button type="submit" class="description-edit-btn">
+                                                <i class="fa fa-pencil"></i> Изменить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sitemap -->
+                            <div class="sitemap-settings" th:fragment="sitemap-settings">
+                                <div class="admin-card">
+                                    <div class="admin-card-header">
+                                        <i class="fa fa-sitemap"></i>
+                                        <h4>Sitemap</h4>
+                                        <span class="section-badge">Индексация</span>
+                                    </div>
+                                    <div class="admin-card-body">
+                                        <form action="/admin/seo/sitemap" onsubmit="submitForm(event)" method="post"
+                                              enctype="multipart/form-data"
+                                              data-fragment-name="sitemap-settings"
+                                              data-container-selector=".sitemap-settings" class="app-form app-form--text">
+                                            <div class="description-form-group">
+                                                <label><input type="checkbox" name="sitemapEnabled"
+                                                              th:checked="${seoSettings?.sitemapEnabled}"
+                                                              disabled> Включить sitemap.xml</label>
+                                            </div>
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-list"></i> Пути (по одному в строке):</label>
+                                                <textarea rows="7" name="sitemapPaths" th:text="${seoSettings?.sitemapPaths}"
+                                                          class="description-textarea" disabled></textarea>
+                                            </div>
+                                            <button type="submit" class="description-edit-btn">
+                                                <i class="fa fa-pencil"></i> Изменить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Robots.txt -->
+                            <div class="robots-settings" th:fragment="robots-settings">
+                                <div class="admin-card">
+                                    <div class="admin-card-header">
+                                        <i class="fa fa-robot"></i>
+                                        <h4>robots.txt</h4>
+                                        <span class="section-badge">Индексация</span>
+                                    </div>
+                                    <div class="admin-card-body">
+                                        <form action="/admin/seo/robots" onsubmit="submitForm(event)" method="post"
+                                              enctype="multipart/form-data"
+                                              data-fragment-name="robots-settings"
+                                              data-container-selector=".robots-settings" class="app-form app-form--text">
+                                            <div class="description-form-group">
+                                                <label><i class="fa fa-file-text-o"></i> Содержимое robots.txt:</label>
+                                                <textarea rows="9" name="robotsTxt" th:text="${seoSettings?.robotsTxt}"
+                                                          class="description-textarea" disabled></textarea>
+                                            </div>
+                                            <button type="submit" class="description-edit-btn">
+                                                <i class="fa fa-pencil"></i> Изменить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
 
                         <!-- Пустое состояние -->
                         <div th:unless="${setting != null and !setting.empty}" class="empty-descriptions">

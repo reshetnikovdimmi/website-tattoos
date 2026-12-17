@@ -15,6 +15,7 @@ import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
 import ru.tattoo.maxsim.model.DTO.SiteChrome;
 import ru.tattoo.maxsim.service.BackupSettingsService;
 import ru.tattoo.maxsim.service.SiteChromeService;
+import ru.tattoo.maxsim.service.SeoSettingsService;
 import ru.tattoo.maxsim.service.HtmlSanitizerService;
 import ru.tattoo.maxsim.service.interf.*;
 
@@ -45,6 +46,8 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
     private HtmlSanitizerService htmlSanitizerService;
     @Autowired
     private SiteChromeService siteChromeService;
+    @Autowired
+    private SeoSettingsService seoSettingsService;
 
     @GetMapping({"", "/"})
     public String getGalleryFragment(Model model, HttpServletRequest request) {
@@ -191,6 +194,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         model.addAttribute("mailSettings", mailSettingsService.getSettings());
         model.addAttribute("verifications", verificationService.getAll());
         model.addAttribute("backup", settingsService.getOrCreate());
+        model.addAttribute("seoSettings", seoSettingsService.getOrCreate());
         try {
             model.addAttribute("backupSets", BackupSet.from(settingsService.listBackups()));
         } catch (Exception e) {

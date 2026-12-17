@@ -5,6 +5,8 @@ import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import ru.tattoo.maxsim.model.SeoSettings;
+import ru.tattoo.maxsim.service.SeoSettingsService;
 
 import java.io.StringWriter;
 import java.util.Map;
@@ -35,18 +37,34 @@ public class XmlUrlSetBuilder {
     @Value("${app.site.base-url:https://r1-tattoo.ru}")
     private String baseUrl;
 
+    private final SeoSettingsService seoSettingsService;
+
+    public XmlUrlSetBuilder(SeoSettingsService seoSettingsService) {
+        this.seoSettingsService = seoSettingsService;
+    }
+
     public XmlUrlSet buildSitemap() {
         XmlUrlSet urlSet = new XmlUrlSet();
-
-        URL_CONFIGS.forEach((path, config) -> {
-            XmlUrl url = new XmlUrl(
-                    (baseUrl == null ? "https://r1-tattoo.ru" : baseUrl.replaceAll("/+$", "")) + path,
-                    config.priority,
-                    config.changefreq
-            );
-            urlSet.addUrl(url);
-        });
-
+        SeoSettings settings = seoSettingsService.getOrCreate();
+        if (!settings.isSitemapEnabled()) {
+            return urlSet;
+        }
+        String base = baseUrl == null ? "https://r1-tattoo.ru" : baseUrl.replaceAll("/+$", "");
+        String paths = settings.getSitemapPaths() == null || settings.getSitemapPaths().isBlank()
+                ? SeoSettingsService.DEFAULT_PATHS : settings.getSitemapPaths();
+        for (String rawPath : paths.split("[\\r\\n,;]+")) {
+            String path = rawPath.trim();
+            if (path.isEmpty()) {
+                continue;
+            }
+            if (!path.startsWith("/")) {
+                path = "/" + path;
+            }
+            final String normalizedPath = path;
+            UrlConfig config = URL_CONFIGS.getOrDefault(normalizedPath,
+                    new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY));
+            urlSet.addUrl(new XmlUrl(base + normalizedPath, config.priority, config.changefreq));
+        }
         return urlSet;
     }
 

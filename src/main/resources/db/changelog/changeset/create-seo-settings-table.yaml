@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-seo-settings-table
+      author: Dmitrii
+      changes:
+        - createTable:
+            tableName: seo_settings
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: sitemap_enabled
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sitemap_paths
+                  type: longtext
+              - column:
+                  name: robots_txt
+                  type: longtext
+              - column:
+                  name: updated_at
+                  type: datetime
