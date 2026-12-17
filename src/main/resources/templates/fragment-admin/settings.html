@@ -56,6 +56,16 @@
                 </a>
                 <a style="margin: 10px;"
                    class="nav-link btn btn-outline-secondary"
+                   id="v-seo-indexing-tab"
+                   data-toggle="pill"
+                   href="#v-seo-indexing"
+                   role="tab"
+                   aria-controls="v-seo-indexing"
+                   aria-selected="false">
+                    Sitemap / robots
+                </a>
+                <a style="margin: 10px;"
+                   class="nav-link btn btn-outline-secondary"
                    id="v-footer-tab"
                    data-toggle="pill"
                    href="#v-footer"
@@ -566,8 +576,6 @@
                                 </div>
                             </div>
 
-                        </div>
-
                             <!-- О мастере / About -->
                             <div class="about-title" th:fragment="about-title">
                                 <div class="admin-card" th:each="current: ${setting}"
@@ -646,6 +654,24 @@
                                 </div>
                             </div>
 
+                        </div>
+
+                        <!-- Пустое состояние -->
+                        <div th:unless="${setting != null and !setting.empty}" class="empty-descriptions">
+                            <i class="fa fa-file-text-o"></i>
+                            <h4>Нет мета-описаний</h4>
+                            <p>Добавьте SEO мета-теги для каждой страницы</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="v-seo-indexing" role="tabpanel"
+                     aria-labelledby="v-seo-indexing-tab" tabindex="0">
+                    <div class="description-sections">
+                        <div class="admin-section-title">
+                            <h2>Sitemap и robots.txt</h2>
+                            <p>Управление индексацией сайта</p>
+                        </div>
+                        <div class="description-grid admin-scroll">
                             <!-- Sitemap -->
                             <div class="sitemap-settings" th:fragment="sitemap-settings">
                                 <div class="admin-card">
@@ -703,11 +729,6 @@
                                 </div>
                             </div>
 
-                        <!-- Пустое состояние -->
-                        <div th:unless="${setting != null and !setting.empty}" class="empty-descriptions">
-                            <i class="fa fa-file-text-o"></i>
-                            <h4>Нет мета-описаний</h4>
-                            <p>Добавьте SEO мета-теги для каждой страницы</p>
                         </div>
                     </div>
                 </div>
