@@ -33,7 +33,9 @@ class SeoMetaTest {
 
     @Test
     void privatePagesAreNoindexWithoutCanonicalOrJsonLd() {
-        SeoMeta seo = SeoMeta.from("/lk", new SiteChrome(null, List.of()), "https://r1-tattoo.ru");
+        SettingWebsite home = new SettingWebsite();
+        home.setSection("home-title");
+        SeoMeta seo = SeoMeta.from("/lk", new SiteChrome(null, List.of(home)), "https://r1-tattoo.ru");
 
         assertThat(seo.noindex()).isTrue();
         assertThat(seo.robots()).isEqualTo("noindex,nofollow");

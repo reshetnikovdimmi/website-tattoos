@@ -136,7 +136,7 @@ public record SeoMeta(
     }
 
     private static SettingWebsite setting(SiteChrome chrome, String section) {
-        if (chrome == null || chrome.settings() == null) {
+        if (section == null || chrome == null || chrome.settings() == null) {
             return null;
         }
         return chrome.settings().stream()
