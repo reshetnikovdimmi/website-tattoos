@@ -17,23 +17,39 @@
 (его можно найти на сервере: `sudo nginx -T | grep server_name`).
 
 ```bash
-DOMAIN='your-real-domain.ru'
+DOMAIN='r1-tattoo.ru'
 
 # HTML не должен кэшироваться
 curl -I "https://${DOMAIN}/lk" | grep -i cache-control
 # Cache-Control: no-store
 
 # CSS должен быть публичным
-curl -I "https://${DOMAIN}/static/css/main.css?v=40" \
+curl -I "https://${DOMAIN}/static/css/main.css?v=39" \
   | grep -i -E 'cache-control|cf-cache-status'
 ```
 
-Ожидаемо для CSS:
+Фактически на `r1-tattoo.ru` приложение отдаёт заголовки:
 
 ```text
-Cache-Control: public, max-age=86400
-cf-cache-status: HIT или MISS
+GET /lk       → Cache-Control: no-store, cf-cache-status: DYNAMIC
+GET /         → Cache-Control: no-store, cf-cache-status: DYNAMIC
+GET /static/css/main.css?v=39 → Cache-Control: max-age=14400, cf-cache-status: HIT
 ```
+
+`max-age=14400` (4 часа) задаёт правило Cloudflare для статики; приложение для production
+настраивает 86400, но Cloudflare может переопределять TTL на edge. Это нормально, пока
+используется версионирование `?v=...` при каждом изменении CSS/JS.
+
+После изменения статики:
+
+```bash
+# поднять версию в шаблонах, задеплоить и проверить новый URL
+curl -I "https://r1-tattoo.ru/static/css/main.css?v=40" \
+  | grep -i -E 'cache-control|cf-cache-status'
+```
+
+Старый `?v=39` может оставаться в Cloudflare до 4 часов, новый `?v=40` должен прийти с `200`
+и актуальным содержимым.
 
 Если Cloudflare отдаёт старый CSS:
 
