@@ -58,3 +58,29 @@ curl -s https://r1-tattoo.ru/robots.txt
 - Формы SEO должны отправлять скрытые `id` и `section`.
 - Не создавайте дубликаты секций в `setting_website`.
 - XML-значения экранируются.
+
+
+## Как добавить сайт в Яндекс и Google
+
+Инструкция также показана в админке на вкладке **Sitemap / robots**.
+
+### Яндекс.Вебмастер
+
+1. Откройте <https://webmaster.yandex.ru/sites/> и добавьте сайт.
+2. Перейдите в **Индексирование → Файлы Sitemap**.
+3. Добавьте `https://r1-tattoo.ru/sitemap.xml`.
+4. Сохраните и нажмите **Проверить**.
+5. `robots.txt` Яндекс читает автоматически с `/robots.txt`; проверьте его в
+   **Инструменты → Анализ robots.txt**.
+
+### Google Search Console
+
+1. Откройте <https://search.google.com/search-console> и добавьте ресурс.
+2. Перейдите в **Индексирование → Файлы Sitemap**.
+3. Введите `https://r1-tattoo.ru/sitemap.xml`.
+4. Нажмите **Отправить** и проверьте статус «Успешно».
+5. `robots.txt` Google читает автоматически; проверьте его в
+   **Настройки → robots.txt**.
+
+Адреса sitemap/robots должны открываться без авторизации. Не удаляйте строку
+`Sitemap:` из `robots.txt`.

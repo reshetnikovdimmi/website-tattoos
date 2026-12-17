@@ -65,7 +65,12 @@ class SeoSettingsTemplateTest {
                 "about-title", "contact-title", "sitemap-settings", "robots-settings",
                 "О мастере — R1", "Контакты — R1",
                 "/admin/seo/sitemap", "/admin/seo/robots",
-                "name=\"sitemapEnabled\"", "name=\"sitemapPaths\"", "name=\"robotsTxt\"");
+                "name=\"sitemapEnabled\"", "name=\"sitemapPaths\"", "name=\"robotsTxt\"",
+                "Как добавить Sitemap и robots.txt в Яндекс и Google",
+                "webmaster.yandex.ru", "search.google.com/search-console",
+                "Индексирование → Файлы Sitemap", "Анализ robots.txt",
+                "Настройки → robots.txt",
+                "https://r1-tattoo.ru/sitemap.xml");
     }
 
     @Test
