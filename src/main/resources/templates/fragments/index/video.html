@@ -17,7 +17,12 @@
                              tabindex="0" role="button">
                         <div class="video-card__thumb">
                             <img th:src="${video.previewImage != null ? '/images/' + video.previewImage : '/img/avatar.jpg'}"
-                                 th:alt="${video.title}" loading="lazy">
+                                 th:if="${video.previewImage != null}"
+                                 th:srcset="@{'/images/variants/480/jpg/' + ${video.previewImage}} + ' 480w, ' + @{'/images/variants/960/jpg/' + ${video.previewImage}} + ' 960w, ' + @{'/images/variants/1440/jpg/' + ${video.previewImage}} + ' 1440w'"
+                                 sizes="(max-width: 768px) 100vw, 33vw"
+                                 th:alt="${video.title}" loading="lazy" decoding="async">
+                            <img th:unless="${video.previewImage != null}"
+                                 src="/img/avatar.jpg" th:alt="${video.title}" loading="lazy" decoding="async">
                             <span class="video-card__play"><i class="fa fa-play"></i></span>
                         </div>
                         <div class="video-card__body">

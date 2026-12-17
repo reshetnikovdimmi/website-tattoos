@@ -33,6 +33,14 @@ public class InMemoryImageStorage implements ImageStorage {
     }
 
     @Override
+    public void storeBytes(byte[] content, String fileName) throws IOException {
+        if (content == null || content.length == 0) {
+            throw new IllegalArgumentException("Содержимое файла не может быть пустым");
+        }
+        storage.put(fileName, new StoredImage(content.clone(), Instant.now()));
+    }
+
+    @Override
     public void deleteImage(String fileName) {
         storage.remove(fileName);
     }

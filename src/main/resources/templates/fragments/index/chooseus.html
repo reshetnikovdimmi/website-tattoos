@@ -21,7 +21,7 @@
                     <div class="col-lg-4 col-sm-6" th:each="currents : ${current.chooseus}"
                          th:unless="${currents.categoryTitle}">
                         <div class="choose-item">
-                            <img alt="" th:src="@{'/images/'+${currents.imageName}}">
+                            <img alt="" th:src="@{'/images/'+${currents.imageName}}" loading="lazy" decoding="async">
                             <h5 th:text="${currents.title}"></h5>
                             <p class="short-details" th:text="${currents.description}"></p>
                         </div>

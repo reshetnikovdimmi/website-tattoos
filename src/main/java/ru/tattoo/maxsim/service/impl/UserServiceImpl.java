@@ -78,6 +78,7 @@ public class UserServiceImpl extends AbstractCRUDService<User, Long> implements 
 
         String uniqueFileName = imageStorage.generateUniqueFileName(fileImport.getOriginalFilename());
         String savedFileName = imageStorage.saveImage(fileImport, uniqueFileName);
+        generateImageVariants(fileImport, savedFileName);
 
         user.setAvatar(savedFileName);
         try {

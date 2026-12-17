@@ -14,6 +14,9 @@ public interface ImageStorage {
 
     String saveImage(MultipartFile file, String fileName) throws IOException;
 
+    /** Stores already encoded bytes (used for responsive/format variants). */
+    void storeBytes(byte[] content, String fileName) throws IOException;
+
     void deleteImage(String fileName) throws IOException;
 
     boolean existsImage(String fileName);

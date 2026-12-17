@@ -8,6 +8,7 @@ import org.springframework.validation.BeanPropertyBindingResult;
 import ru.tattoo.maxsim.model.DTO.UserDTO;
 import ru.tattoo.maxsim.model.Images;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.service.ImageVariantService;
 import ru.tattoo.maxsim.service.LkModelService;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
@@ -36,7 +37,8 @@ class LkReviewUploadTest {
     private final LkModelService modelService = new LkModelService(userService, imagesQueryService);
     private final LkTattooController tattooController = new LkTattooController(modelService, imagesCommandService);
     private final LkReviewController reviewController =
-            new LkReviewController(modelService, reviewService, imagesQueryService, imageStorage);
+            new LkReviewController(modelService, reviewService, imagesQueryService, imageStorage,
+                    mock(ImageVariantService.class));
 
     @BeforeEach
     void setUp() {

@@ -20,8 +20,14 @@
                 <div class="col-lg-6">
                     <div class="about-img">
                         <img th:src="${about.imageName != null and !about.imageName.isEmpty() ? '/images/' + about.imageName : '/img/avatar.jpg'}"
+                             th:if="${about.imageName != null and !about.imageName.isEmpty()}"
+                             th:srcset="@{'/images/variants/480/jpg/' + ${about.imageName}} + ' 480w, ' + @{'/images/variants/960/jpg/' + ${about.imageName}} + ' 960w, ' + @{'/images/variants/1440/jpg/' + ${about.imageName}} + ' 1440w'"
+                             sizes="(max-width: 768px) 100vw, 50vw"
                              th:alt="${about.title}"
-                             loading="lazy">
+                             loading="lazy"
+                             decoding="async">
+                        <img th:unless="${about.imageName != null and !about.imageName.isEmpty()}"
+                             src="/img/avatar.jpg" th:alt="${about.title}" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>

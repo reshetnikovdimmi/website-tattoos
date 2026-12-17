@@ -44,6 +44,14 @@ public class FileSystemImageStorage implements ImageStorage {
     }
 
     @Override
+    public void storeBytes(byte[] content, String fileName) throws IOException {
+        if (content == null || content.length == 0) {
+            throw new IllegalArgumentException("Содержимое файла не может быть пустым");
+        }
+        Files.write(resolveSafely(fileName), content);
+    }
+
+    @Override
     public void deleteImage(String fileName) throws IOException {
         if (fileName == null || fileName.isEmpty()) {
             return;

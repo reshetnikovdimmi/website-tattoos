@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.service.ImageVariantService;
 import ru.tattoo.maxsim.service.LkModelService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
@@ -31,15 +32,18 @@ public class LkReviewController {
     private final ReviewService reviewService;
     private final ImagesQueryService imagesService;
     private final ImageStorage imageStorage;
+    private final ImageVariantService imageVariantService;
 
     public LkReviewController(LkModelService modelService,
                               ReviewService reviewService,
                               ImagesQueryService imagesService,
-                              ImageStorage imageStorage) {
+                              ImageStorage imageStorage,
+                              ImageVariantService imageVariantService) {
         this.modelService = modelService;
         this.reviewService = reviewService;
         this.imagesService = imagesService;
         this.imageStorage = imageStorage;
+        this.imageVariantService = imageVariantService;
     }
 
     @PostMapping("/lk/reviews/import")
@@ -67,6 +71,7 @@ public class LkReviewController {
                     fileImport.getOriginalFilename(), fileImport.getSize());
             String fileName = imageStorage.generateUniqueFileName(fileImport.getOriginalFilename());
             uploadedImageName = imageStorage.saveImage(fileImport, fileName);
+            imageVariantService.generateVariants(fileImport, uploadedImageName);
             object.setImageName(uploadedImageName);
         }
 

@@ -3,11 +3,13 @@ package ru.tattoo.maxsim.service.impl;
 import ru.tattoo.maxsim.exceptions.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import ru.tattoo.maxsim.exceptions.FileUploadException;
 import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.service.interf.CRUDService;
+import ru.tattoo.maxsim.service.ImageVariantService;
 import ru.tattoo.maxsim.storage.ImageStorage;
 
 import javax.imageio.ImageIO;
@@ -24,6 +26,15 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
 
     // Абстрактный метод для получения ImageStorage
     protected abstract ImageStorage getImageStorage();
+
+    @Autowired(required = false)
+    private ImageVariantService imageVariantService;
+
+    protected void generateImageVariants(MultipartFile file, String savedFileName) {
+        if (imageVariantService != null) {
+            imageVariantService.generateVariants(file, savedFileName);
+        }
+    }
 
     abstract void prepareObject(E entity, String fileName);
     abstract CrudRepository<E, K> getRepository();
@@ -134,6 +145,7 @@ public abstract class AbstractCRUDService<E, K> implements CRUDService<E, K> {
             // Сохраняем файл через ImageStorage (он сам сгенерирует имя)
             String uniqueFileName = getImageStorage().generateUniqueFileName(originalFileName);
             savedFileName = getImageStorage().saveImage(fileImport, uniqueFileName);
+            generateImageVariants(fileImport, savedFileName);
             log.debug("💾 Файл сохранен в хранилище с именем: {}", savedFileName);
 
             // Устанавливаем имя файла в сущность

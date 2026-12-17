@@ -8,6 +8,7 @@ import ru.tattoo.maxsim.model.DTO.UserDTO;
 import ru.tattoo.maxsim.model.Images;
 import ru.tattoo.maxsim.model.ReviewsUser;
 import ru.tattoo.maxsim.model.User;
+import ru.tattoo.maxsim.service.ImageVariantService;
 import ru.tattoo.maxsim.service.LkModelService;
 import ru.tattoo.maxsim.service.interf.ImagesCommandService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
@@ -38,7 +39,8 @@ class LkDeleteControllerTest {
     LkDeleteControllerTest() {
         LkModelService modelService = new LkModelService(userService, imagesQueryService);
         tattooController = new LkTattooController(modelService, imagesCommandService);
-        reviewController = new LkReviewController(modelService, reviewService, imagesQueryService, imageStorage);
+        reviewController = new LkReviewController(modelService, reviewService, imagesQueryService, imageStorage,
+                mock(ImageVariantService.class));
     }
 
     @BeforeEach

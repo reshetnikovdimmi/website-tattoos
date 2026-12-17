@@ -25,7 +25,7 @@
             <div class="tattoos-grid">
                 <div class="tattoo-card" th:each="current : ${UserDTO.images}">
                     <div class="tattoo-image-wrapper">
-                        <img th:src="@{'/images/'+${current.imageName}}"
+                        <img th:src="@{'/images/'+${current.imageName}}" loading="lazy" decoding="async"
                              th:alt="${current.description} ?: 'Татуировка'"
                              class="tattoo-image">
 

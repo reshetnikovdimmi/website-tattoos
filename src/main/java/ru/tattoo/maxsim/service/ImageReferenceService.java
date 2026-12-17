@@ -47,6 +47,7 @@ public class ImageReferenceService {
                                     String.class)
                             .getResultList();
                     referenced.addAll(names);
+                    names.forEach(name -> referenced.addAll(ImageVariantService.likelyVariantNames(name)));
                 } catch (RuntimeException e) {
                     // Не удаляем файлы, если не смогли прочитать хотя бы одну таблицу:
                     // ошибка чтения не должна приводить к массовому удалению.

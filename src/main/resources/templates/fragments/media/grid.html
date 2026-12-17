@@ -8,9 +8,21 @@
          th:attr="data-id=${item.id}">
 
         <div class="gallery-item">
-            <img th:src="@{'/images/' + ${item.imageName}}"
-                 th:alt="${item.description}"
-                 class="gallery-img">
+            <picture>
+                <source th:if="${T(ru.tattoo.maxsim.service.ImageVariantService).supports('avif')}"
+                        type="image/avif"
+                        th:srcset="@{'/images/variants/480/avif/' + ${item.imageName}} + ' 480w, ' + @{'/images/variants/960/avif/' + ${item.imageName}} + ' 960w, ' + @{'/images/variants/1440/avif/' + ${item.imageName}} + ' 1440w'">
+                <source th:if="${T(ru.tattoo.maxsim.service.ImageVariantService).supports('webp')}"
+                        type="image/webp"
+                        th:srcset="@{'/images/variants/480/webp/' + ${item.imageName}} + ' 480w, ' + @{'/images/variants/960/webp/' + ${item.imageName}} + ' 960w, ' + @{'/images/variants/1440/webp/' + ${item.imageName}} + ' 1440w'">
+                <img th:src="@{'/images/' + ${item.imageName}}"
+                     th:srcset="@{'/images/variants/480/jpg/' + ${item.imageName}} + ' 480w, ' + @{'/images/variants/960/jpg/' + ${item.imageName}} + ' 960w, ' + @{'/images/variants/1440/jpg/' + ${item.imageName}} + ' 1440w'"
+                     sizes="(max-width: 768px) 100vw, 33vw"
+                     loading="lazy"
+                     decoding="async"
+                     th:alt="${item.description}"
+                     class="gallery-img">
+            </picture>
 
             <div class="gi-hover-warp">
                 <div class="gi-hover">
