@@ -13,13 +13,19 @@
 
 ## Проверка после деплоя
 
+`site.ru` в примерах ниже — условное имя. Используйте реальный домен сайта
+(его можно найти на сервере: `sudo nginx -T | grep server_name`).
+
 ```bash
+DOMAIN='your-real-domain.ru'
+
 # HTML не должен кэшироваться
-curl -I https://site.ru/lk | grep -i cache-control
+curl -I "https://${DOMAIN}/lk" | grep -i cache-control
 # Cache-Control: no-store
 
 # CSS должен быть публичным
-curl -I 'https://site.ru/static/css/main.css?v=40' | grep -i -E 'cache-control|cf-cache-status'
+curl -I "https://${DOMAIN}/static/css/main.css?v=40" \
+  | grep -i -E 'cache-control|cf-cache-status'
 ```
 
 Ожидаемо для CSS:
