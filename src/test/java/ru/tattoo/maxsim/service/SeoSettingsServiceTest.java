@@ -2,7 +2,8 @@ package ru.tattoo.maxsim.service;
 
 import org.junit.jupiter.api.Test;
 import ru.tattoo.maxsim.model.SeoSettings;
-import ru.tattoo.maxsim.repository.SeoSettingsRepository;
+import ru.tattoo.maxsim.model.SettingWebsite;
+import ru.tattoo.maxsim.repository.SettingWebsiteRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,13 +15,14 @@ import static org.mockito.Mockito.when;
 
 class SeoSettingsServiceTest {
 
-    private final SeoSettingsRepository repository = mock(SeoSettingsRepository.class);
+    private final SettingWebsiteRepository repository = mock(SettingWebsiteRepository.class);
     private final SeoSettingsService service = new SeoSettingsService(repository);
 
     @Test
     void createsDefaultSitemapAndRobotsWhenMissing() {
-        when(repository.findAll()).thenReturn(List.of());
-        when(repository.save(any(SeoSettings.class))).thenAnswer(i -> i.getArgument(0));
+        when(repository.findFirstBySection("sitemap")).thenReturn(Optional.empty());
+        when(repository.findFirstBySection("robots")).thenReturn(Optional.empty());
+        when(repository.save(any(SettingWebsite.class))).thenAnswer(i -> i.getArgument(0));
 
         SeoSettings settings = service.getOrCreate();
 
@@ -31,15 +33,20 @@ class SeoSettingsServiceTest {
 
     @Test
     void updatesSitemapAndRobots() {
-        SeoSettings settings = new SeoSettings();
-        when(repository.findAll()).thenReturn(List.of(settings));
-        when(repository.save(any(SeoSettings.class))).thenAnswer(i -> i.getArgument(0));
+        SettingWebsite sitemap = new SettingWebsite();
+        sitemap.setSection("sitemap");
+        sitemap.setTitle("true");
+        SettingWebsite robots = new SettingWebsite();
+        robots.setSection("robots");
+        when(repository.findFirstBySection("sitemap")).thenReturn(Optional.of(sitemap));
+        when(repository.findFirstBySection("robots")).thenReturn(Optional.of(robots));
+        when(repository.save(any(SettingWebsite.class))).thenAnswer(i -> i.getArgument(0));
 
         service.updateSitemap(false, "/\n/blog");
         service.updateRobots("User-agent: *\nDisallow: /admin");
 
-        assertThat(settings.isSitemapEnabled()).isFalse();
-        assertThat(settings.getSitemapPaths()).isEqualTo("/\n/blog");
-        assertThat(settings.getRobotsTxt()).contains("Disallow: /admin");
+        assertThat(sitemap.getTitle()).isEqualTo("false");
+        assertThat(sitemap.getDescription()).isEqualTo("/\n/blog");
+        assertThat(robots.getDescription()).contains("Disallow: /admin");
     }
 }

@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: migrate-seo-settings-to-setting-website
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - tableExists:
+            tableName: seo_settings
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO setting_website (section, title, description)
+              SELECT 'sitemap', CASE WHEN sitemap_enabled THEN 'true' ELSE 'false' END, sitemap_paths
+              FROM seo_settings
+              WHERE NOT EXISTS (SELECT 1 FROM setting_website WHERE section = 'sitemap')
+              LIMIT 1;
+              INSERT INTO setting_website (section, title, description)
+              SELECT 'robots', 'robots', robots_txt
+              FROM seo_settings
+              WHERE NOT EXISTS (SELECT 1 FROM setting_website WHERE section = 'robots')
+              LIMIT 1;
+        - dropTable:
+            tableName: seo_settings

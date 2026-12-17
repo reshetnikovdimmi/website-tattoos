@@ -46,6 +46,6 @@ databaseChangeLog:
   - include:
       file: db/changelog/changeset/migrate-user-references-to-user-id.yaml
   - include:
-      file: db/changelog/changeset/create-seo-settings-table.yaml
+      file: db/changelog/changeset/migrate-seo-settings-to-setting-website.yaml
   - include:
       file: db/changelog/changeset/add-seo-admin-sections.yaml
