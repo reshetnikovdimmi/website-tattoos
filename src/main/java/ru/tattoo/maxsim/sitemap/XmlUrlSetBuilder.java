@@ -3,6 +3,7 @@ package ru.tattoo.maxsim.sitemap;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.io.StringWriter;
@@ -17,7 +18,8 @@ public class XmlUrlSetBuilder {
             "/sketches", new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY),
             "/about-me", new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY),
             "/blog", new UrlConfig(XmlUrl.Priority.HIGH, XmlUrl.ChangeFreq.WEEKLY),
-            "/reviews", new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY)
+            "/reviews", new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY),
+            "/contact", new UrlConfig(XmlUrl.Priority.MEDIUM, XmlUrl.ChangeFreq.MONTHLY)
     );
 
     private static class UrlConfig {
@@ -30,12 +32,15 @@ public class XmlUrlSetBuilder {
         }
     }
 
+    @Value("${app.site.base-url:https://r1-tattoo.ru}")
+    private String baseUrl;
+
     public XmlUrlSet buildSitemap() {
         XmlUrlSet urlSet = new XmlUrlSet();
 
         URL_CONFIGS.forEach((path, config) -> {
             XmlUrl url = new XmlUrl(
-                    "https://r1-tattoo.ru" + path,
+                    (baseUrl == null ? "https://r1-tattoo.ru" : baseUrl.replaceAll("/+$", "")) + path,
                     config.priority,
                     config.changefreq
             );

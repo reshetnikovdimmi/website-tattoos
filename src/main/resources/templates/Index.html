@@ -6,6 +6,7 @@
                logoSetting=${setting.^[section == 'logo']}">
 
     <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/seo/head :: meta}"></th:block>
     <!-- H1 FIX: CSRF meta-теги для AJAX-запросов -->
     <meta name="_csrf" th:content="${_csrf?.token}" />
     <meta name="_csrf_header" th:content="${_csrf?.headerName}" />
@@ -22,9 +23,6 @@
         </th:block>
     </th:block>
     <!-- SEO данные с проверкой на null -->
-    <meta name="description" th:content="${homeSeo?.description}">
-    <meta name="keywords" th:content="${homeSeo?.description}">
-    <title th:text="${homeSeo?.title}">Tattoo Studio</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">

@@ -57,7 +57,8 @@ public class SecurityConfig {
                                 "/actuator/health",
                                 "/actuator/health/**",
                                 "/fonts/**",
-                                "/favicon.ico"
+                                "/favicon.ico",
+                                "/robots.txt"
 
                         ).permitAll()
                         .anyRequest().authenticated()

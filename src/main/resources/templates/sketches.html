@@ -9,11 +9,9 @@
       th:if="${current.section=='sketchers-title'}">
 
     <meta charset="UTF-8">
-    <meta name="description" th:content="${current.description}">
-    <meta name="keywords" th:content="${current.description}">
+    <th:block th:replace="~{fragments/seo/head :: meta}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title th:text="${current.title}"></title>
     <link th:each="current: ${setting}" th:if="${current.section=='logo'}" th:href="@{'/images/'+${current.imageName}}"
           rel="icon" type="image/vnd.microsoft.icon">
 
