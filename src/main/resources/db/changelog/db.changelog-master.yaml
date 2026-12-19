@@ -51,3 +51,5 @@ databaseChangeLog:
       file: db/changelog/changeset/add-seo-admin-sections.yaml
   - include:
       file: db/changelog/changeset/create-about-page-table.yaml
+  - include:
+      file: db/changelog/changeset/alter-about-page-columns-to-longtext.yaml

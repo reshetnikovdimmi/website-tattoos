@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: alter-about-page-columns-to-longtext
+      author: Dmitrii
+      changes:
+        - modifyDataType:
+            tableName: about_page
+            columnName: heading
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: intro
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: about_title
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: about_content
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: quality_title
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: quality_content
+            newDataType: LONGTEXT
+        - modifyDataType:
+            tableName: about_page
+            columnName: quality_items
+            newDataType: LONGTEXT
