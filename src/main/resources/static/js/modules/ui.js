@@ -45,7 +45,8 @@
             $('body').addClass('menu-open');
             $toggle.attr('aria-expanded', 'true');
             $sidebar.attr('aria-hidden', 'false');
-            $sidebar.attr('inert', '');
+            // Открытая панель должна быть интерактивной: inert снимается
+            $sidebar.removeAttr('inert');
             // Фокус на кнопку закрытия
             var $closeBtn = $sidebar.find('.mobile-menu-close').first();
             if ($closeBtn.length) $closeBtn.focus();
@@ -57,7 +58,8 @@
             $('body').removeClass('menu-open');
             $toggle.attr('aria-expanded', 'false');
             $sidebar.attr('aria-hidden', 'true');
-            $sidebar.removeAttr('inert');
+            // Закрытая панель недоступна для Tab/кликов
+            $sidebar.attr('inert', '');
             // Возвращаем фокус на бургер
             $toggle.focus();
         }
