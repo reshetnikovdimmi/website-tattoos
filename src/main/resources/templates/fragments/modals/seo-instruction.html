@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="seo-instruction">
+    <div class="modal fade seo-instruction-modal" id="seoInstructionModal" tabindex="-1"
+         role="dialog" aria-labelledby="seoInstructionTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seoInstructionTitle">
+                        <i class="fa fa-question-circle"></i> Как добавить Sitemap и robots.txt в Яндекс и Google
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body seo-instruction">
+                    <p class="seo-instruction__lead">
+                        Файлы формируются автоматически. Достаточно добавить адрес sitemap в панели поисковика,
+                        а robots.txt поисковые системы читают с адреса <code>/robots.txt</code>.
+                    </p>
+
+                    <div class="seo-instruction__grid">
+                        <div class="seo-instruction__block">
+                            <h6><i class="fa fa-yandex"></i> Яндекс.Вебмастер</h6>
+                            <ol class="seo-instruction__steps">
+                                <li>
+                                    <span class="seo-instruction__number">1</span>
+                                    <div>Откройте <a href="https://webmaster.yandex.ru/sites/" target="_blank" rel="noopener">webmaster.yandex.ru</a> и добавьте сайт, если его ещё нет.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">2</span>
+                                    <div>Перейдите в <strong>Индексирование → Файлы Sitemap</strong>.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">3</span>
+                                    <div>Нажмите <strong>Добавить</strong> и укажите адрес ниже.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">4</span>
+                                    <div>Сохраните и нажмите <strong>Проверить</strong>.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">5</span>
+                                    <div>Проверьте robots.txt в разделе <strong>Инструменты → Анализ robots.txt</strong>.</div>
+                                </li>
+                            </ol>
+                            <p class="seo-instruction__url">
+                                <a th:href="${seo?.baseUrl != null ? seo.baseUrl + '/sitemap.xml' : '/sitemap.xml'}"
+                                   target="_blank" rel="noopener"
+                                   th:text="${seo?.baseUrl != null ? seo.baseUrl + '/sitemap.xml' : 'https://r1-tattoo.ru/sitemap.xml'}">https://r1-tattoo.ru/sitemap.xml</a>
+                            </p>
+                        </div>
+
+                        <div class="seo-instruction__block">
+                            <h6><i class="fa fa-google"></i> Google Search Console</h6>
+                            <ol class="seo-instruction__steps">
+                                <li>
+                                    <span class="seo-instruction__number">1</span>
+                                    <div>Откройте <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a> и добавьте ресурс, если его ещё нет.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">2</span>
+                                    <div>Выберите <strong>Индексирование → Файлы Sitemap</strong>.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">3</span>
+                                    <div>В поле «Добавить новую карту сайта» введите адрес ниже.</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">4</span>
+                                    <div>Нажмите <strong>Отправить</strong> и проверьте статус «Успешно».</div>
+                                </li>
+                                <li>
+                                    <span class="seo-instruction__number">5</span>
+                                    <div>Проверьте robots.txt в разделе <strong>Настройки → robots.txt</strong>.</div>
+                                </li>
+                            </ol>
+                            <p class="seo-instruction__url">
+                                <a th:href="${seo?.baseUrl != null ? seo.baseUrl + '/sitemap.xml' : '/sitemap.xml'}"
+                                   target="_blank" rel="noopener"
+                                   th:text="${seo?.baseUrl != null ? seo.baseUrl + '/sitemap.xml' : 'https://r1-tattoo.ru/sitemap.xml'}">https://r1-tattoo.ru/sitemap.xml</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="seo-instruction__note">
+                        <p><strong>Важно:</strong> адреса sitemap и robots.txt должны открываться без авторизации.
+                            Не удаляйте строку <code>Sitemap:</code> из robots.txt. После изменения настроек сохраните
+                            карточки Sitemap и robots.txt и при необходимости переотправьте sitemap в поисковиках.</p>
+                        <p>Проверить файлы:
+                            <a th:href="${seo?.baseUrl != null ? seo.baseUrl + '/sitemap.xml' : '/sitemap.xml'}"
+                               target="_blank" rel="noopener">/sitemap.xml</a>
+                            и
+                            <a th:href="${seo?.baseUrl != null ? seo.baseUrl + '/robots.txt' : '/robots.txt'}"
+                               target="_blank" rel="noopener">/robots.txt</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

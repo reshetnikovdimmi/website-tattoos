@@ -70,7 +70,8 @@ class SeoSettingsTemplateTest {
                 "webmaster.yandex.ru", "search.google.com/search-console",
                 "Индексирование → Файлы Sitemap", "Анализ robots.txt",
                 "Настройки → robots.txt",
-                "https://r1-tattoo.ru/sitemap.xml");
+                "https://r1-tattoo.ru/sitemap.xml",
+                "seoInstructionModal", "data-dismiss=\"modal\"");
     }
 
     @Test
@@ -84,5 +85,8 @@ class SeoSettingsTemplateTest {
         assertThat(source.indexOf("about-title")).isLessThan(source.indexOf("class=\"empty-descriptions\""));
         assertThat(source.indexOf("about-title")).isLessThan(source.indexOf("id=\"v-seo-indexing\""));
         assertThat(source.indexOf("sitemap-settings")).isGreaterThan(source.indexOf("id=\"v-seo-indexing\""));
+        assertThat(source).contains("data-toggle=\"modal\"", "data-target=\"#seoInstructionModal\"",
+                "seo-indexing-help");
+        assertThat(source).doesNotContain("seo-help-card");
     }
 }

@@ -54,6 +54,9 @@ Sitemap отключается значением `sitemap=false`; при отк
 Формы SEO используют существующий endpoint `/admin/setting/import` и скрытые поля
 `id`, `section`, чтобы обновлять запись, а не создавать дубликат.
 
+На вкладке `Sitemap / robots` есть кнопка **«Как добавить в Яндекс и Google»**, открывающая
+модальное окно `fragments/modals/seo-instruction :: seo-instruction`.
+
 ## 6. Безопасность
 
 - `/sitemap.xml` и `/robots.txt` — публичные.

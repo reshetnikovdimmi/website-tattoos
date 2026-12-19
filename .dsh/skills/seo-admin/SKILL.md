@@ -25,7 +25,8 @@ SEO-данные страниц и настройки индексации хр�
    Он отвечает за title/description/canonical/OG/Twitter/JSON-LD/robots.
 4. **Один head-фрагмент** — `templates/fragments/seo/head.html`.
 5. **SEO-карточки** в `fragment-admin/settings.html` внутри `description-grid`.
-   About и Контакты — там же. Sitemap и robots — отдельная вкладка `Sitemap / robots`.
+   About и Контакты — там же. Sitemap и robots — отдельная вкладка `Sitemap / robots`; инструкция по добавлению в поисковики
+   открывается в модальном окне `fragments/modals/seo-instruction.html`.
 6. **Формы SEO** должны отправлять скрытые `id` и `section`, иначе создаются дубликаты.
 7. **Приватные страницы** — `noindex,nofollow`, без canonical и JSON-LD.
 8. **XML экранировать** (`HtmlUtils.htmlEscape`), не собирать XML из непроверенных строк.
