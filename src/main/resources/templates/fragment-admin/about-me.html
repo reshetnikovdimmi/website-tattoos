@@ -41,41 +41,45 @@
                                         </div>
                                         <div class="admin-card">
                                             <div class="admin-card-header">
-                                                <i class="fa fa-user"></i>
+                                                <i class="fa fa-plus-circle"></i>
                                                 <h4>Основной блок</h4>
                                             </div>
                                             <div class="admin-card-body">
-                                                <div class="admin-form-group">
-                                                    <label class="admin-label"><i class="fa fa-header"></i> Заголовок страницы (H2)</label>
-                                                    <input type="text" name="heading" class="admin-text-input"
-                                                           th:value="${aboutPage?.heading}" required>
-                                                </div>
-
-                                                <div class="admin-form-group">
-                                                    <label class="admin-label"><i class="fa fa-align-left"></i> Вступительный текст</label>
-                                                    <textarea name="intro" rows="4" class="admin-textarea"
-                                                              th:text="${aboutPage?.intro}"></textarea>
-                                                </div>
-
-                                                <div class="admin-form-group">
-                                                    <label class="admin-label"><i class="fa fa-image"></i> Изображение страницы</label>
-                                                    <div class="admin-upload-area"
-                                                         onclick="document.getElementById('about-page-file').click()">
-                                                        <img class="preview-image" id="about-page-preview"
-                                                             th:src="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()
-                                                                      ? '/images/' + aboutPage.imageName : '/img/about-us.jpg'}"
-                                                             alt="Preview">
-                                                        <div class="upload-overlay">
-                                                            <i class="fa fa-cloud-upload"></i>
-                                                            <span>Выбрать файл</span>
+                                                <div class="admin-form-grid">
+                                                    <div class="admin-upload-col">
+                                                        <div class="admin-upload-area"
+                                                             onclick="document.getElementById('about-page-file').click()">
+                                                            <img class="preview-image" id="about-page-preview"
+                                                                 th:src="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()
+                                                                          ? '/images/' + aboutPage.imageName : '/img/about-us.jpg'}"
+                                                                 alt="Preview">
+                                                            <div class="upload-overlay">
+                                                                <i class="fa fa-cloud-upload"></i>
+                                                                <span>Выбрать файл</span>
+                                                            </div>
+                                                            <input type="file" name="file" id="about-page-file" accept="image/*"
+                                                                   onchange="loadImage(this, document.getElementById('about-page-preview'))">
                                                         </div>
-                                                        <input type="file" name="file" id="about-page-file" accept="image/*"
-                                                               onchange="loadImage(this, document.getElementById('about-page-preview'))">
+                                                        <p class="upload-hint">
+                                                            <i class="fa fa-info-circle"></i>
+                                                            JPG, PNG, GIF, WEBP (макс. 10MB)
+                                                        </p>
                                                     </div>
-                                                    <p class="upload-hint">
-                                                        <i class="fa fa-info-circle"></i>
-                                                        JPG, PNG, GIF, WEBP (макс. 10MB). Если файл не выбран, останется текущее изображение.
-                                                    </p>
+                                                    <div class="admin-form-col">
+                                                        <div class="admin-form-group">
+                                                            <label class="admin-label"><i class="fa fa-header"></i> Заголовок страницы (H2)</label>
+                                                            <input type="text" name="heading" class="admin-text-input"
+                                                                   th:value="${aboutPage?.heading}" required>
+                                                        </div>
+                                                        <div class="admin-form-group">
+                                                            <label class="admin-label"><i class="fa fa-align-left"></i> Вступительный текст</label>
+                                                            <textarea name="intro" rows="4" class="admin-textarea"
+                                                                      th:text="${aboutPage?.intro}"></textarea>
+                                                        </div>
+                                                        <button type="submit" class="admin-btn">
+                                                            <i class="fa fa-save"></i> Сохранить
+                                                        </button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -112,6 +116,9 @@
                                                         Абзацы разделяйте пустой строкой.
                                                     </p>
                                                 </div>
+                                                <button type="submit" class="admin-btn">
+                                                    <i class="fa fa-save"></i> Сохранить
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -152,6 +159,9 @@
                                                         Один пункт на строку.
                                                     </p>
                                                 </div>
+                                                <button type="submit" class="admin-btn">
+                                                    <i class="fa fa-save"></i> Сохранить
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -159,11 +169,6 @@
                             </div>
                         </div>
 
-                        <div class="admin-form-group">
-                            <button type="submit" class="admin-btn">
-                                <i class="fa fa-save"></i> Сохранить
-                            </button>
-                        </div>
                     </div>
                 </div>
             </form>
