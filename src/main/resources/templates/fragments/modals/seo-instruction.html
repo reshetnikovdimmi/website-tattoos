@@ -4,7 +4,7 @@
 <div th:fragment="seo-instruction">
     <div class="modal fade seo-instruction-modal" id="seoInstructionModal" tabindex="-1"
          role="dialog" aria-labelledby="seoInstructionTitle" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="seoInstructionTitle">
@@ -42,43 +42,6 @@
                                     <li>Строки <code>User-agent: *</code>, <code>Allow: /</code> и <code>Sitemap:</code> добавляются в robots.txt автоматически.</li>
                                     <li>Не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code> — иначе поисковик не увидит оформление и картинки.</li>
                                 </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="seo-instruction__grid">
-                            <div class="seo-instruction__block">
-                                <h6><i class="fa fa-sitemap"></i> Sitemap</h6>
-                                <ul class="seo-instruction__rules">
-                                    <li><strong>«Включить sitemap.xml»</strong> — снимите галочку, чтобы временно отключить карту сайта.</li>
-                                    <li><strong>Пути</strong> — только публичные страницы сайта, по одному адресу в строке.</li>
-                                    <li>Каждый путь начинается с <code>/</code>. Не пишите домен, <code>https://</code>, пробелы и параметры <code>?utm=...</code>.</li>
-                                    <li>Не добавляйте закрытые страницы: <code>/admin</code>, <code>/lk</code>, <code>/login</code>.</li>
-                                </ul>
-                                <pre class="seo-instruction__code">/
-/gallery
-/sketches
-/about-me
-/blog
-/reviews
-/contact</pre>
-                            </div>
-                            <div class="seo-instruction__block">
-                                <h6><i class="fa fa-robot"></i> robots.txt</h6>
-                                <ul class="seo-instruction__rules">
-                                    <li><code>User-agent: *</code> — правило для всех поисковых роботов.</li>
-                                    <li><code>Allow: /</code> — разрешить обход сайта.</li>
-                                    <li><code>Disallow: /admin</code> и другие — закрыть служебные разделы.</li>
-                                    <li><code>Sitemap:</code> — полный адрес карты сайта; эту строку лучше не удалять.</li>
-                                    <li>Не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code> — иначе поисковик не увидит оформление и картинки.</li>
-                                </ul>
-                                <pre class="seo-instruction__code">User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /lk
-Disallow: /login
-Disallow: /registration
-Sitemap: https://r1-tattoo.ru/sitemap.xml</pre>
                             </div>
                         </div>
                     </div>

@@ -81,7 +81,9 @@ class SeoSettingsTemplateTest {
                 "seoInstructionModal", "data-dismiss=\"modal\"",
                 "Что отмечать в полях Sitemap и robots.txt",
                 "Список формируется автоматически");
-        assertThat(html).doesNotContain("name=\"sitemapPaths\"", "name=\"robotsTxt\"");
+        assertThat(html).doesNotContain("name=\"sitemapPaths\"", "name=\"robotsTxt\"",
+                "modal-dialog-scrollable", "Что писать в полях Sitemap и robots.txt",
+                "по одному адресу в строке");
     }
 
     @Test
