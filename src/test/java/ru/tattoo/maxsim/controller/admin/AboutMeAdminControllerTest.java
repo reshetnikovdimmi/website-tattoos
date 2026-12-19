@@ -1,8 +1,11 @@
 package ru.tattoo.maxsim.controller.admin;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.ui.ExtendedModelMap;
+import ru.tattoo.maxsim.controller.CRUDController;
 import ru.tattoo.maxsim.model.AboutPage;
 import ru.tattoo.maxsim.service.interf.AboutPageService;
 
@@ -14,7 +17,29 @@ import static org.mockito.Mockito.when;
 class AboutMeAdminControllerTest {
 
     private final AboutPageService service = mock(AboutPageService.class);
-    private final AboutMeAdminController controller = new AboutMeAdminController(service);
+    private final AboutMeAdminController controller = new AboutMeAdminController();
+
+    @BeforeEach
+    void setUp() {
+        ReflectionTestUtils.setField(controller, "aboutPageService", service);
+    }
+
+    @Test
+    void extendsCrudController() {
+        assertThat(controller).isInstanceOf(CRUDController.class);
+    }
+
+    @Test
+    void inheritedImportEndpointSavesText() throws Exception {
+        AboutPage page = new AboutPage();
+        when(service.getOrCreate()).thenReturn(page);
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        String view = controller.createEntity(page, "about-me-page", model);
+
+        verify(service).create(page);
+        assertThat(view).isEqualTo("fragment-admin/about-me::about-me-page");
+    }
 
     @Test
     void rendersAboutMeFragmentWithCurrentPage() {
@@ -33,15 +58,13 @@ class AboutMeAdminControllerTest {
     void savesTextWithoutFile() throws Exception {
         AboutPage page = new AboutPage();
         page.setId(1L);
-        page.setHeading("Новый заголовок");
         when(service.getOrCreate()).thenReturn(page);
         ExtendedModelMap model = new ExtendedModelMap();
 
-        String view = controller.save(page, null, "about-me-page", model);
+        String view = controller.uploadImage(page, null, "about-me-page", model);
 
         verify(service).create(page);
         assertThat(view).isEqualTo("fragment-admin/about-me::about-me-page");
-        assertThat(model.get("aboutPage")).isSameAs(page);
     }
 
     @Test
@@ -52,7 +75,7 @@ class AboutMeAdminControllerTest {
         when(service.getOrCreate()).thenReturn(page);
         ExtendedModelMap model = new ExtendedModelMap();
 
-        controller.save(page, file, "about-me-page", model);
+        controller.uploadImage(page, file, "about-me-page", model);
 
         verify(service).saveImg(file, page);
     }

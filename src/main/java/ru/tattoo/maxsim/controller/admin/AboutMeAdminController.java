@@ -1,5 +1,6 @@
 package ru.tattoo.maxsim.controller.admin;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,42 +9,62 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import ru.tattoo.maxsim.controller.CRUDController;
+import ru.tattoo.maxsim.exceptions.FileUploadException;
 import ru.tattoo.maxsim.model.AboutPage;
 import ru.tattoo.maxsim.service.interf.AboutPageService;
+import ru.tattoo.maxsim.service.interf.CRUDService;
 
 import java.io.IOException;
+import java.text.ParseException;
 
 @Controller
-@RequestMapping("/admin/about-me")
-public class AboutMeAdminController {
+@RequestMapping(AboutMeAdminController.URL)
+public class AboutMeAdminController extends CRUDController<AboutPage, Long> {
 
-    private final AboutPageService aboutPageService;
+    public static final String URL = "/admin/about-me";
 
-    public AboutMeAdminController(AboutPageService aboutPageService) {
-        this.aboutPageService = aboutPageService;
+    @Autowired
+    private AboutPageService aboutPageService;
+
+    @Override
+    protected String getFragmentName() {
+        return "fragment-admin/about-me";
+    }
+
+    @Override
+    protected CRUDService<AboutPage, Long> getService() {
+        return aboutPageService;
+    }
+
+    @Override
+    protected void updateSection(Model model) {
+        model.addAttribute("aboutPage", aboutPageService.getOrCreate());
     }
 
     @GetMapping({"", "/"})
     public String page(Model model) {
-        addModel(model);
-        return "fragment-admin/about-me::about-me";
+        updateSection(model);
+        return getFragmentName() + "::about-me";
     }
 
-    @PostMapping("/save")
-    public String save(@ModelAttribute AboutPage page,
-                       @RequestParam(value = "file", required = false) MultipartFile file,
-                       @RequestParam(value = "fragment", required = false) String fragment,
-                       Model model) throws IOException {
-        if (file != null && !file.isEmpty()) {
-            aboutPageService.saveImg(file, page);
+    /**
+     * The About editor sends text and an optional image in one form. The default
+     * CRUDController handler requires a file; here the file is optional and the
+     * same endpoint either saves the image or only updates the text fields.
+     */
+    @Override
+    @PostMapping("/image-import")
+    public String uploadImage(@ModelAttribute("entity") AboutPage object,
+                              @RequestParam(value = "file", required = false) MultipartFile fileImport,
+                              @RequestParam(value = "fragment", required = false) String fragmentName,
+                              Model model) throws IOException, ParseException, FileUploadException {
+        if (fileImport != null && !fileImport.isEmpty()) {
+            aboutPageService.saveImg(fileImport, object);
         } else {
-            aboutPageService.create(page);
+            aboutPageService.create(object);
         }
-        addModel(model);
-        return "fragment-admin/about-me::" + (fragment == null || fragment.isBlank() ? "about-me-page" : fragment);
-    }
-
-    private void addModel(Model model) {
-        model.addAttribute("aboutPage", aboutPageService.getOrCreate());
+        updateSection(model);
+        return getFragmentName() + "::" + (fragmentName == null || fragmentName.isBlank() ? "about-me-page" : fragmentName);
     }
 }
