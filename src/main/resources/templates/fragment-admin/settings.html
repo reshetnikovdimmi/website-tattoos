@@ -690,13 +690,21 @@
                                                               th:checked="${seoSettings?.sitemapEnabled}"
                                                               disabled> Включить sitemap.xml</label>
                                             </div>
-                                            <div class="description-form-group">
-                                                <label><i class="fa fa-list"></i> Пути (по одному в строке):</label>
-                                                <textarea rows="7" name="sitemapPaths" th:text="${seoSettings?.sitemapPaths}"
-                                                          class="description-textarea" spellcheck="false"
-                                                          autocapitalize="off" autocorrect="off" disabled></textarea>
-                                                <small class="seo-field-hint">По одному пути в строке, каждый начинается с <code>/</code>. Только публичные страницы, без домена и параметров. Подробнее — кнопка «Как добавить в Яндекс и Google».</small>
+                                            <div class="seo-path-list" th:if="${seoPages != null and !seoPages.empty}">
+                                                <th:block th:each="page : ${seoPages}" th:if="${page.sitemapCandidate}">
+                                                    <label class="seo-path-row">
+                                                        <input type="checkbox" name="paths" th:value="${page.path}"
+                                                               th:checked="${seoSettings != null and seoSettings.sitemapPaths != null and seoSettings.sitemapPaths.contains(page.path)}"
+                                                               disabled>
+                                                        <span class="seo-path-main">
+                                                            <span class="seo-path-url" th:text="${page.path}"></span>
+                                                            <span class="seo-path-label" th:text="${page.label}"></span>
+                                                        </span>
+                                                        <span class="seo-path-badge seo-path-badge--yes">Рекомендуется</span>
+                                                    </label>
+                                                </th:block>
                                             </div>
+                                            <small class="seo-field-hint">Список страниц формируется автоматически из контроллеров: новая публичная страница появится здесь сама. Отметьте страницы, которые нужно добавить в sitemap.</small>
                                             <button type="submit" class="description-edit-btn">
                                                 <i class="fa fa-pencil"></i> Изменить
                                             </button>
@@ -718,13 +726,23 @@
                                               enctype="multipart/form-data"
                                               data-fragment-name="robots-settings"
                                               data-container-selector=".robots-settings" class="app-form app-form--text">
-                                            <div class="description-form-group">
-                                                <label><i class="fa fa-file-text-o"></i> Содержимое robots.txt:</label>
-                                                <textarea rows="9" name="robotsTxt" th:text="${seoSettings?.robotsTxt}"
-                                                          class="description-textarea" spellcheck="false"
-                                                          autocapitalize="off" autocorrect="off" disabled></textarea>
-                                                <small class="seo-field-hint">Правила для роботов. Строку <code>Sitemap:</code> лучше сохранить; не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code>.</small>
+                                            <div class="seo-path-list" th:if="${seoPages != null and !seoPages.empty}">
+                                                <th:block th:each="page : ${seoPages}">
+                                                    <label class="seo-path-row">
+                                                        <input type="checkbox" name="disallowPaths" th:value="${page.path}"
+                                                               th:checked="${seoSettings != null and seoSettings.robotsDisallowed != null and seoSettings.robotsDisallowed.contains(page.path)}"
+                                                               disabled>
+                                                        <span class="seo-path-main">
+                                                            <span class="seo-path-url" th:text="${page.path}"></span>
+                                                            <span class="seo-path-label" th:text="${page.label}"></span>
+                                                        </span>
+                                                        <span class="seo-path-badge"
+                                                              th:classappend="${page.recommendedDisallowRobots} ? 'seo-path-badge--no' : 'seo-path-badge--yes'"
+                                                              th:text="${page.recommendedDisallowRobots} ? 'Рекомендуется закрыть' : 'Рекомендуется оставить открытым'"></span>
+                                                    </label>
+                                                </th:block>
                                             </div>
+                                            <small class="seo-field-hint">Отмеченные пути попадут в <code>Disallow</code>. Строка <code>Sitemap:</code>, <code>User-agent: *</code> и <code>Allow: /</code> добавляются автоматически. Не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code>.</small>
                                             <button type="submit" class="description-edit-btn">
                                                 <i class="fa fa-pencil"></i> Изменить
                                             </button>
@@ -732,8 +750,6 @@
                                     </div>
                                 </div>
                             </div>
-
-
                         </div>
 
                         <div class="seo-indexing-help">

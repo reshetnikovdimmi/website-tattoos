@@ -10,60 +10,54 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.util.HtmlUtils;
 import ru.tattoo.maxsim.model.SeoSettings;
+import ru.tattoo.maxsim.model.SeoPath;
 import ru.tattoo.maxsim.service.SeoSettingsService;
+import ru.tattoo.maxsim.service.SeoPathRegistry;
 
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Controller
 public class SeoController {
 
-    private static final Map<String, String[]> URL_CONFIGS = Map.of(
-            "/", new String[]{"1.0", "daily"},
-            "/gallery", new String[]{"0.8", "weekly"},
-            "/sketches", new String[]{"0.8", "monthly"},
-            "/about-me", new String[]{"0.8", "monthly"},
-            "/blog", new String[]{"0.8", "weekly"},
-            "/reviews", new String[]{"0.8", "monthly"},
-            "/contact", new String[]{"0.8", "monthly"}
-    );
-
     private final String baseUrl;
     private final SeoSettingsService seoSettingsService;
+    private final SeoPathRegistry seoPathRegistry;
 
     public SeoController(@Value("${app.site.base-url:https://r1-tattoo.ru}") String baseUrl,
-                         SeoSettingsService seoSettingsService) {
+                         SeoSettingsService seoSettingsService,
+                         SeoPathRegistry seoPathRegistry) {
         this.baseUrl = baseUrl == null || baseUrl.isBlank()
                 ? "https://r1-tattoo.ru" : baseUrl.replaceAll("/+$", "");
         this.seoSettingsService = seoSettingsService;
+        this.seoPathRegistry = seoPathRegistry;
     }
 
     @GetMapping(value = "/sitemap.xml", produces = MediaType.APPLICATION_XML_VALUE)
     @ResponseBody
     public String sitemap() {
         SeoSettings settings = seoSettingsService.getOrCreate();
+        Map<String, SeoPath> metadata = new LinkedHashMap<>();
+        for (SeoPath page : seoPathRegistry.publicPages()) {
+            metadata.put(page.path(), page);
+        }
         StringBuilder xml = new StringBuilder("""
                 <?xml version="1.0" encoding="UTF-8"?>
                 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
                 """);
         if (settings.isSitemapEnabled()) {
-            String paths = settings.getSitemapPaths() == null || settings.getSitemapPaths().isBlank()
-                    ? SeoSettingsService.DEFAULT_PATHS : settings.getSitemapPaths();
             String today = LocalDate.now().toString();
-            for (String rawPath : paths.split("[\\r\\n,;]+")) {
-                String path = rawPath.trim();
-                if (path.isEmpty()) {
-                    continue;
-                }
-                if (!path.startsWith("/")) {
-                    path = "/" + path;
-                }
-                String[] config = URL_CONFIGS.getOrDefault(path, new String[]{"0.8", "monthly"});
+            for (String path : settings.getSitemapPaths()) {
+                SeoPath page = metadata.get(path);
+                String priority = page == null ? "0.8" : page.priority();
+                String changefreq = page == null ? "monthly" : page.changefreq();
                 xml.append("  <url>\n")
                         .append("    <loc>").append(HtmlUtils.htmlEscape(baseUrl + path)).append("</loc>\n")
                         .append("    <lastmod>").append(today).append("</lastmod>\n")
-                        .append("    <changefreq>").append(config[1]).append("</changefreq>\n")
-                        .append("    <priority>").append(config[0]).append("</priority>\n")
+                        .append("    <changefreq>").append(changefreq).append("</changefreq>\n")
+                        .append("    <priority>").append(priority).append("</priority>\n")
                         .append("  </url>\n");
             }
         }
@@ -75,24 +69,27 @@ public class SeoController {
     @ResponseBody
     public String robots() {
         SeoSettings settings = seoSettingsService.getOrCreate();
-        return settings.getRobotsTxt() == null || settings.getRobotsTxt().isBlank()
-                ? SeoSettingsService.defaultRobots() : settings.getRobotsTxt();
+        return SeoSettingsService.buildRobots(settings.getRobotsDisallowed(), baseUrl);
     }
 
     @PostMapping("/admin/seo/sitemap")
     public String updateSitemap(@RequestParam(value = "sitemapEnabled", defaultValue = "false") boolean enabled,
-                                @RequestParam(value = "sitemapPaths", required = false) String paths,
+                                @RequestParam(value = "paths", required = false) List<String> paths,
                                 Model model) {
         seoSettingsService.updateSitemap(enabled, paths);
-        model.addAttribute("seoSettings", seoSettingsService.getOrCreate());
-        return "fragment-admin/settings::sitemap-settings";
+        return indexingFragment("sitemap-settings", model);
     }
 
     @PostMapping("/admin/seo/robots")
-    public String updateRobots(@RequestParam(value = "robotsTxt", required = false) String robotsTxt,
+    public String updateRobots(@RequestParam(value = "disallowPaths", required = false) List<String> disallowPaths,
                                Model model) {
-        seoSettingsService.updateRobots(robotsTxt);
+        seoSettingsService.updateRobots(disallowPaths);
+        return indexingFragment("robots-settings", model);
+    }
+
+    private String indexingFragment(String fragment, Model model) {
         model.addAttribute("seoSettings", seoSettingsService.getOrCreate());
-        return "fragment-admin/settings::robots-settings";
+        model.addAttribute("seoPages", seoPathRegistry.allPaths());
+        return "fragment-admin/settings::" + fragment;
     }
 }

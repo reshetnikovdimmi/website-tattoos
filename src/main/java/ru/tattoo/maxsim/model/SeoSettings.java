@@ -1,23 +1,25 @@
 package ru.tattoo.maxsim.model;
 
+import java.util.List;
+
 /**
  * Indexing settings projected from the generic SettingWebsite rows
  * (sections "sitemap" and "robots").
  */
 public record SeoSettings(
         boolean sitemapEnabled,
-        String sitemapPaths,
-        String robotsTxt
+        List<String> sitemapPaths,
+        List<String> robotsDisallowed
 ) {
     public boolean isSitemapEnabled() {
         return sitemapEnabled;
     }
 
-    public String getSitemapPaths() {
+    public List<String> getSitemapPaths() {
         return sitemapPaths;
     }
 
-    public String getRobotsTxt() {
-        return robotsTxt;
+    public List<String> getRobotsDisallowed() {
+        return robotsDisallowed;
     }
 }

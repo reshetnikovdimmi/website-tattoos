@@ -12,25 +12,29 @@ SEO-данные страниц и настройки индексации хр�
 
 ## Hard rules
 
-1. **Одно хранилище** — `SettingWebsite`, секции:
+1. **Автообнаружение путей** — `SeoPathRegistry` строит списки из Spring MVC маппингов;
+   не хардкодьте новые публичные страницы в шаблоне.
+2. **Одно хранилище** — `SettingWebsite`, секции:
    `home-title`, `gallery-title`, `sketchers-title`, `blog-title`, `reviews-title`,
    `about-title`, `contact-title`, `sitemap`, `robots`.
-2. **Один контроллер индексации** — `SeoController`:
+3. **Один контроллер индексации** — `SeoController`:
    - `GET /sitemap.xml`;
    - `GET /robots.txt`;
    - `POST /admin/seo/sitemap`;
    - `POST /admin/seo/robots`.
    Не добавлять отдельные `SitemapController`/`SeoAdminController`.
-3. **Один SEO-объект страницы** — `SeoMeta.from(path, chrome, baseUrl)`.
+4. **Один SEO-объект страницы** — `SeoMeta.from(path, chrome, baseUrl)`.
    Он отвечает за title/description/canonical/OG/Twitter/JSON-LD/robots.
-4. **Один head-фрагмент** — `templates/fragments/seo/head.html`.
-5. **SEO-карточки** в `fragment-admin/settings.html` внутри `description-grid`.
+5. **Один head-фрагмент** — `templates/fragments/seo/head.html`.
+6. **SEO-карточки** в `fragment-admin/settings.html` внутри `description-grid`.
    About и Контакты — там же. Sitemap и robots — отдельная вкладка `Sitemap / robots`; инструкция по добавлению в поисковики
    открывается в модальном окне `fragments/modals/seo-instruction.html`.
-6. **Формы SEO** должны отправлять скрытые `id` и `section`, иначе создаются дубликаты.
-7. **Приватные страницы** — `noindex,nofollow`, без canonical и JSON-LD.
-8. **XML экранировать** (`HtmlUtils.htmlEscape`), не собирать XML из непроверенных строк.
-9. После изменения `SettingWebsite` очищать кэш `siteChrome`.
+7. **Формы SEO** должны отправлять скрытые `id` и `section`, иначе создаются дубликаты.
+8. **Чекбоксы индексации** — Sitemap/robots используют чекбоксы по путям из `SeoPathRegistry`;
+   не возвращать ручные textarea со списком путей.
+9. **Приватные страницы** — `noindex,nofollow`, без canonical и JSON-LD.
+10. **XML экранировать** (`HtmlUtils.htmlEscape`), не собирать XML из непроверенных строк.
+11. После изменения `SettingWebsite` очищать кэш `siteChrome`.
 
 ## Проверка
 

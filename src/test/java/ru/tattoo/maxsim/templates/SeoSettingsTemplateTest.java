@@ -12,6 +12,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 import org.thymeleaf.web.IWebExchange;
 import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 import ru.tattoo.maxsim.model.SeoSettings;
+import ru.tattoo.maxsim.model.SeoPath;
 import ru.tattoo.maxsim.model.SettingWebsite;
 
 import java.util.HashMap;
@@ -52,7 +53,11 @@ class SeoSettingsTemplateTest {
 
         Map<String, Object> variables = new HashMap<>();
         variables.put("setting", List.of(about, contact));
-        variables.put("seoSettings", new SeoSettings(true, "/\n/gallery", "User-agent: *"));
+        variables.put("seoSettings", new SeoSettings(true, List.of("/", "/gallery"), List.of("/admin")));
+        variables.put("seoPages", List.of(
+                new SeoPath("/", "Главная", "1.0", "daily", true, false),
+                new SeoPath("/gallery", "Галерея", "0.8", "weekly", true, false),
+                new SeoPath("/admin", "Админ-панель", "0.0", "never", false, true)));
 
         MockServletContext servletContext = new MockServletContext();
         JakartaServletWebApplication application = JakartaServletWebApplication.buildApplication(servletContext);
@@ -65,17 +70,18 @@ class SeoSettingsTemplateTest {
                 "about-title", "contact-title", "sitemap-settings", "robots-settings",
                 "О мастере — R1", "Контакты — R1",
                 "/admin/seo/sitemap", "/admin/seo/robots",
-                "name=\"sitemapEnabled\"", "name=\"sitemapPaths\"", "name=\"robotsTxt\"",
+                "name=\"sitemapEnabled\"", "name=\"paths\"", "name=\"disallowPaths\"",
+                "value=\"/gallery\"", "Рекомендуется", "Рекомендуется закрыть",
+                "Рекомендуется оставить открытым",
                 "Как добавить Sitemap и robots.txt в Яндекс и Google",
                 "webmaster.yandex.ru", "search.google.com/search-console",
                 "Индексирование → Файлы Sitemap", "Анализ robots.txt",
                 "Настройки → robots.txt",
                 "https://r1-tattoo.ru/sitemap.xml",
                 "seoInstructionModal", "data-dismiss=\"modal\"",
-                "Что писать в полях Sitemap и robots.txt",
-                "По одному пути в строке",
-                "spellcheck=\"false\"",
-                "/admin", "/static/", "Sitemap: https://r1-tattoo.ru/sitemap.xml");
+                "Что отмечать в полях Sitemap и robots.txt",
+                "Список формируется автоматически");
+        assertThat(html).doesNotContain("name=\"sitemapPaths\"", "name=\"robotsTxt\"");
     }
 
     @Test

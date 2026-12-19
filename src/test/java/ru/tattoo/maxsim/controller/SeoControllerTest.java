@@ -1,66 +1,88 @@
 package ru.tattoo.maxsim.controller;
 
 import org.junit.jupiter.api.Test;
-import ru.tattoo.maxsim.model.SeoSettings;
 import org.springframework.ui.ExtendedModelMap;
+import ru.tattoo.maxsim.model.SeoPath;
+import ru.tattoo.maxsim.model.SeoSettings;
 import ru.tattoo.maxsim.service.SeoSettingsService;
+import ru.tattoo.maxsim.service.SeoPathRegistry;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class SeoControllerTest {
 
-    @Test
-    void robotsDisallowsPrivateAreasAndPointsToSitemap() {
-        SeoSettingsService service = mock(SeoSettingsService.class);
-        SeoSettings settings = new SeoSettings(true, SeoSettingsService.DEFAULT_PATHS, SeoSettingsService.defaultRobots());
-        when(service.getOrCreate()).thenReturn(settings);
+    private final SeoSettingsService service = mock(SeoSettingsService.class);
+    private final SeoPathRegistry registry = mock(SeoPathRegistry.class);
 
-        String body = new SeoController("https://r1-tattoo.ru/", service).robots();
-
-        assertThat(body).contains("Disallow: /admin", "Disallow: /lk",
-                "Disallow: /login", "Sitemap: https://r1-tattoo.ru/sitemap.xml");
+    private SeoController controller() {
+        return new SeoController("https://r1-tattoo.ru/", service, registry);
     }
 
     @Test
-    void sitemapContainsConfiguredPaths() {
-        SeoSettingsService service = mock(SeoSettingsService.class);
-        SeoSettings settings = new SeoSettings(true, "/\n/gallery", null);
+    void robotsDisallowsSelectedPathsAndPointsToSitemap() {
+        SeoSettings settings = new SeoSettings(true, List.of("/", "/gallery"), List.of("/admin", "/lk"));
         when(service.getOrCreate()).thenReturn(settings);
 
-        String xml = new SeoController("https://r1-tattoo.ru/", service).sitemap();
+        String body = controller().robots();
+
+        assertThat(body).contains("User-agent: *", "Allow: /",
+                "Disallow: /admin", "Disallow: /lk",
+                "Sitemap: https://r1-tattoo.ru/sitemap.xml");
+        assertThat(body).doesNotContain("Disallow: /gallery");
+    }
+
+    @Test
+    void sitemapContainsSelectedPathsWithRegistryMetadata() {
+        SeoSettings settings = new SeoSettings(true, List.of("/", "/gallery"), List.of());
+        when(service.getOrCreate()).thenReturn(settings);
+        when(registry.publicPages()).thenReturn(List.of(
+                new SeoPath("/", "Главная", "1.0", "daily", true, false),
+                new SeoPath("/gallery", "Галерея", "0.8", "weekly", true, false)
+        ));
+
+        String xml = controller().sitemap();
 
         assertThat(xml).contains("<loc>https://r1-tattoo.ru/</loc>",
-                "<loc>https://r1-tattoo.ru/gallery</loc>", "</urlset>");
+                "<loc>https://r1-tattoo.ru/gallery</loc>", "<priority>1.0</priority>",
+                "<changefreq>weekly</changefreq>", "</urlset>");
         assertThat(xml).doesNotContain("<loc>https://r1-tattoo.ru/blog</loc>");
     }
 
     @Test
     void disabledSitemapIsEmpty() {
-        SeoSettingsService service = mock(SeoSettingsService.class);
-        when(service.getOrCreate()).thenReturn(new SeoSettings(false, "/", null));
+        when(service.getOrCreate()).thenReturn(new SeoSettings(false, List.of("/"), List.of()));
 
-        String xml = new SeoController("https://r1-tattoo.ru", service).sitemap();
+        String xml = controller().sitemap();
 
         assertThat(xml).contains("<urlset").doesNotContain("<url>");
     }
 
     @Test
-    void adminUpdatesReturnIndexingFragments() {
-        SeoSettingsService service = mock(SeoSettingsService.class);
-        SeoSettings settings = new SeoSettings(true, "/", "User-agent: *");
+    void adminUpdatesReturnIndexingFragmentsWithDiscoveredPages() {
+        SeoSettings settings = new SeoSettings(true, List.of("/"), List.of("/admin"));
         when(service.getOrCreate()).thenReturn(settings);
-        SeoController controller = new SeoController("https://r1-tattoo.ru", service);
+        when(registry.allPaths()).thenReturn(List.of(
+                new SeoPath("/", "Главная", "1.0", "daily", true, false),
+                new SeoPath("/admin", "Админ-панель", "0.0", "never", false, true)
+        ));
+        SeoController controller = controller();
 
         ExtendedModelMap sitemapModel = new ExtendedModelMap();
-        String sitemapView = controller.updateSitemap(false, "/\n/blog", sitemapModel);
+        String sitemapView = controller.updateSitemap(false, List.of("/", "/blog"), sitemapModel);
+        verify(service).updateSitemap(false, List.of("/", "/blog"));
         assertThat(sitemapView).isEqualTo("fragment-admin/settings::sitemap-settings");
         assertThat(sitemapModel.get("seoSettings")).isSameAs(settings);
+        assertThat(sitemapModel.get("seoPages")).isNotNull();
 
         ExtendedModelMap robotsModel = new ExtendedModelMap();
-        String robotsView = controller.updateRobots("User-agent: *\nDisallow: /lk", robotsModel);
+        String robotsView = controller.updateRobots(List.of("/admin", "/lk"), robotsModel);
+        verify(service).updateRobots(List.of("/admin", "/lk"));
         assertThat(robotsView).isEqualTo("fragment-admin/settings::robots-settings");
-        assertThat(robotsModel.get("seoSettings")).isSameAs(settings);
+        assertThat(robotsModel.get("seoPages")).isNotNull();
     }
 }

@@ -22,8 +22,31 @@
                     </p>
 
                     <div class="seo-instruction__fields">
-                        <h6 class="seo-instruction__section-title">Что писать в полях Sitemap и robots.txt</h6>
+                        <h6 class="seo-instruction__section-title">Что отмечать в полях Sitemap и robots.txt</h6>
                         <div class="seo-instruction__grid">
+                            <div class="seo-instruction__block">
+                                <h6><i class="fa fa-sitemap"></i> Sitemap</h6>
+                                <ul class="seo-instruction__rules">
+                                    <li><strong>«Включить sitemap.xml»</strong> — снимите галочку, чтобы временно отключить карту сайта.</li>
+                                    <li>В списке отметьте страницы, которые должны попасть в <code>sitemap.xml</code>.</li>
+                                    <li>Список формируется автоматически из контроллеров сайта: если разработчик добавит новую публичную страницу, она появится здесь сама.</li>
+                                    <li>Напротив каждого пути показано <strong>«Рекомендуется»</strong> — публичные страницы стоит включать в sitemap.</li>
+                                </ul>
+                            </div>
+                            <div class="seo-instruction__block">
+                                <h6><i class="fa fa-robot"></i> robots.txt</h6>
+                                <ul class="seo-instruction__rules">
+                                    <li>Отметьте пути, которые нужно <strong>закрыть</strong> от поисковых роботов.</li>
+                                    <li><strong>«Рекомендуется закрыть»</strong> — служебные разделы: админка, кабинет, вход, регистрация, API.</li>
+                                    <li><strong>«Рекомендуется оставить открытым»</strong> — публичные страницы для индексации.</li>
+                                    <li>Строки <code>User-agent: *</code>, <code>Allow: /</code> и <code>Sitemap:</code> добавляются в robots.txt автоматически.</li>
+                                    <li>Не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code> — иначе поисковик не увидит оформление и картинки.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seo-instruction__grid">
                             <div class="seo-instruction__block">
                                 <h6><i class="fa fa-sitemap"></i> Sitemap</h6>
                                 <ul class="seo-instruction__rules">

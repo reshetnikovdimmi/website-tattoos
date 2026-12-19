@@ -27,12 +27,12 @@ class SeoSettingsServiceTest {
         SeoSettings settings = service.getOrCreate();
 
         assertThat(settings.isSitemapEnabled()).isTrue();
-        assertThat(settings.getSitemapPaths()).contains("/gallery", "/contact");
-        assertThat(settings.getRobotsTxt()).contains("User-agent: *", "Sitemap:");
+        assertThat(settings.getSitemapPaths()).contains("/", "/gallery", "/contact");
+        assertThat(settings.getRobotsDisallowed()).contains("/admin", "/lk", "/api/");
     }
 
     @Test
-    void updatesSitemapAndRobots() {
+    void updatesSitemapAndRobotsCheckboxes() {
         SettingWebsite sitemap = new SettingWebsite();
         sitemap.setSection("sitemap");
         sitemap.setTitle("true");
@@ -42,11 +42,42 @@ class SeoSettingsServiceTest {
         when(repository.findFirstBySection("robots")).thenReturn(Optional.of(robots));
         when(repository.save(any(SettingWebsite.class))).thenAnswer(i -> i.getArgument(0));
 
-        service.updateSitemap(false, "/\n/blog");
-        service.updateRobots("User-agent: *\nDisallow: /admin");
+        service.updateSitemap(false, List.of("/", "/blog"));
+        service.updateRobots(List.of("/admin", "/lk"));
 
         assertThat(sitemap.getTitle()).isEqualTo("false");
         assertThat(sitemap.getDescription()).isEqualTo("/\n/blog");
-        assertThat(robots.getDescription()).contains("Disallow: /admin");
+        assertThat(robots.getDescription()).isEqualTo("/admin\n/lk");
+    }
+
+    @Test
+    void legacyRobotsTextIsParsedIntoDisallowPaths() {
+        SettingWebsite sitemap = new SettingWebsite();
+        sitemap.setSection("sitemap");
+        sitemap.setTitle("true");
+        sitemap.setDescription("/\n/gallery");
+        SettingWebsite robots = new SettingWebsite();
+        robots.setSection("robots");
+        robots.setDescription("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /lk\nSitemap: x");
+        when(repository.findFirstBySection("sitemap")).thenReturn(Optional.of(sitemap));
+        when(repository.findFirstBySection("robots")).thenReturn(Optional.of(robots));
+
+        SeoSettings settings = service.getOrCreate();
+
+        assertThat(settings.getSitemapPaths()).containsExactly("/", "/gallery");
+        assertThat(settings.getRobotsDisallowed()).containsExactly("/admin", "/lk");
+    }
+
+    @Test
+    void buildsRobotsFromSelectedPaths() {
+        String robots = SeoSettingsService.buildRobots(List.of("/admin", "/lk"), "https://r1-tattoo.ru");
+
+        assertThat(robots).isEqualTo("""
+                User-agent: *
+                Allow: /
+                Disallow: /admin
+                Disallow: /lk
+                Sitemap: https://r1-tattoo.ru/sitemap.xml
+                """);
     }
 }

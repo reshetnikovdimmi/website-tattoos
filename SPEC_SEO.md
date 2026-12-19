@@ -27,6 +27,7 @@
 ## 3. Код
 
 - `SeoMeta` — собирает title/description/canonical/OG/Twitter/JSON-LD/robots для HTML-страницы.
+- `SeoPathRegistry` — автоматически находит публичные GET-страницы и служебные пути для чекбоксов.
 - `SeoController` — `/sitemap.xml`, `/robots.txt`, а также
   `POST /admin/seo/sitemap` и `POST /admin/seo/robots`.
 - `SeoSettingsService` — читает/обновляет строки `sitemap` и `robots` в `setting_website`.

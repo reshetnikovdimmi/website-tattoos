@@ -60,41 +60,26 @@ curl -s https://r1-tattoo.ru/robots.txt
 - XML-значения экранируются.
 
 
-## Что писать в полях
+## Что отмечать в полях
+
+Списки страниц формируются автоматически из Spring MVC-маршрутов: если разработчик
+добавит новый публичный `GET`-контроллер, страница появится в админке сама.
 
 ### Sitemap
 
 - **Включить sitemap.xml** — галочка включает/выключает `/sitemap.xml`;
-- **Пути** — по одному пути в строке, каждый с `/`; только публичные страницы:
-
-```text
-/
-/gallery
-/sketches
-/about-me
-/blog
-/reviews
-/contact
-```
-
-Не указывайте домен, `https://`, параметры запроса и закрытые страницы (`/admin`, `/lk`, `/login`).
+- **страницы** — отметьте чекбоксы тех публичных страниц, которые должны попасть
+  в sitemap. Напротив каждой стоит рекомендация «Рекомендуется»;
+- пути хранятся в `setting_website` (`section=sitemap`).
 
 ### robots.txt
 
-```text
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /lk
-Disallow: /login
-Disallow: /registration
-Disallow: /user-info
-Disallow: /profile-editing
-Disallow: /api/
-Sitemap: https://r1-tattoo.ru/sitemap.xml
-```
-
-Не закрывайте `/static/`, `/css/`, `/js/`, `/images/` и не удаляйте строку `Sitemap:`.
+- отметьте чекбоксами пути, которые нужно **закрыть** от роботов;
+- у публичных страниц рекомендация «Рекомендуется оставить открытым»;
+- у служебных разделов (`/admin`, `/lk`, `/login`, `/registration`, `/api/` и др.)
+  рекомендация «Рекомендуется закрыть»;
+- строки `User-agent: *`, `Allow: /` и `Sitemap:` добавляются в `robots.txt`
+  автоматически.
 
 ## Как добавить сайт в Яндекс и Google
 
