@@ -60,6 +60,7 @@ class AboutMeAdminTemplateTest {
 
         assertThat(html).contains(
                 "about-me-page-container",
+                "nav-pills", "about-me-main", "about-me-about", "about-me-quality",
                 "action=\"/admin/about-me/save\"",
                 "name=\"heading\"", "value=\"Заголовок страницы\"",
                 "name=\"intro\"", "name=\"aboutTitle\"",
