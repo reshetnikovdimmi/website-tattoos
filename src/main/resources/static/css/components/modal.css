@@ -1106,3 +1106,48 @@ body.modal-open {
         padding: 16px;
     }
 }
+
+
+.seo-instruction__fields {
+    margin-bottom: 22px;
+}
+
+.seo-instruction__section-title {
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.seo-instruction__rules {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    color: #b8b8c4;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.seo-instruction__rules li {
+    margin-bottom: 6px;
+}
+
+.seo-instruction__rules code {
+    color: #fff;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+.seo-instruction__code {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #d0d0d8;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+}

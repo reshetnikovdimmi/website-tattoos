@@ -693,7 +693,9 @@
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-list"></i> Пути (по одному в строке):</label>
                                                 <textarea rows="7" name="sitemapPaths" th:text="${seoSettings?.sitemapPaths}"
-                                                          class="description-textarea" disabled></textarea>
+                                                          class="description-textarea" spellcheck="false"
+                                                          autocapitalize="off" autocorrect="off" disabled></textarea>
+                                                <small class="seo-field-hint">По одному пути в строке, каждый начинается с <code>/</code>. Только публичные страницы, без домена и параметров. Подробнее — кнопка «Как добавить в Яндекс и Google».</small>
                                             </div>
                                             <button type="submit" class="description-edit-btn">
                                                 <i class="fa fa-pencil"></i> Изменить
@@ -719,7 +721,9 @@
                                             <div class="description-form-group">
                                                 <label><i class="fa fa-file-text-o"></i> Содержимое robots.txt:</label>
                                                 <textarea rows="9" name="robotsTxt" th:text="${seoSettings?.robotsTxt}"
-                                                          class="description-textarea" disabled></textarea>
+                                                          class="description-textarea" spellcheck="false"
+                                                          autocapitalize="off" autocorrect="off" disabled></textarea>
+                                                <small class="seo-field-hint">Правила для роботов. Строку <code>Sitemap:</code> лучше сохранить; не закрывайте <code>/static/</code>, <code>/css/</code>, <code>/js/</code>, <code>/images/</code>.</small>
                                             </div>
                                             <button type="submit" class="description-edit-btn">
                                                 <i class="fa fa-pencil"></i> Изменить

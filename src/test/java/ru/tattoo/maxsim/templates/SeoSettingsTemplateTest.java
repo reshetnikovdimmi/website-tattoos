@@ -71,7 +71,11 @@ class SeoSettingsTemplateTest {
                 "Индексирование → Файлы Sitemap", "Анализ robots.txt",
                 "Настройки → robots.txt",
                 "https://r1-tattoo.ru/sitemap.xml",
-                "seoInstructionModal", "data-dismiss=\"modal\"");
+                "seoInstructionModal", "data-dismiss=\"modal\"",
+                "Что писать в полях Sitemap и robots.txt",
+                "По одному пути в строке",
+                "spellcheck=\"false\"",
+                "/admin", "/static/", "Sitemap: https://r1-tattoo.ru/sitemap.xml");
     }
 
     @Test

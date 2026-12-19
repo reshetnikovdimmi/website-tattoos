@@ -60,6 +60,42 @@ curl -s https://r1-tattoo.ru/robots.txt
 - XML-значения экранируются.
 
 
+## Что писать в полях
+
+### Sitemap
+
+- **Включить sitemap.xml** — галочка включает/выключает `/sitemap.xml`;
+- **Пути** — по одному пути в строке, каждый с `/`; только публичные страницы:
+
+```text
+/
+/gallery
+/sketches
+/about-me
+/blog
+/reviews
+/contact
+```
+
+Не указывайте домен, `https://`, параметры запроса и закрытые страницы (`/admin`, `/lk`, `/login`).
+
+### robots.txt
+
+```text
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /lk
+Disallow: /login
+Disallow: /registration
+Disallow: /user-info
+Disallow: /profile-editing
+Disallow: /api/
+Sitemap: https://r1-tattoo.ru/sitemap.xml
+```
+
+Не закрывайте `/static/`, `/css/`, `/js/`, `/images/` и не удаляйте строку `Sitemap:`.
+
 ## Как добавить сайт в Яндекс и Google
 
 Инструкция открывается кнопкой **«Как добавить в Яндекс и Google»** на вкладке **Sitemap / robots** в модальном окне.
