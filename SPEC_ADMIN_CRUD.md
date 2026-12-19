@@ -32,10 +32,39 @@ POST /admin/<section>/delete-section/{id}
 
 Формы используют эти URL; собственные `/save` и `/delete` не добавляются.
 
-### Исключение: необязательное изображение
+### Документированный особый случай: `/image-import` в AboutPage
 
-Если форма объединяет текст и необязательную картинку, контроллер переопределяет
-`uploadImage`:
+> **Важно:** поведение `/admin/about-me/image-import` — специальное исключение для
+> singleton-страницы «Обо мне», а не общий шаблон для остальных CRUD-контроллеров.
+
+Обычный контракт `CRUDController.uploadImage` требует файл и сохраняет изображение.
+`AboutMeAdminController` переопределяет метод, потому что форма «Основное» объединяет
+текст и необязательную картинку и отправляет всё одним запросом. Поэтому для
+`AboutPage`:
+
+- endpoint `/admin/about-me/image-import` принимает `file` как **необязательный**;
+- с файлом вызывается `saveImg(fileImport, object)`;
+- без файла вызывается `create(object)`, то есть сохраняется только текст.
+
+Для новых контроллеров этот приём не рекомендуется по умолчанию: используйте
+раздельные формы `/import` и `/image-import` либо отдельный `POST /save` в
+самостоятельном контроллере. Повторять override можно только для такого же
+singleton-редактора с объединённой формой и с явной записью в документации.
+
+```java
+@Override
+@PostMapping("/image-import")
+public String uploadImage(@ModelAttribute("entity") AboutPage object,
+                          @RequestParam(value = "file", required = false) MultipartFile fileImport,
+                          @RequestParam(value = "fragment", required = false) String fragmentName,
+                          Model model) ...
+```
+
+- файл есть → `aboutPageService.saveImg(fileImport, object)`;
+- файла нет → `aboutPageService.create(object)`.
+
+Старый контракт не меняется: для остальных контроллеров `/image-import` по-прежнему
+требует файл.
 
 ```java
 @Override
@@ -64,7 +93,8 @@ public String uploadImage(@ModelAttribute("entity") AboutPage object,
 
 Наследуют `CRUDController`:
 
-- `AboutMeAdminController` — исправлен;
+- `AboutMeAdminController` — исправлен; для него документирован особый случай
+  необязательного файла в `/admin/about-me/image-import`;
 - `AboutSectionController`;
 - `BlogAdminController`;
 - `ChooseusSectionController`;

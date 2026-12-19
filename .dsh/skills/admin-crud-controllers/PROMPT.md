@@ -17,7 +17,9 @@
 - Используй стандартные endpoints `/import`, `/image-import`, `/delete-section/{id}`.
 - Не добавляй собственные `/save`/`/delete`, если хватает базовых.
 - Для формы «текст + необязательная картинка» переопредели `uploadImage` с
-  `@RequestParam(value="file", required=false)`.
+  `@RequestParam(value="file", required=false)` только для singleton-страницы
+  (`AboutMeAdminController` — документированный особый случай `/image-import`);
+  для обычных сущностей используй раздельные `/import` и `/image-import`.
 - Проверь, что фрагмент и `data-fragment-name` совпадают.
 - Проведи аудит всех классов `controller.admin` и зафиксируй исключения.
 

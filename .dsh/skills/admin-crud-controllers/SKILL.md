@@ -26,14 +26,19 @@ POST /{admin-url}/delete-section/{id} — удалить сущность
    - `@GetMapping({"", "/"})` — возвращает `getFragmentName() + "::fragment"`.
 3. **Не дублировать** `/import`, `/image-import`, `/delete-section/{id}` собственными
    `/save`/`/delete` методами.
-4. Если форма объединяет текст и необязательное изображение, можно переопределить
-   `uploadImage(...)` с `@RequestParam(value="file", required=false)` и вызывать
-   `saveImg` для файла или `create` без файла (пример — `AboutMeAdminController`).
+4. **Особый случай `/image-import` для AboutPage**: `AboutMeAdminController` переопределяет
+   `uploadImage(...)` с `@RequestParam(value="file", required=false)`, потому что форма
+   «Основное» объединяет текст и необязательную картинку. Это зафиксировано в
+   `SPEC_ADMIN_CRUD.md` и `docs/admin-crud.md`. Не копировать это поведение в другие
+   контроллеры по умолчанию: для обычных сущностей использовать раздельные
+   `/import` и `/image-import` или отдельный `POST /save`.
 5. Формы в шаблоне отправляют на стандартные endpoints:
    - `action="/admin/<section>/import"`;
    - `action="/admin/<section>/image-import"` с `enctype="multipart/form-data"`.
 6. Шаблон возвращает тот же `th:fragment`, имя которого передано в `data-fragment-name`.
-7. **Исключения** (не CRUD-сущности, наследование не требуется):
+7. **Не расширять исключение AboutPage** на остальные контроллеры без такой же
+   объединённой singleton-формы и явной записи в документации.
+8. **Исключения** (не CRUD-сущности, наследование не требуется):
    - `AdminController` — оболочка/агрегатор страниц;
    - `BackupSettingsController` — singleton-настройки + фоновые задачи;
    - `MailSettingsAdminController` — SMTP-настройки с валидацией;
