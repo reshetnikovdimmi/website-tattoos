@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-about-page-table
+      author: Dmitrii
+      changes:
+        - createTable:
+            tableName: about_page
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: image_name
+                  type: varchar(255)
+              - column:
+                  name: heading
+                  type: longtext
+              - column:
+                  name: intro
+                  type: longtext
+              - column:
+                  name: about_title
+                  type: longtext
+              - column:
+                  name: about_content
+                  type: longtext
+              - column:
+                  name: quality_title
+                  type: longtext
+              - column:
+                  name: quality_content
+                  type: longtext
+              - column:
+                  name: quality_items
+                  type: longtext

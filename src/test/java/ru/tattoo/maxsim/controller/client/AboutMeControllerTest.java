@@ -4,7 +4,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.ui.ExtendedModelMap;
+import ru.tattoo.maxsim.model.AboutPage;
 import ru.tattoo.maxsim.model.ReviewsUser;
+import ru.tattoo.maxsim.service.interf.AboutPageService;
 import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 
@@ -18,11 +20,17 @@ class AboutMeControllerTest {
 
     private final AboutMeController controller = new AboutMeController();
     private final ReviewService reviewService = mock(ReviewService.class);
+    private final AboutPageService aboutPageService = mock(AboutPageService.class);
 
     @BeforeEach
     void setUp() {
         ReflectionTestUtils.setField(controller, "reviewService", reviewService);
         ReflectionTestUtils.setField(controller, "imagesService", mock(ImagesQueryService.class));
+        ReflectionTestUtils.setField(controller, "aboutPageService", aboutPageService);
+        AboutPage page = new AboutPage();
+        page.setAboutContent("Первый абзац\n\nВторой абзац");
+        page.setQualityItems("Пункт 1\nПункт 2");
+        when(aboutPageService.getOrCreate()).thenReturn(page);
     }
 
     @Test
@@ -41,6 +49,9 @@ class AboutMeControllerTest {
         assertThat(view).isEqualTo("about-me");
         assertThat((List<ReviewsUser>) model.get("ratedReviews")).containsExactly(rated);
         assertThat(model.get("hasRatedReviews")).isEqualTo(true);
+        assertThat(model.get("aboutPage")).isNotNull();
+        assertThat((List<String>) model.get("aboutParagraphs")).containsExactly("Первый абзац", "Второй абзац");
+        assertThat((List<String>) model.get("aboutQualityItems")).containsExactly("Пункт 1", "Пункт 2");
     }
 
     @Test

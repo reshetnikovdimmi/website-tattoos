@@ -39,10 +39,10 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="breadcrumb-text">
-                    <h2>О бо мне</h2>
+                    <h2>Обо мне</h2>
                     <div class="breadcrumb-controls">
                         <a href="#"><i class="fa fa-home"></i> Главная</a>
-                        <span>О бо мне</span>
+                        <span>Обо мне</span>
                     </div>
                 </div>
             </div>
@@ -58,40 +58,31 @@
             <div class="row">
                 <div class="col-xl-9 col-lg-10 m-auto">
                     <div class="section-title">
-                        <h2>Мастер, художник и профессионал своего дела с 10 летним опытом работы!</h2>
-                        <p>Время самый ценный ресурс. Я не трачу ваше время и средства в пустую. Бить буду быстро больно но аккуратно!!!</p>
+                        <h2 th:text="${aboutPage?.heading}">Мастер, художник и профессионал своего дела с 10 летним опытом работы!</h2>
+                        <p th:text="${aboutPage?.intro}">Время самый ценный ресурс.</p>
                     </div>
                 </div>
             </div>
-            <img src="img/about-us.jpg" alt="">
+            <img th:if="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()}"
+                 th:src="@{'/images/' + ${aboutPage.imageName}}"
+                 th:alt="${aboutPage.heading}" loading="lazy" decoding="async">
+            <img th:unless="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()}"
+                 src="/img/about-us.jpg" alt="О мастере" loading="lazy" decoding="async">
             <div class="row">
                 <div class="col-lg-6">
                     <div class="about-us">
-                        <h4>О МНЕ</h4>
-                        <p>Я – тату-мастер с многолетним опытом. Моя работа – это создание уникальных изображений,
-                            которые становятся частью вашей истории. Каждый клиент для меня особенный,
-                            поэтому я подхожу индивидуально к выбору стиля и дизайна,
-                            учитывая ваши пожелания и идеи.
-                        </p>
-                        <p>Для меня татуировка – это не просто профессия,
-                            это способ самовыражения и возможность делиться своей любовью к искусству с другими людьми.
-                        </p>
-                        <p>Для меня татуировка – это не просто рисунок,
-                            это выражение вашей личности, и я горжусь возможностью помогать людям воплощать свои мечты
-                            в реальность.
-                        </p>
+                        <h4 th:text="${aboutPage?.aboutTitle}">О МНЕ</h4>
+                        <p th:each="paragraph : ${aboutParagraphs}" th:text="${paragraph}"></p>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="about-quality">
-                        <h4>МОЕ КАЧЕСТВО</h4>
-                        <p>Безопасность и качество – мои главные принципы. Все инструменты тщательно стерилизуются,
-                            а процесс работы соответствует высоким стандартам гигиены.</p>
+                        <h4 th:text="${aboutPage?.qualityTitle}">МОЕ КАЧЕСТВО</h4>
+                        <p th:text="${aboutPage?.qualityContent}"></p>
                         <ul>
-                            <li><i class="fa fa-check-circle-o"></i>Использование качественных материалов</li>
-                            <li><i class="fa fa-check-circle-o"></i>Соблюдение стандартов гигиены</li>
-                            <li><i class="fa fa-check-circle-o"></i>Постоянное обучение и развитие</li>
-                            <li><i class="fa fa-check-circle-o"></i>Участие в конкурсах и выставках</li>
+                            <li th:each="item : ${aboutQualityItems}">
+                                <i class="fa fa-check-circle-o"></i><span th:text="${item}"></span>
+                            </li>
                         </ul>
                     </div>
                 </div>

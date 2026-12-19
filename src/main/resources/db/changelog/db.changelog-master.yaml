@@ -49,3 +49,5 @@ databaseChangeLog:
       file: db/changelog/changeset/migrate-seo-settings-to-setting-website.yaml
   - include:
       file: db/changelog/changeset/add-seo-admin-sections.yaml
+  - include:
+      file: db/changelog/changeset/create-about-page-table.yaml
