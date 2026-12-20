@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-commits-table
+      author: Dmitrii
+      changes:
+        - createTable:
+            tableName: commits
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_name
+                  type: varchar(255)
+              - column:
+                  name: comment
+                  type: varchar(255)
+              - column:
+                  name: date
+                  type: date

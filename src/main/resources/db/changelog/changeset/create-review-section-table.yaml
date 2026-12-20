@@ -2,6 +2,11 @@ databaseChangeLog:
   - changeSet:
       id: create-review-section-table
       author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: review_section
       changes:
         - createTable:
             tableName: review_section
@@ -48,6 +53,11 @@ databaseChangeLog:
   - changeSet:
       id: add-fk-review-section-to-home
       author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'review_section' AND column_name = 'home_id' AND referenced_table_name = 'home'
       changes:
         - addForeignKeyConstraint:
             baseTableName: review_section
