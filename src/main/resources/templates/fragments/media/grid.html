@@ -3,6 +3,13 @@
 <body>
 <!-- Общая сетка галереи и эскизов -->
 <div th:fragment="grid(page, kind, isAdmin)" class="media-grid">
+    <div class="media-grid__empty" th:if="${page == null or page.items == null or page.items.isEmpty()}">
+        <i class="fa fa-picture-o"></i>
+        <h4 th:text="${isAdmin != null and isAdmin} ? 'Работ пока нет' : 'Работы скоро появятся'">Работы скоро появятся</h4>
+        <p th:text="${isAdmin != null and isAdmin}
+                     ? 'Добавьте первую работу через форму выше'
+                     : 'Загляните позже — мы готовим новые работы.'">Загляните позже.</p>
+    </div>
     <div th:each="item : ${page.items}" class="media-card"
          th:classappend="${kind == 'gallery' ? (item.category != null ? item.category.toLowerCase().replace(' ', '-') : 'uncategorized') : ''}"
          th:attr="data-id=${item.id}">

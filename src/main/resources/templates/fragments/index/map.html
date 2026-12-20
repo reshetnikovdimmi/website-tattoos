@@ -3,6 +3,16 @@
     <!-- Map Section Begin -->
     <section class="map-showcase">
         <div class="container-fluid map-showcase__container">
+            <div class="map-showcase__grid map-showcase__grid-missing"
+                 th:if="${contact == null or contact.isEmpty()}">
+                <div class="map-showcase__main">
+                    <div class="map-showcase__heading">
+                        <span class="map-showcase__eyebrow">Контакты</span>
+                        <h2>Контакты скоро появятся</h2>
+                        <p>Информация о студии будет добавлена в ближайшее время.</p>
+                    </div>
+                </div>
+            </div>
             <div class="map-showcase__grid" th:each="current : ${contact}">
                 <div class="map-showcase__main">
                     <div class="map-showcase__heading">

@@ -10,6 +10,7 @@
              data-carousel-autoplay="false">
             <!-- Баннеры -->
             <div class="carousel__slide single-hero-item set-bg"
+                 th:if="${carousel != null and !carousel.isEmpty() and carousel[0].banners != null and !carousel[0].banners.isEmpty()}"
                  th:each="banner : ${carousel[0].banners}"
                  th:attr="data-setbg=@{${banner.imageName != null and !banner.imageName.isEmpty() ?
                                    '/images/' + banner.imageName :

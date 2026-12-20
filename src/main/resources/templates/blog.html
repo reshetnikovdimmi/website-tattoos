@@ -23,7 +23,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=42)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=43)}" type="text/css">
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -73,7 +73,16 @@
 <!-- Breadcrumb End -->
 
 <!-- Blog Single Section Begin -->
-<section class="blog-single-section spad">
+<section class="blog-single-section spad" th:if="${blog == null or blog.isEmpty()}">
+    <div class="container text-center">
+        <div class="section-title-modern">
+            <h2>Блог</h2>
+            <p>Статьи скоро появятся.</p>
+        </div>
+    </div>
+</section>
+
+<section class="blog-single-section spad" th:if="${blog != null and !blog.isEmpty()}">
     <div class="container fragment-commits">
         <div th:fragment="fragment-commits">
             <div class="row">

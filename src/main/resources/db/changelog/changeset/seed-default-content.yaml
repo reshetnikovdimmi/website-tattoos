@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-default-content
+      author: Dmitrii
+      changes:
+        - sqlFile:
+            path: db/changelog/changeset/seed-default-content.sql
+            encoding: UTF-8

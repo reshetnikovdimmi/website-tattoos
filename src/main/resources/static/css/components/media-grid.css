@@ -59,3 +59,41 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
+
+
+.media-grid__empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    min-height: 220px;
+    padding: 40px 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.18);
+    color: #8f8fa8;
+}
+
+.media-grid__empty i {
+    font-size: 34px;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+}
+
+.media-grid__empty h4 {
+    margin: 0;
+    color: #ffffff;
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.media-grid__empty p {
+    margin: 0;
+    max-width: 420px;
+    line-height: 1.5;
+}
