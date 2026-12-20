@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-about-page
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM about_page
+      changes:
+        - sqlFile:
+            path: db/changelog/changeset/seed-about-page.sql
+            encoding: UTF-8

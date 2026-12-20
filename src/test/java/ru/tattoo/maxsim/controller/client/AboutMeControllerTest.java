@@ -11,6 +11,7 @@ import ru.tattoo.maxsim.service.interf.ImagesQueryService;
 import ru.tattoo.maxsim.service.interf.ReviewService;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -30,7 +31,7 @@ class AboutMeControllerTest {
         AboutPage page = new AboutPage();
         page.setAboutContent("Первый абзац\n\nВторой абзац");
         page.setQualityItems("Пункт 1\nПункт 2");
-        when(aboutPageService.getOrCreate()).thenReturn(page);
+        when(aboutPageService.getPage()).thenReturn(Optional.of(page));
     }
 
     @Test
@@ -52,6 +53,22 @@ class AboutMeControllerTest {
         assertThat(model.get("aboutPage")).isNotNull();
         assertThat((List<String>) model.get("aboutParagraphs")).containsExactly("Первый абзац", "Второй абзац");
         assertThat((List<String>) model.get("aboutQualityItems")).containsExactly("Пункт 1", "Пункт 2");
+        assertThat(model.get("aboutPageHasContent")).isEqualTo(true);
+    }
+
+    @Test
+    void exposesEmptyStateWhenAboutPageHasNoRecord() {
+        when(reviewService.findLimit()).thenReturn(List.of());
+        when(aboutPageService.getPage()).thenReturn(Optional.empty());
+
+        ExtendedModelMap model = new ExtendedModelMap();
+        String view = controller.about(model);
+
+        assertThat(view).isEqualTo("about-me");
+        assertThat(model.get("aboutPage")).isNull();
+        assertThat(model.get("aboutPageHasContent")).isEqualTo(false);
+        assertThat((List<String>) model.get("aboutParagraphs")).isEmpty();
+        assertThat((List<String>) model.get("aboutQualityItems")).isEmpty();
     }
 
     @Test

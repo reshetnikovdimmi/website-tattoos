@@ -52,14 +52,14 @@
 <!-- Breadcrumb End -->
 
 <!-- Aboutus Section Begin -->
-<section class="aboutus-section spad">
+<section class="aboutus-section spad" th:if="${aboutPage != null and aboutPageHasContent == true}">
     <div class="container">
         <div class="aboutus-page-text">
             <div class="row">
                 <div class="col-xl-9 col-lg-10 m-auto">
                     <div class="section-title">
-                        <h2 th:text="${aboutPage?.heading}">Мастер, художник и профессионал своего дела с 10 летним опытом работы!</h2>
-                        <p th:text="${aboutPage?.intro}">Время самый ценный ресурс.</p>
+                        <h2 th:text="${aboutPage?.heading}">О тату-студии</h2>
+                        <p th:text="${aboutPage?.intro}">Расскажите о студии, мастере и принципах работы.</p>
                     </div>
                 </div>
             </div>
@@ -67,17 +67,17 @@
                  th:src="@{'/images/' + ${aboutPage.imageName}}"
                  th:alt="${aboutPage.heading}" loading="lazy" decoding="async">
             <img th:unless="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()}"
-                 src="/img/about-us.jpg" alt="О мастере" loading="lazy" decoding="async">
+                 src="/img/about-us.jpg" alt="О студии" loading="lazy" decoding="async">
             <div class="row">
                 <div class="col-lg-6">
                     <div class="about-us">
-                        <h4 th:text="${aboutPage?.aboutTitle}">О МНЕ</h4>
+                        <h4 th:text="${aboutPage?.aboutTitle}">О студии</h4>
                         <p th:each="paragraph : ${aboutParagraphs}" th:text="${paragraph}"></p>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="about-quality">
-                        <h4 th:text="${aboutPage?.qualityTitle}">МОЕ КАЧЕСТВО</h4>
+                        <h4 th:text="${aboutPage?.qualityTitle}">Наши принципы</h4>
                         <p th:text="${aboutPage?.qualityContent}"></p>
                         <ul>
                             <li th:each="item : ${aboutQualityItems}">
@@ -91,6 +91,19 @@
     </div>
 </section>
 <!-- Aboutus Section End -->
+
+<!-- About Empty State Begin -->
+<section class="aboutus-section spad" th:if="${aboutPage == null or aboutPageHasContent != true}">
+    <div class="container">
+        <div class="aboutus-page-text">
+            <div class="section-title text-center">
+                <h2>Обо мне</h2>
+                <p>Информация о студии скоро появится.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- About Empty State End -->
 
 <!-- Testimonial Section Begin -->
 <div th:replace="~{fragments/about/testimonials :: testimonials}"></div>

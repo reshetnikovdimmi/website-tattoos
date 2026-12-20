@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Controller
 public class AboutMeController {
@@ -30,15 +31,23 @@ public class AboutMeController {
                 .filter(review -> review.getRating() != null)
                 .toList();
 
-        AboutPage page = aboutPageService.getOrCreate();
+        AboutPage page = aboutPageService.getPage().orElse(null);
         model.addAttribute("aboutPage", page);
-        model.addAttribute("aboutParagraphs", splitParagraphs(page.getAboutContent()));
-        model.addAttribute("aboutQualityItems", splitLines(page.getQualityItems()));
+        model.addAttribute("aboutPageHasContent", hasContent(page));
+        model.addAttribute("aboutParagraphs", page == null ? List.of() : splitParagraphs(page.getAboutContent()));
+        model.addAttribute("aboutQualityItems", page == null ? List.of() : splitLines(page.getQualityItems()));
         model.addAttribute("reviewsLimit", reviews);
         model.addAttribute("ratedReviews", ratedReviews);
         model.addAttribute("hasRatedReviews", !ratedReviews.isEmpty());
         model.addAttribute("bestTattoos", imagesService.findByFlagTrue());
         return "about-me";
+    }
+
+    private boolean hasContent(AboutPage page) {
+        return page != null && Stream.of(
+                        page.getHeading(), page.getIntro(), page.getAboutTitle(), page.getAboutContent(),
+                        page.getQualityTitle(), page.getQualityContent(), page.getQualityItems())
+                .anyMatch(value -> value != null && !value.isBlank());
     }
 
     private List<String> splitParagraphs(String text) {

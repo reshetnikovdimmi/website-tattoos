@@ -36,6 +36,18 @@ class AboutMeAdminTemplateTest {
     }
 
     @Test
+    void rendersEmptyFormHintWhenNoAboutPageRecordExists() {
+        MockServletContext servletContext = new MockServletContext();
+        JakartaServletWebApplication application = JakartaServletWebApplication.buildApplication(servletContext);
+        IWebExchange exchange = application.buildExchange(new MockHttpServletRequest(servletContext),
+                new MockHttpServletResponse());
+        String html = engine.process("test/about-me-admin-wrapper",
+                new WebContext(exchange, Locale.ROOT, new HashMap<>()));
+
+        assertThat(html).contains("Страница ещё не заполнена", "name=\"heading\"", "name=\"file\"");
+    }
+
+    @Test
     void rendersEditableAboutPageFieldsAndImageUpload() {
         AboutPage page = new AboutPage();
         page.setId(7L);

@@ -39,7 +39,7 @@ public class AboutMeAdminController extends CRUDController<AboutPage, Long> {
 
     @Override
     protected void updateSection(Model model) {
-        model.addAttribute("aboutPage", aboutPageService.getOrCreate());
+        model.addAttribute("aboutPage", aboutPageService.getPage().orElse(null));
     }
 
     @GetMapping({"", "/"})

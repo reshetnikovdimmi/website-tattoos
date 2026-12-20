@@ -12,6 +12,11 @@
                 <input type="hidden" name="id" th:value="${aboutPage != null ? aboutPage.id : ''}">
                 <input type="hidden" name="imageName" th:value="${aboutPage != null ? aboutPage.imageName : ''}">
 
+                <p class="upload-hint" th:if="${aboutPage == null}">
+                    <i class="fa fa-info-circle"></i>
+                    Страница ещё не заполнена. Заполните поля и нажмите «Сохранить» — запись будет создана.
+                </p>
+
                 <div class="row">
                     <div class="col-6 col-md-4 themed-grid-col">
                         <div class="nav flex-column nav-pills" id="about-me-tabs" role="tablist"
@@ -68,12 +73,12 @@
                                                     <div class="admin-form-col">
                                                         <div class="admin-form-group">
                                                             <label class="admin-label"><i class="fa fa-header"></i> Заголовок страницы (H2)</label>
-                                                            <input type="text" name="heading" class="admin-text-input"
+                                                            <input type="text" name="heading" class="admin-text-input" placeholder="Например: Тату-студия, где ценят индивидуальный подход"
                                                                    th:value="${aboutPage?.heading}" required>
                                                         </div>
                                                         <div class="admin-form-group">
                                                             <label class="admin-label"><i class="fa fa-align-left"></i> Вступительный текст</label>
-                                                            <textarea name="intro" rows="4" class="admin-textarea"
+                                                            <textarea name="intro" rows="4" class="admin-textarea" placeholder="Кратко расскажите о студии, мастере и принципах работы"
                                                                       th:text="${aboutPage?.intro}"></textarea>
                                                         </div>
                                                         <button type="submit" class="admin-btn">
@@ -104,12 +109,12 @@
                                             <div class="admin-card-body">
                                                 <div class="admin-form-group">
                                                     <label class="admin-label"><i class="fa fa-header"></i> Заголовок блока</label>
-                                                    <input type="text" name="aboutTitle" class="admin-text-input"
+                                                    <input type="text" name="aboutTitle" class="admin-text-input" placeholder="Например: О студии"
                                                            th:value="${aboutPage?.aboutTitle}">
                                                 </div>
                                                 <div class="admin-form-group">
                                                     <label class="admin-label"><i class="fa fa-align-left"></i> Текст блока</label>
-                                                    <textarea name="aboutContent" rows="10" class="admin-textarea"
+                                                    <textarea name="aboutContent" rows="10" class="admin-textarea" placeholder="Расскажите об опыте мастеров, специализации и подходе к работе"
                                                               th:text="${aboutPage?.aboutContent}"></textarea>
                                                     <p class="upload-hint">
                                                         <i class="fa fa-info-circle"></i>
@@ -142,17 +147,17 @@
                                             <div class="admin-card-body">
                                                 <div class="admin-form-group">
                                                     <label class="admin-label"><i class="fa fa-header"></i> Заголовок блока</label>
-                                                    <input type="text" name="qualityTitle" class="admin-text-input"
+                                                    <input type="text" name="qualityTitle" class="admin-text-input" placeholder="Например: Наши принципы"
                                                            th:value="${aboutPage?.qualityTitle}">
                                                 </div>
                                                 <div class="admin-form-group">
                                                     <label class="admin-label"><i class="fa fa-align-left"></i> Текст блока</label>
-                                                    <textarea name="qualityContent" rows="4" class="admin-textarea"
+                                                    <textarea name="qualityContent" rows="4" class="admin-textarea" placeholder="Опишите безопасность, материалы и условия работы"
                                                               th:text="${aboutPage?.qualityContent}"></textarea>
                                                 </div>
                                                 <div class="admin-form-group">
                                                     <label class="admin-label"><i class="fa fa-list"></i> Пункты списка</label>
-                                                    <textarea name="qualityItems" rows="5" class="admin-textarea"
+                                                    <textarea name="qualityItems" rows="5" class="admin-textarea" placeholder="Один пункт на строку, например: Безопасность и стерильность"
                                                               th:text="${aboutPage?.qualityItems}"></textarea>
                                                     <p class="upload-hint">
                                                         <i class="fa fa-info-circle"></i>
