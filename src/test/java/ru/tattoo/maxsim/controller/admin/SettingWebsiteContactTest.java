@@ -55,7 +55,7 @@ class SettingWebsiteContactTest {
         ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.createFooter(new SettingWebsite(), model);
 
-        assertThat(view).isEqualTo("fragments::footer");
+        assertThat(view).isEqualTo("fragments/footer/footer::footer");
         assertThat(model.get("setting")).isNotNull();
         assertThat(model.get("contactInfo")).isNull();
     }
@@ -68,7 +68,7 @@ class SettingWebsiteContactTest {
         ExtendedModelMap model = new ExtendedModelMap();
         String view = controller.getFooterFragment(model);
 
-        assertThat(view).isEqualTo("fragments::footer");
+        assertThat(view).isEqualTo("fragments/footer/footer::footer");
         assertThat(model.get("contactInfo")).isNull();
         assertThat(model.get("setting")).isNotNull();
     }

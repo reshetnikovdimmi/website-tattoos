@@ -10,7 +10,7 @@
 @import 'components/buttons.css?v=5';
 @import 'components/cards.css';
 @import 'components/carousel.css?v=5';
-@import 'components/form.css?v=2';
+@import 'components/form.css?v=3';
 @import 'components/admin-select.css?v=1';
 @import 'components/modal.css?v=6';
 @import 'components/pagination.css?v=6';
@@ -31,7 +31,7 @@
 
 /* Pages */
 @import 'pages/error.css';
-@import 'pages/admin-common.css?v=6';
+@import 'pages/admin-common.css?v=7';
 @import 'pages/gallery.css';
 @import 'pages/blog.css';
 @import 'pages/hero.css?v=5';

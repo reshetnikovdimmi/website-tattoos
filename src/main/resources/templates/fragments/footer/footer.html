@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<!-- Footer Section Begin -->
+<div class="footer-main footer" th:fragment="footer"
+     th:with="logoSetting=${setting != null ? setting.^[section == 'logo'] : null},
+              footerSetting=${setting != null ? setting.^[section == 'footer-title'] : null}">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Бренд -->
+            <div class="footer-brand">
+                <div class="footer-brand__logo">
+                    <a href="/">
+                        <img id="logo-footer"
+                             th:src="${logoSetting != null and logoSetting.imageName != null and !logoSetting.imageName.isEmpty()
+                                      ? '/images/' + logoSetting.imageName : '/img/logo.png'}"
+                             alt="R1-TATTOO" loading="lazy">
+                    </a>
+                </div>
+                <p class="footer-brand__tagline" th:if="${footerSetting != null and footerSetting.title != null}"
+                   th:text="${footerSetting.title}">Тату-студия</p>
+                <p class="footer-brand__description" th:if="${footerSetting != null and footerSetting.description != null}"
+                   th:text="${footerSetting.description}">Индивидуальные эскизы и профессиональное выполнение татуировок.</p>
+                <div class="social-links">
+                    <a href="https://vk.com/r1tattoo" target="_blank" rel="noopener" aria-label="ВКонтакте">
+                        <i class="fa fa-vk" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://wa.me/9069917226" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Зоны тела из галереи -->
+            <div class="footer-column footer-column--zones">
+                <h5>Зоны тела</h5>
+                <div class="footer-zones" th:if="${footerStyles != null and !footerStyles.isEmpty()}">
+                    <a th:each="style : ${footerStyles}"
+                       th:href="@{/gallery(style=${style.name})}"
+                       class="footer-zone__link"
+                       th:text="${style.name}">РУКА</a>
+                </div>
+                <p class="footer-column__empty" th:if="${footerStyles == null or footerStyles.isEmpty()}">
+                    Зоны тела скоро появятся.
+                </p>
+                <a href="/gallery" class="footer-zone__all">Вся галерея <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <!-- Навигация -->
+            <div class="footer-column">
+                <h5>Навигация</h5>
+                <ul class="footer-nav">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/gallery">Галерея</a></li>
+                    <li><a href="/sketches">Эскизы</a></li>
+                    <li><a href="/about-me">Обо мне</a></li>
+                    <li><a href="/blog">Блог</a></li>
+                    <li><a href="/reviews">Отзывы</a></li>
+                    <li><a href="/contact">Контакты</a></li>
+                </ul>
+            </div>
+
+            <!-- Контакты -->
+            <div class="footer-column footer-contacts">
+                <h5>Контакты</h5>
+                <ul class="footer-info">
+                    <li id="tell-footer" th:if="${contactInfo != null and contactInfo.tell != null and !contactInfo.tell.isEmpty()}">
+                        <span class="footer-info__icon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                        <div>
+                            <span>Телефон</span>
+                            <a th:href="'tel:' + ${contactInfo.tell}" th:text="${contactInfo.tell}">+7 (XXX) XXX-XX-XX</a>
+                        </div>
+                    </li>
+                    <li id="email-footer" th:if="${contactInfo != null and contactInfo.email != null and !contactInfo.email.isEmpty()}">
+                        <span class="footer-info__icon"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                        <div>
+                            <span>Email</span>
+                            <a th:href="'mailto:' + ${contactInfo.email}" th:text="${contactInfo.email}">studio@example.com</a>
+                        </div>
+                    </li>
+                    <li id="address-footer" th:if="${contactInfo != null and contactInfo.address != null and !contactInfo.address.isEmpty()}">
+                        <span class="footer-info__icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                        <div>
+                            <span>Адрес</span>
+                            <span class="footer-info__value" th:text="${contactInfo.address}">г. Омск</span>
+                        </div>
+                    </li>
+                    <li th:if="${contactInfo != null and contactInfo.workHours != null and !contactInfo.workHours.isEmpty()}">
+                        <span class="footer-info__icon"><i class="fa fa-clock-o" aria-hidden="true"></i></span>
+                        <div>
+                            <span>Часы работы</span>
+                            <span class="footer-info__value" th:text="${contactInfo.workHours}">Пн-Вс: 09:00 - 21:00</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom__inner">
+                <p class="footer-bottom__copy">
+                    &copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span>
+                    R1-TATTOO. Все права защищены.
+                </p>
+                <nav class="footer-bottom__links" aria-label="Служебные ссылки">
+                    <a sec:authorize="!isAuthenticated()" href="/login">Войти</a>
+                    <a sec:authorize="isAuthenticated()" href="/lk">Личный кабинет</a>
+                    <a sec:authorize="hasAuthority('ADMIN')" href="/admin">Админка</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer Section End -->
+</body>
+</html>

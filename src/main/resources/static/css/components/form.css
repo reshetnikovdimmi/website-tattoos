@@ -446,3 +446,15 @@
         align-items: stretch;
     }
 }
+
+
+.form-error-text {
+    color: #ff6b6b;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+.auth-extra-link {
+    margin-top: 20px;
+}

@@ -32,7 +32,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=44)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=45)}" type="text/css">
 </head>
 
 
@@ -73,7 +73,7 @@
                     <input type="password" name="password" placeholder="Пароль" required>
                 </div>
                 <button class="site-btn" type="submit">Войти</button>
-                <div class="text-center" style="margin-top: 20px;">
+                <div class="text-center auth-extra-link">
                     <a href="/registration">Нет аккаунта? Зарегистрироваться</a>
                 </div>
             </form>
@@ -83,7 +83,7 @@
 
 <!-- Footer Section Begin -->
 <div class="footer-section">
-    <div th:replace="~{fragments::footer}"></div>
+    <div th:replace="~{fragments/footer/footer::footer}"></div>
 </div>
 <!-- Footer Section End -->
 

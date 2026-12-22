@@ -32,7 +32,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=44)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=45)}" type="text/css">
 </head>
 
 
@@ -50,19 +50,19 @@
                     <form class="map-contact-form" th:action="@{/process-registration}" method="post" th:object="${registrationForm}">
                         <div class="form-group">
                             <input type="text" th:field="*{login}" id="login" name="login" placeholder="Логин" required>
-                            <div style="color:red" th:if="${#fields.hasErrors('login')}" th:errors="*{login}" >First name error</div>
+                            <div class="form-error-text" th:if="${#fields.hasErrors('login')}" th:errors="*{login}" >First name error</div>
                         </div>
                         <div class="form-group">
                             <input type="password" id="password" name="password" placeholder="Пароль" required>
-                            <div style="color:red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</div>
+                            <div class="form-error-text" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</div>
                         </div>
                         <div class="form-group">
                             <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Подтверждение пароля" required>
-                            <div style="color:red" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm password error</div>
+                            <div class="form-error-text" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm password error</div>
                         </div>
                         <div class="form-group">
                             <input type="email" placeholder="email" name="email" th:field="*{email}"  id="email" required>
-                            <div style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</div>
+                            <div class="form-error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</div>
                         </div>
 
                         <button class="w-100 btn site-btn" type="submit">Зарегистрироваться</button>
@@ -76,7 +76,7 @@
 
 <!-- Footer Section Begin -->
 <div class="footer-section">
-    <div th:replace="~{fragments::footer}"></div>
+    <div th:replace="~{fragments/footer/footer::footer}"></div>
 </div>
 <!-- Footer Section End -->
 

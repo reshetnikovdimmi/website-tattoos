@@ -56,8 +56,8 @@ grep -R -n "th:if.*empty\|th:unless\|empty-state\|скоро появ" src/main/
 
 ## Что осталось техническим долгом
 
-- часть админских шаблонов всё ещё содержит inline `style` и `onclick` (историческое наследие);
-- `MailSettingsServiceImpl.resetToDefault()` — явное действие пользователя, но дефолты там заданы в Java;
-  при развитии лучше перенести их в SQL/конфиг;
-- новые коллекции без изображений (feature/about/classes/chooseus/video/review на главной) сейчас
+- inline `onclick` в административных и legacy-шаблонах — обработчики вызывают глобальные JS-функции;
+- динамические inline `style` для показа/скрытия элементов и стандартный noscript-пиксель Метрики;
+- `MailSettingsServiceImpl.resetToDefault()` — явное действие пользователя, дефолты заданы в Java;
+- коллекции главной страницы без изображений (`feature`, `about`, `classes`, `chooseus`, `video`, `review`)
   используют шаблонные пустые состояния, а не seed-записи.

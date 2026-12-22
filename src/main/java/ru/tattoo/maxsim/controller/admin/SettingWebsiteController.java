@@ -116,7 +116,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         SiteChrome chrome = siteChromeService.load();
         model.addAttribute("setting", chrome.settings());
         model.addAttribute("contactInfo", chrome.contactInfo());
-        return "fragments::footer";
+        return "fragments/footer/footer::footer";
     }
 
     @PostMapping("/footer/import")
@@ -132,7 +132,7 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         model.addAttribute("setting", chrome.settings());
         model.addAttribute("contactInfo", chrome.contactInfo());
 
-        return "fragments::footer";
+        return "fragments/footer/footer::footer";
     }
 
 
