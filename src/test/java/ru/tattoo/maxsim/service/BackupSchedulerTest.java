@@ -30,7 +30,7 @@ class BackupSchedulerTest {
 
     @Test
     void shouldSkipWhenDisabled() {
-        when(settingsService.getOrCreate()).thenReturn(settings(false, "token"));
+        when(settingsService.getSettings()).thenReturn(settings(false, "token"));
 
         scheduler.scheduledBackup();
 
@@ -39,7 +39,7 @@ class BackupSchedulerTest {
 
     @Test
     void shouldSkipWhenTokenMissing() {
-        when(settingsService.getOrCreate()).thenReturn(settings(true, "  "));
+        when(settingsService.getSettings()).thenReturn(settings(true, "  "));
 
         scheduler.scheduledBackup();
 
@@ -48,7 +48,7 @@ class BackupSchedulerTest {
 
     @Test
     void shouldStartWhenEnabledAndTokenPresent() {
-        when(settingsService.getOrCreate()).thenReturn(settings(true, "encrypted-token"));
+        when(settingsService.getSettings()).thenReturn(settings(true, "encrypted-token"));
         when(jobService.start()).thenReturn(true);
 
         scheduler.scheduledBackup();
@@ -58,7 +58,7 @@ class BackupSchedulerTest {
 
     @Test
     void shouldNotFailWhenPreviousRunIsStillRunning() {
-        when(settingsService.getOrCreate()).thenReturn(settings(true, "encrypted-token"));
+        when(settingsService.getSettings()).thenReturn(settings(true, "encrypted-token"));
         when(jobService.start()).thenReturn(false);
 
         assertThatCode(() -> scheduler.scheduledBackup()).doesNotThrowAnyException();
@@ -66,7 +66,7 @@ class BackupSchedulerTest {
 
     @Test
     void shouldNotPropagateSettingsErrors() {
-        when(settingsService.getOrCreate()).thenThrow(new RuntimeException("БД недоступна"));
+        when(settingsService.getSettings()).thenThrow(new RuntimeException("БД недоступна"));
 
         assertThatCode(() -> scheduler.scheduledBackup()).doesNotThrowAnyException();
         verify(jobService, never()).start();

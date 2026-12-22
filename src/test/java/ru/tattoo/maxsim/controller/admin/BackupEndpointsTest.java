@@ -34,7 +34,7 @@ class BackupEndpointsTest {
     void fragmentShouldExposeBackupSetsAndUseCorrectView() {
         BackupSettings settings = new BackupSettings();
         settings.setBackupDir("/tattoo-backups");
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
         when(settingsService.listBackups()).thenReturn(List.of(
                 item("db_2026-01-01_03-00-00.sql.gz", "file", 100),
                 item("images_2026-01-01_03-00-00.tar.gz", "file", 200)));
@@ -50,7 +50,7 @@ class BackupEndpointsTest {
     @Test
     void fragmentShouldReportBackupListErrorInsteadOfSilentlyEmpty() {
         BackupSettings settings = new BackupSettings();
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
         when(settingsService.listBackups()).thenThrow(new IllegalStateException("disk unavailable"));
 
         ExtendedModelMap model = new ExtendedModelMap();

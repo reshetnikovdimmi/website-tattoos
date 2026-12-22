@@ -54,7 +54,7 @@ public class BackupSettingsController {
      */
     @GetMapping("/fragment")
     public String getFragment(Model model) {
-        BackupSettings settings = settingsService.getOrCreate();
+        BackupSettings settings = settingsService.getSettings();
 
         model.addAttribute("backup", settings);
         model.addAttribute("backupSets", loadBackupSets(model));
@@ -66,7 +66,7 @@ public class BackupSettingsController {
     public String save(@ModelAttribute BackupSettings form, Model model) {
         settingsService.save(form);
 
-        model.addAttribute("backup", settingsService.getOrCreate());
+        model.addAttribute("backup", settingsService.getSettings());
         model.addAttribute("backupSets", loadBackupSets(model));
         model.addAttribute("backupKeep", keepBackups);
         return "fragment-admin/settings :: backup-settings-body";

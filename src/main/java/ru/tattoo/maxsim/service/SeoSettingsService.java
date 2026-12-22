@@ -19,29 +19,23 @@ import java.util.List;
 @Service
 public class SeoSettingsService {
 
-    public static final List<String> DEFAULT_PATHS = List.of(
-            "/", "/gallery", "/sketches", "/about-me", "/blog", "/reviews", "/contact"
-    );
-
-    public static final List<String> DEFAULT_DISALLOWED = List.of(
-            "/admin", "/lk", "/login", "/registration",
-            "/user-info", "/user-tattoos", "/profile-editing", "/api/"
-    );
-
     private final SettingWebsiteRepository repository;
 
     public SeoSettingsService(SettingWebsiteRepository repository) {
         this.repository = repository;
     }
 
-    @Transactional
-    public SeoSettings getOrCreate() {
-        SettingWebsite sitemap = sitemapRow();
-        SettingWebsite robots = robotsRow();
-        List<String> paths = sitemap.getDescription() == null
-                ? DEFAULT_PATHS : parsePaths(sitemap.getDescription());
-        List<String> disallowed = parseRobots(robots.getDescription());
-        return new SeoSettings(!"false".equalsIgnoreCase(sitemap.getTitle()), paths, disallowed);
+    /**
+     * Read-only projection of the sitemap/robots settings. Initial rows are created by
+     * Liquibase; if a row is missing, safe empty values are returned and no write happens on GET.
+     */
+    public SeoSettings getSettings() {
+        SettingWebsite sitemap = repository.findFirstBySection("sitemap").orElse(null);
+        SettingWebsite robots = repository.findFirstBySection("robots").orElse(null);
+        List<String> paths = sitemap == null || sitemap.getDescription() == null
+                ? List.of() : parsePaths(sitemap.getDescription());
+        List<String> disallowed = robots == null ? List.of() : parseRobots(robots.getDescription());
+        return new SeoSettings(sitemap != null && !"false".equalsIgnoreCase(sitemap.getTitle()), paths, disallowed);
     }
 
     @Transactional
@@ -51,7 +45,7 @@ public class SeoSettingsService {
         sitemap.setTitle(String.valueOf(enabled));
         sitemap.setDescription(join(normalizePaths(paths)));
         repository.save(sitemap);
-        return getOrCreate();
+        return getSettings();
     }
 
     @Transactional
@@ -60,7 +54,7 @@ public class SeoSettingsService {
         SettingWebsite robots = robotsRow();
         robots.setDescription(join(normalizePaths(disallowedPaths)));
         repository.save(robots);
-        return getOrCreate();
+        return getSettings();
     }
 
     public static String buildRobots(List<String> disallowedPaths, String baseUrl) {
@@ -78,7 +72,7 @@ public class SeoSettingsService {
             SettingWebsite row = new SettingWebsite();
             row.setSection("sitemap");
             row.setTitle("true");
-            row.setDescription(join(DEFAULT_PATHS));
+            row.setDescription("");
             return repository.save(row);
         });
     }
@@ -87,14 +81,14 @@ public class SeoSettingsService {
         return repository.findFirstBySection("robots").orElseGet(() -> {
             SettingWebsite row = new SettingWebsite();
             row.setSection("robots");
-            row.setDescription(join(DEFAULT_DISALLOWED));
+            row.setDescription("");
             return repository.save(row);
         });
     }
 
     private static List<String> parseRobots(String text) {
         if (text == null) {
-            return DEFAULT_DISALLOWED;
+            return List.of();
         }
         if (text.isBlank()) {
             return List.of();
@@ -113,7 +107,7 @@ public class SeoSettingsService {
 
     private static List<String> parsePaths(String text) {
         if (text == null) {
-            return DEFAULT_PATHS;
+            return List.of();
         }
         return normalizePaths(Arrays.asList(text.split("\\R")));
     }

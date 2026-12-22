@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-backup-settings
+      author: Dmitrii
+      changes:
+        - sqlFile:
+            path: db/changelog/changeset/seed-backup-settings.sql
+            encoding: UTF-8

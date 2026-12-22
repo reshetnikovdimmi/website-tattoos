@@ -132,8 +132,8 @@ public class BackupService {
         Path tempDir = null;
         try {
             // Шаг 1. Настройки и токен.
-            // getOrCreate() вернёт строку из таблицы backup_settings или создаст дефолтную.
-            BackupSettings settings = settingsService.getOrCreate();
+            // getSettings() вернёт строку из таблицы backup_settings или безопасный объект в памяти.
+            BackupSettings settings = settingsService.getSettings();
             String token = decryptToken(settings);
 
             // Шаг 2. Имена файлов. stamp — общий «штамп времени» для дампа и картинок,

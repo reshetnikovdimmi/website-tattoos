@@ -31,7 +31,7 @@ public class BackupScheduler {
     @Scheduled(cron = "${app.backup.cron:0 0 3 * * *}")
     public void scheduledBackup() {
         try {
-            BackupSettings settings = settingsService.getOrCreate();
+            BackupSettings settings = settingsService.getSettings();
 
             if (!Boolean.TRUE.equals(settings.getEnabled())) {
                 log.debug("Автобэкап отключён в настройках");

@@ -196,8 +196,8 @@ public class SettingWebsiteController extends CRUDController<SettingWebsite, Lon
         model.addAttribute("users", userService.findAll());
         model.addAttribute("mailSettings", mailSettingsService.getSettings());
         model.addAttribute("verifications", verificationService.getAll());
-        model.addAttribute("backup", settingsService.getOrCreate());
-        model.addAttribute("seoSettings", seoSettingsService.getOrCreate());
+        model.addAttribute("backup", settingsService.getSettings());
+        model.addAttribute("seoSettings", seoSettingsService.getSettings());
         model.addAttribute("seoPages", seoPathRegistry.allPaths());
         try {
             model.addAttribute("backupSets", BackupSet.from(settingsService.listBackups()));

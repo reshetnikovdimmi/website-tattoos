@@ -82,7 +82,7 @@ public class RestoreService {
         Path tempDir = null;
         try {
             // Шаг 1. Настройки, токен, папка на Диске.
-            BackupSettings settings = settingsService.getOrCreate();
+            BackupSettings settings = settingsService.getSettings();
             String token = decryptToken(settings);
             String diskDir = normalizeDir(settings.getBackupDir());
 

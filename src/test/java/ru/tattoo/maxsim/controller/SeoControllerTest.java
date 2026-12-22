@@ -26,7 +26,7 @@ class SeoControllerTest {
     @Test
     void robotsDisallowsSelectedPathsAndPointsToSitemap() {
         SeoSettings settings = new SeoSettings(true, List.of("/", "/gallery"), List.of("/admin", "/lk"));
-        when(service.getOrCreate()).thenReturn(settings);
+        when(service.getSettings()).thenReturn(settings);
 
         String body = controller().robots();
 
@@ -39,7 +39,7 @@ class SeoControllerTest {
     @Test
     void sitemapContainsSelectedPathsWithRegistryMetadata() {
         SeoSettings settings = new SeoSettings(true, List.of("/", "/gallery"), List.of());
-        when(service.getOrCreate()).thenReturn(settings);
+        when(service.getSettings()).thenReturn(settings);
         when(registry.publicPages()).thenReturn(List.of(
                 new SeoPath("/", "Главная", "1.0", "daily", true, false),
                 new SeoPath("/gallery", "Галерея", "0.8", "weekly", true, false)
@@ -55,7 +55,7 @@ class SeoControllerTest {
 
     @Test
     void disabledSitemapIsEmpty() {
-        when(service.getOrCreate()).thenReturn(new SeoSettings(false, List.of("/"), List.of()));
+        when(service.getSettings()).thenReturn(new SeoSettings(false, List.of("/"), List.of()));
 
         String xml = controller().sitemap();
 
@@ -65,7 +65,7 @@ class SeoControllerTest {
     @Test
     void adminUpdatesReturnIndexingFragmentsWithDiscoveredPages() {
         SeoSettings settings = new SeoSettings(true, List.of("/"), List.of("/admin"));
-        when(service.getOrCreate()).thenReturn(settings);
+        when(service.getSettings()).thenReturn(settings);
         when(registry.allPaths()).thenReturn(List.of(
                 new SeoPath("/", "Главная", "1.0", "daily", true, false),
                 new SeoPath("/admin", "Админ-панель", "0.0", "never", false, true)

@@ -18,32 +18,4 @@ public interface MailSettingsRepository extends JpaRepository<MailSettings, Long
      * Проверить, существуют ли настройки
      */
     boolean existsBy();
-
-    /**
-     * Получить настройки или создать дефолтные
-     */
-    default MailSettings getDefaultOrCreate() {
-        return findFirstByOrderByIdAsc()
-                .orElseGet(this::createDefault);
-    }
-
-    /**
-     * Создать настройки по умолчанию
-     */
-    default MailSettings createDefault() {
-        MailSettings settings = new MailSettings();
-        settings.setHost("smtp.yandex.ru");
-        settings.setPort(465);
-        settings.setUsername("");
-        settings.setPassword("");
-        settings.setFromEmail("noreply@yourdomain.com");
-        settings.setFromName("Тату-студия Maxsim");
-        settings.setRecipientEmail("admin@yourdomain.com");
-        settings.setEncryption("SSL");
-        settings.setAuth(true);
-        settings.setDebug(false);
-        settings.setSubjectTemplate("Новое сообщение с сайта");
-        settings.setAutoReply(false);
-        return save(settings);
-    }
 }

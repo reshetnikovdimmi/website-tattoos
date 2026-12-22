@@ -23,7 +23,7 @@ import java.util.List;
  *       изменения в БД откатятся целиком.</li>
  * </ul>
  *
- * <p>Методы можно разделить на три группы: настройки ({@code getOrCreate}, {@code save}),
+ * <p>Методы можно разделить на три группы: настройки ({@code getSettings}, {@code save}),
  * общение с Диском ({@code testConnection}, {@code listBackups}, {@code deleteBackup},
  * {@code getDownloadUrl}) и статус прогона ({@code markBackupSuccess/Failed}).
  */
@@ -38,15 +38,18 @@ public class BackupSettingsService {
     private final CryptoService cryptoService;
     private final YandexDiskService yandexDiskService;
 
-    @Transactional
-    public BackupSettings getOrCreate() {
+    /**
+     * Read-only settings projection. The initial row is seeded by Liquibase;
+     * if it is missing, a safe in-memory object is returned and nothing is written on GET.
+     */
+    public BackupSettings getSettings() {
         return repository.findByProvider(PROVIDER_YANDEX)
             .orElseGet(() -> {
                 BackupSettings fresh = new BackupSettings();
                 fresh.setProvider(PROVIDER_YANDEX);
                 fresh.setBackupDir("/tattoo-backups");
                 fresh.setEnabled(true);
-                return repository.save(fresh);
+                return fresh;
             });
     }
 
@@ -58,7 +61,7 @@ public class BackupSettingsService {
      */
     @Transactional
     public BackupSettings save(BackupSettings form) {
-        BackupSettings existing = getOrCreate();
+        BackupSettings existing = getSettings();
 
         existing.setBackupDir(normalizeDir(form.getBackupDir()));
         existing.setEnabled(form.getEnabled() != null && form.getEnabled());
@@ -73,7 +76,7 @@ public class BackupSettingsService {
     }
 
     public boolean testConnection() {
-        BackupSettings settings = getOrCreate();
+        BackupSettings settings = getSettings();
         if (settings.getYandexToken() == null || settings.getYandexToken().isBlank()) {
             log.warn("Тест подключения: токен не задан");
             return false;
@@ -83,7 +86,7 @@ public class BackupSettingsService {
     }
 
     public List<DiskItem> listBackups() {
-        BackupSettings settings = getOrCreate();
+        BackupSettings settings = getSettings();
         if (settings.getYandexToken() == null || settings.getYandexToken().isBlank()) {
             return List.of();
         }
@@ -92,7 +95,7 @@ public class BackupSettingsService {
     }
 
     public void deleteBackup(String fileName) {
-        BackupSettings settings = getOrCreate();
+        BackupSettings settings = getSettings();
         if (settings.getYandexToken() == null || settings.getYandexToken().isBlank()) {
             throw new IllegalStateException("Токен Яндекс.Диска не задан");
         }
@@ -102,7 +105,7 @@ public class BackupSettingsService {
     }
 
     public String getDownloadUrl(String fileName) {
-        BackupSettings settings = getOrCreate();
+        BackupSettings settings = getSettings();
         if (settings.getYandexToken() == null || settings.getYandexToken().isBlank()) {
             throw new IllegalStateException("Токен Яндекс.Диска не задан");
         }
@@ -135,7 +138,7 @@ public class BackupSettingsService {
     }
 
     private void updateStatus(String status) {
-        BackupSettings settings = getOrCreate();
+        BackupSettings settings = getSettings();
         settings.setLastBackupAt(LocalDateTime.now());
         settings.setLastBackupStatus(status);
         settings.setUpdatedAt(LocalDateTime.now());

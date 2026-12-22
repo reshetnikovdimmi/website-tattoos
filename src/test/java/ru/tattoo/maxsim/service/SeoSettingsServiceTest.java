@@ -19,16 +19,17 @@ class SeoSettingsServiceTest {
     private final SeoSettingsService service = new SeoSettingsService(repository);
 
     @Test
-    void createsDefaultSitemapAndRobotsWhenMissing() {
+    void returnsEmptySettingsWithoutWritingWhenRowsAreMissing() {
         when(repository.findFirstBySection("sitemap")).thenReturn(Optional.empty());
         when(repository.findFirstBySection("robots")).thenReturn(Optional.empty());
-        when(repository.save(any(SettingWebsite.class))).thenAnswer(i -> i.getArgument(0));
 
-        SeoSettings settings = service.getOrCreate();
+        SeoSettings settings = service.getSettings();
 
-        assertThat(settings.isSitemapEnabled()).isTrue();
-        assertThat(settings.getSitemapPaths()).contains("/", "/gallery", "/contact");
-        assertThat(settings.getRobotsDisallowed()).contains("/admin", "/lk", "/api/");
+        assertThat(settings.isSitemapEnabled()).isFalse();
+        assertThat(settings.getSitemapPaths()).isEmpty();
+        assertThat(settings.getRobotsDisallowed()).isEmpty();
+        org.mockito.Mockito.verify(repository, org.mockito.Mockito.never())
+                .save(any(SettingWebsite.class));
     }
 
     @Test
@@ -62,7 +63,7 @@ class SeoSettingsServiceTest {
         when(repository.findFirstBySection("sitemap")).thenReturn(Optional.of(sitemap));
         when(repository.findFirstBySection("robots")).thenReturn(Optional.of(robots));
 
-        SeoSettings settings = service.getOrCreate();
+        SeoSettings settings = service.getSettings();
 
         assertThat(settings.getSitemapPaths()).containsExactly("/", "/gallery");
         assertThat(settings.getRobotsDisallowed()).containsExactly("/admin", "/lk");

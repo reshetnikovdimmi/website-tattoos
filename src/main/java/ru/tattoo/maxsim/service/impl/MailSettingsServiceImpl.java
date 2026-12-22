@@ -32,12 +32,12 @@ public class MailSettingsServiceImpl implements MailSettingsService {
 
     @Override
     public synchronized MailSettings getSettings() {
-        return copyWithoutPassword(mailSettingsRepository.getDefaultOrCreate());
+        return copyWithoutPassword(mailSettingsRepository.findFirstByOrderByIdAsc().orElseGet(MailSettings::new));
     }
 
     @Override
     public synchronized MailSettings getSettingsForSending() {
-        MailSettings stored = mailSettingsRepository.getDefaultOrCreate();
+        MailSettings stored = mailSettingsRepository.findFirstByOrderByIdAsc().orElseGet(MailSettings::new);
         MailSettings result = copyWithoutPassword(stored);
         result.setPassword(decryptPassword(stored.getPassword()));
         return result;

@@ -84,7 +84,7 @@ class BackupServiceTest {
         settings.setBackupDir("/tattoo-backups");
         settings.setYandexToken("encrypted-token");
 
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
         when(cryptoService.decrypt("encrypted-token")).thenReturn("oauth-token");
         when(yandexDiskService.listFiles("oauth-token", "/tattoo-backups")).thenReturn(List.of());
 
@@ -213,7 +213,7 @@ class BackupServiceTest {
     void createBackupShouldFailWhenTokenMissing() {
         BackupSettings settings = new BackupSettings();
         settings.setBackupDir("/tattoo-backups");
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
 
         assertThatThrownBy(() -> newService().createBackup())
             .isInstanceOf(BackupException.class)
@@ -232,7 +232,7 @@ class BackupServiceTest {
         BackupSettings settings = new BackupSettings();
         settings.setBackupDir("/tattoo-backups");
         settings.setYandexToken("encrypted-token");
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
         when(cryptoService.decrypt("encrypted-token")).thenReturn("oauth-token");
 
         dataSourceProperties.setUrl("jdbc:mysql://db:3306/site");

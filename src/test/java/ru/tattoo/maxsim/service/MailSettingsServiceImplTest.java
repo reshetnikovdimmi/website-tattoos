@@ -28,7 +28,7 @@ class MailSettingsServiceImplTest {
     @Test
     void safeSettingsNeverExposeStoredPassword() {
         MailSettings stored = settings("encrypted-password");
-        when(repository.getDefaultOrCreate()).thenReturn(stored);
+        when(repository.findFirstByOrderByIdAsc()).thenReturn(java.util.Optional.of(stored));
         when(cryptoService.decrypt("encrypted-password")).thenReturn("app-password");
 
         MailSettings safe = service().getSettings();

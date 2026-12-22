@@ -38,7 +38,7 @@ public class SeoController {
     @GetMapping(value = "/sitemap.xml", produces = MediaType.APPLICATION_XML_VALUE)
     @ResponseBody
     public String sitemap() {
-        SeoSettings settings = seoSettingsService.getOrCreate();
+        SeoSettings settings = seoSettingsService.getSettings();
         Map<String, SeoPath> metadata = new LinkedHashMap<>();
         for (SeoPath page : seoPathRegistry.publicPages()) {
             metadata.put(page.path(), page);
@@ -68,7 +68,7 @@ public class SeoController {
     @GetMapping(value = "/robots.txt", produces = MediaType.TEXT_PLAIN_VALUE)
     @ResponseBody
     public String robots() {
-        SeoSettings settings = seoSettingsService.getOrCreate();
+        SeoSettings settings = seoSettingsService.getSettings();
         return SeoSettingsService.buildRobots(settings.getRobotsDisallowed(), baseUrl);
     }
 
@@ -88,7 +88,7 @@ public class SeoController {
     }
 
     private String indexingFragment(String fragment, Model model) {
-        model.addAttribute("seoSettings", seoSettingsService.getOrCreate());
+        model.addAttribute("seoSettings", seoSettingsService.getSettings());
         model.addAttribute("seoPages", seoPathRegistry.allPaths());
         return "fragment-admin/settings::" + fragment;
     }

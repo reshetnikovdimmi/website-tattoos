@@ -95,7 +95,7 @@ class AdminBackupTemplateTest {
         images.setType("file");
         images.setSize(2L * 1024 * 1024);
 
-        when(settingsService.getOrCreate()).thenReturn(settings);
+        when(settingsService.getSettings()).thenReturn(settings);
         when(settingsService.listBackups()).thenReturn(List.of(db, images));
         when(siteVerificationService.getActiveMetaTag(any())).thenReturn(Optional.empty());
 
