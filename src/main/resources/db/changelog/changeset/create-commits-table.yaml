@@ -2,6 +2,11 @@ databaseChangeLog:
   - changeSet:
       id: create-commits-table
       author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: commits
       changes:
         - createTable:
             tableName: commits
