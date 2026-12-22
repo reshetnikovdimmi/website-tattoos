@@ -51,5 +51,5 @@ src/main/resources/db/changelog/changeset/seed-about-page.yaml
 ## Изображение
 
 Если `imageName` не задан, на публичной странице используется
-`/img/about-us.jpg`. При загрузке нового изображения создаются варианты
+`/img/avatar.jpg`. При загрузке нового изображения создаются варианты
 480/960/1440 px через общий механизм `ImageVariantService`.
