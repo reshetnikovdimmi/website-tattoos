@@ -61,3 +61,5 @@ databaseChangeLog:
       file: db/changelog/changeset/seed-about-page.yaml
   - include:
       file: db/changelog/changeset/seed-default-content.yaml
+  - include:
+      file: db/changelog/changeset/seed-home-hero.yaml
