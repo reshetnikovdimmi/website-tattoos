@@ -1,18 +1,16 @@
 /* ============================================
-   FOOTER SECTION - ПОДВАЛ САЙТА (С БОЛЬШИМ ЛОГОТИПОМ)
+   FOOTER — DARK STUDIO
    ============================================ */
 
-/* ------------------------------
-   ОСНОВНОЙ КОНТЕЙНЕР
------------------------------- */
 .footer-section {
-    background: linear-gradient(135deg, #0d0d0d 0%, #151515 100%);
-    padding-top: 70px;
     position: relative;
     overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(228, 56, 28, 0.12), transparent 35%),
+        linear-gradient(135deg, #09090b 0%, #121214 55%, #0b0b0d 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* Декоративный элемент */
 .footer-section::before {
     content: '';
     position: absolute;
@@ -20,45 +18,62 @@
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary), transparent);
 }
 
-/* ------------------------------
-   ЛОГОТИП В ФУТЕРЕ - УВЕЛИЧЕННЫЙ
------------------------------- */
-.footer-logo-item {
-    margin-bottom: 30px;
+.footer-main {
+    padding: 64px 0 36px;
 }
 
-.f-logo {
-    margin-bottom: 25px;
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+    gap: 36px;
+    align-items: start;
 }
 
-.f-logo a {
+/* Бренд */
+.footer-brand__logo {
+    margin-bottom: 18px;
+}
+
+.footer-brand__logo a {
     display: inline-block;
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease;
 }
 
-.f-logo a:hover {
-    transform: scale(1.05);
+.footer-brand__logo a:hover {
+    transform: translateY(-2px);
 }
 
-/* Увеличиваем логотип в 3 раза */
-.f-logo img {
-    max-height: 180px;  /* Увеличен в 3 раза */
+.footer-brand__logo img {
+    max-height: 110px;
     width: auto;
     object-fit: contain;
+    display: block;
 }
 
-/* Социальные ссылки */
-.social-links h6 {
+.footer-brand__tagline {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-family: "Oswald", sans-serif;
     font-size: 16px;
     font-weight: 600;
-    font-family: "Oswald", sans-serif;
-    color: #ffffff;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+}
+
+.footer-brand__description {
+    margin: 0 0 20px;
+    max-width: 360px;
+    color: #8f8fa8;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
 }
 
 .social-links a {
@@ -67,153 +82,274 @@
     justify-content: center;
     width: 38px;
     height: 38px;
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
     color: #ffffff;
-    font-size: 18px;
-    transition: all 0.3s ease;
-    margin-right: 12px;
+    font-size: 17px;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .social-links a:hover {
     background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+    border-color: transparent;
     transform: translateY(-3px);
 }
 
-/* ------------------------------
-   ВИДЖЕТЫ ФУТЕРА
------------------------------- */
-.footer-widget {
-    margin-bottom: 30px;
+/* Колонки */
+.footer-column {
+    min-width: 0;
 }
 
-.footer-widget h5 {
-    font-size: 18px;
-    font-weight: 600;
-    font-family: "Oswald", sans-serif;
-    color: #ffffff;
-    text-transform: uppercase;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
+.footer-column h5 {
     position: relative;
     display: inline-block;
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-family: "Oswald", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.footer-widget h5::after {
+.footer-column h5::after {
     content: '';
     position: absolute;
-    bottom: -8px;
     left: 0;
-    width: 40px;
+    bottom: -8px;
+    width: 32px;
     height: 2px;
     background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
 }
 
-/* Текст описания */
-.footer-widget p {
-    font-size: 15px;
-    font-family: "Nunito Sans", sans-serif;
+.footer-column__empty {
+    margin: 0 0 12px;
     color: #8f8fa8;
-    line-height: 1.6;
-    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-/* Список стилей */
-.workout-program {
+/* Зоны тела */
+.footer-zones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.footer-zone__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #d0d0d8;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.footer-zone__link:hover {
+    color: #ffffff;
+    border-color: rgba(228, 56, 28, 0.55);
+    background: rgba(228, 56, 28, 0.14);
+}
+
+.footer-zone__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.footer-zone__all:hover {
+    gap: 11px;
+    color: var(--color-primary-light);
+}
+
+/* Навигация */
+.footer-nav {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.workout-program li {
-    margin-bottom: 12px;
+.footer-nav li {
+    margin-bottom: 10px;
 }
 
-.workout-program li a {
-    font-size: 15px;
-    font-family: "Nunito Sans", sans-serif;
+.footer-nav a {
+    position: relative;
     color: #8f8fa8;
+    font-size: 14px;
+    line-height: 1.5;
     text-decoration: none;
-    transition: all 0.3s ease;
-    display: inline-block;
+    transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
-.workout-program li a:hover {
-    color: var(--color-primary);
-    transform: translateX(5px);
+.footer-nav a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--color-primary);
+    transition: width 0.25s ease;
 }
 
-/* Контактная информация */
+.footer-nav a:hover {
+    color: #ffffff;
+    padding-left: 14px;
+}
+
+.footer-nav a:hover::before {
+    width: 9px;
+}
+
+/* Контакты */
 .footer-info {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .footer-info li {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    font-family: "Nunito Sans", sans-serif;
     color: #8f8fa8;
+    font-size: 13px;
     line-height: 1.5;
 }
 
-.footer-info li i {
-    font-size: 18px;
+.footer-info__icon {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(228, 56, 28, 0.25);
+    border-radius: 10px;
+    background: rgba(228, 56, 28, 0.08);
     color: var(--color-primary);
-    margin-top: 2px;
-    flex-shrink: 0;
+    font-size: 15px;
 }
 
-.footer-info li span {
-    color: #ffffff;
+.footer-info li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.footer-info li > div > span:first-child {
+    color: #6f6f82;
+    font-size: 11px;
     font-weight: 600;
-    display: block;
-    margin-bottom: 3px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
 }
 
-/* ------------------------------
-   КОПИРАЙТ
------------------------------- */
-.copyright-text {
-    background: rgba(0, 0, 0, 0.4);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 25px 0;
-    margin-top: 40px;
-}
-
-.ct-inside {
+.footer-info__value,
+.footer-info a {
+    color: #e4e4ec;
     font-size: 14px;
-    font-family: "Nunito Sans", sans-serif;
-    color: #8f8fa8;
-}
-
-.ct-inside a {
-    color: var(--color-primary);
+    font-weight: 600;
     text-decoration: none;
-    transition: color 0.3s ease;
+    word-break: break-word;
+    transition: color 0.25s ease;
 }
 
-.ct-inside a:hover {
-    color: var(--color-primary-light);
-    text-decoration: underline;
-}
-
-.ct-inside i {
+.footer-info a:hover {
     color: var(--color-primary);
 }
 
-/* ------------------------------
-   АДАПТИВНОСТЬ ДЛЯ УВЕЛИЧЕННОГО ЛОГОТИПА
------------------------------- */
+/* Нижняя полоса */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.22);
+    padding: 18px 0;
+}
 
-/* Планшеты (до 992px) */
+.footer-bottom__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
 
-/* Мобильные устройства (до 768px) */
+.footer-bottom__copy {
+    margin: 0;
+    color: #6f6f82;
+    font-size: 12px;
+    line-height: 1.5;
+}
 
-/* Маленькие мобильные (до 480px) */
+.footer-bottom__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-/* Большие экраны */
+.footer-bottom__links a {
+    color: #8f8fa8;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-bottom__links a:hover {
+    color: var(--color-primary);
+}
+
+/* Адаптивность */
+@media (max-width: 991px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575px) {
+    .footer-main {
+        padding: 48px 0 28px;
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-brand__logo img {
+        max-height: 86px;
+    }
+
+    .footer-bottom__inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

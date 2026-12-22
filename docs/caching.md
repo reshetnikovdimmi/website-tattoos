@@ -24,7 +24,7 @@ curl -I "https://${DOMAIN}/lk" | grep -i cache-control
 # Cache-Control: no-store
 
 # CSS должен быть публичным
-curl -I "https://${DOMAIN}/static/css/main.css?v=42" \
+curl -I "https://${DOMAIN}/static/css/main.css?v=44" \
   | grep -i -E 'cache-control|cf-cache-status'
 ```
 
@@ -33,7 +33,7 @@ curl -I "https://${DOMAIN}/static/css/main.css?v=42" \
 ```text
 GET /lk       → Cache-Control: no-store, cf-cache-status: DYNAMIC
 GET /         → Cache-Control: no-store, cf-cache-status: DYNAMIC
-GET /static/css/main.css?v=42 → Cache-Control: max-age=14400, cf-cache-status: HIT
+GET /static/css/main.css?v=44 → Cache-Control: max-age=14400, cf-cache-status: HIT
 ```
 
 `max-age=14400` (4 часа) задаёт правило Cloudflare для статики; приложение для production
@@ -44,11 +44,11 @@ GET /static/css/main.css?v=42 → Cache-Control: max-age=14400, cf-cache-status:
 
 ```bash
 # поднять версию в шаблонах, задеплоить и проверить новый URL
-curl -I "https://r1-tattoo.ru/static/css/main.css?v=43" \
+curl -I "https://r1-tattoo.ru/static/css/main.css?v=45" \
   | grep -i -E 'cache-control|cf-cache-status'
 ```
 
-Старый `?v=42` может оставаться в Cloudflare до 4 часов, новый `?v=43` должен прийти с `200`
+Старый `?v=44` может оставаться в Cloudflare до 4 часов, новый `?v=45` должен прийти с `200`
 и актуальным содержимым.
 
 Если Cloudflare отдаёт старый CSS:

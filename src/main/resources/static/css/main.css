@@ -22,7 +22,7 @@
 
 /* Layouts */
 @import 'layouts/header.css?v=2';
-@import 'layouts/footer.css';
+@import 'layouts/footer.css?v=2';
 @import 'layouts/cta-section.css';
 @import 'layouts/gallery-filter.css';
 @import 'layouts/breadcrumb-section.css';
