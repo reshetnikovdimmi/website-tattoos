@@ -35,8 +35,11 @@
             return;
         }
         if (name === 'triggerClick') {
-            event.preventDefault();
             var target = document.getElementById(el.dataset.arg);
+            // Клик по самому input (в том числе программный) не должен
+            // повторно всплывать на обёртку и запускать target.click() заново.
+            if (event.target === target) return;
+            event.preventDefault();
             if (target) target.click();
             return;
         }
