@@ -75,7 +75,7 @@
                                                         <!-- Левая колонка - загрузка изображения -->
                                                         <div class="admin-upload-col">
                                                             <div class="admin-upload-area" id="upload-area-hero"
-                                                                 onclick="document.getElementById('file-carousel').click()">
+                                                                 data-action="triggerClick" data-arg="file-carousel">
                                                                 <img class="preview-image" id="hero-section"
                                                                      src="/img/avatar.jpg" alt="Preview">
                                                                 <div class="upload-overlay">
@@ -236,7 +236,7 @@
 
                                                         <div class="admin-upload-col">
                                                             <div class="admin-upload-area"
-                                                                 onclick="document.getElementById('feature-file').click()">
+                                                                 data-action="triggerClick" data-arg="feature-file">
                                                                 <img class="preview-image" id="feature-preview"
                                                                      src="/img/avatar.jpg" alt="Preview">
                                                                 <div class="upload-overlay">
@@ -321,7 +321,7 @@
                                                                             data-fragment-name="feature-import"
                                                                             data-container-selector=".feature-import"
                                                                             data-deletion-url="/admin/feature/delete-section"
-                                                                            onclick="deleteImage(this)"
+                                                                            data-action="deleteImage" data-pass-this="true"
                                                                             data-method="POST"
                                                                             title="Удалить">
                                                                         <i class="fa fa-trash"></i>
@@ -378,7 +378,7 @@
                                                         <!-- Левая колонка - изображение -->
                                                         <div class="admin-upload-col">
                                                             <div class="admin-upload-area"
-                                                                 onclick="document.getElementById('about-file').click()">
+                                                                 data-action="triggerClick" data-arg="about-file">
                                                                 <img class="preview-image" id="about-preview"
                                                                      src="/img/avatar.jpg" alt="Preview">
                                                                 <div class="upload-overlay">
@@ -474,7 +474,7 @@
                                                                             data-container-selector=".about-import"
                                                                             data-deletion-url="/admin/about/delete-section"
                                                                             data-method="POST"
-                                                                            onclick="deleteImage(this)"
+                                                                            data-action="deleteImage" data-pass-this="true"
                                                                             title="Удалить">
                                                                         <i class="fa fa-trash"></i>
                                                                     </button>
@@ -565,7 +565,7 @@
                                                                                 data-fragment-name="classes"
                                                                                 data-container-selector=".classes-import"
                                                                                 data-deletion-url="/admin/classes/delete-section"
-                                                                                onclick="deleteImage(this)"
+                                                                                data-action="deleteImage" data-pass-this="true"
                                                                                 data-method="POST"
                                                                                 title="Удалить категорию">
                                                                             <i class="fa fa-trash"></i> Удалить
@@ -629,7 +629,7 @@
                                                         <!-- Левая колонка - загрузка изображения -->
                                                         <div class="admin-upload-col">
                                                             <div class="admin-upload-area"
-                                                                 onclick="document.getElementById('classes-file').click()">
+                                                                 data-action="triggerClick" data-arg="classes-file">
                                                                 <img class="preview-image" id="classes-preview"
                                                                      src="/img/avatar.jpg" alt="Preview">
                                                                 <div class="upload-overlay">
@@ -714,7 +714,7 @@
                                                                         data-fragment-name="classes"
                                                                         data-container-selector=".classes-import"
                                                                         data-deletion-url="/admin/classes/delete-section"
-                                                                        onclick="deleteImage(this)"
+                                                                        data-action="deleteImage" data-pass-this="true"
                                                                         data-method="POST"
                                                                         title="Удалить">
                                                                     <i class="fa fa-trash"></i>
@@ -950,7 +950,7 @@
                                                                             data-fragment-name="chooseus"
                                                                             data-container-selector=".chooseus"
                                                                             data-deletion-url="/admin/chooseus/delete-section"
-                                                                            onclick="deleteImage(this)"
+                                                                            data-action="deleteImage" data-pass-this="true"
                                                                             data-method="POST"
                                                                             title="Удалить">
                                                                         <i class="fa fa-trash"></i> Удалить
@@ -1015,7 +1015,7 @@
                                                         <!-- Левая колонка - загрузка иконки -->
                                                         <div class="admin-upload-col">
                                                             <div class="admin-upload-area"
-                                                                 onclick="document.getElementById('chooseus-file').click()">
+                                                                 data-action="triggerClick" data-arg="chooseus-file">
                                                                 <img class="preview-image" id="chooseus-preview"
                                                                      src="/img/avatar.jpg" alt="Preview">
                                                                 <div class="upload-overlay">
@@ -1096,7 +1096,7 @@
                                                                         data-container-selector=".chooseus"
                                                                         data-deletion-url="/admin/chooseus/delete-section"
                                                                         data-method="POST"
-                                                                        onclick="deleteImage(this)"
+                                                                        data-action="deleteImage" data-pass-this="true"
                                                                         title="Удалить">
                                                                     <i class="fa fa-trash"></i>
                                                                 </button>

@@ -27,7 +27,7 @@
 @import 'layouts/gallery-filter.css';
 @import 'layouts/breadcrumb-section.css';
 @import 'layouts/reviews-container.css';
-@import 'pages/review-form.css?v=2';
+@import 'pages/review-form.css?v=3';
 
 /* Pages */
 @import 'pages/error.css';

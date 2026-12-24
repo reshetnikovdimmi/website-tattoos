@@ -53,7 +53,7 @@
                                                 <div class="admin-form-grid">
                                                     <div class="admin-upload-col">
                                                         <div class="admin-upload-area"
-                                                             onclick="document.getElementById('about-page-file').click()">
+                                                             data-action="triggerClick" data-arg="about-page-file">
                                                             <img class="preview-image" id="about-page-preview"
                                                                  th:src="${aboutPage != null and aboutPage.imageName != null and !aboutPage.imageName.isEmpty()
                                                                           ? '/images/' + aboutPage.imageName : '/img/avatar.jpg'}"

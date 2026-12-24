@@ -37,7 +37,7 @@
                             <div class="tattoo-actions">
                                 <button class="tattoo-btn delete-btn"
                                         th:if="${current.id}"
-                                        th:onclick="'deleteTattoo(' + ${current.id} + ')'"
+                                        th:attr="data-action='deleteTattoo',data-arg=${current.id}"
                                         title="Удалить">
                                     <i class="fa fa-trash"></i>
                                 </button>
@@ -89,7 +89,7 @@
 
                         <div class="upload-controls">
                             <button type="button" class="upload-file-btn"
-                                    onclick="document.getElementById('adminFileInput').click()">
+                                    data-action="triggerClick" data-arg="adminFileInput">
                                 <i class="fa fa-folder-open"></i>
                                 Выбрать файл
                             </button>
@@ -122,7 +122,7 @@
 
                     <!-- Кнопки формы -->
                     <div class="form-actions">
-                        <button type="reset" class="btn btn-secondary" onclick="resetPreview()">
+                        <button type="reset" class="btn btn-secondary" data-action="resetPreview">
                             <i class="fa fa-undo"></i>
                             Очистить
                         </button>
@@ -274,7 +274,7 @@
 
                         <div class="upload-controls vertical">
                             <button type="button" class="upload-file-btn"
-                                    onclick="document.getElementById('file-avatar').click()">
+                                    data-action="triggerClick" data-arg="file-avatar">
                                 <i class="fa fa-folder-open"></i>
                                 Выбрать новое фото
                             </button>
@@ -358,7 +358,7 @@
                         <!-- Кнопка удаления -->
                         <button class="review-delete-btn"
                                 th:if="${review.id}"
-                                th:onclick="'deleteReview(' + ${review.id} + ')'"
+                                th:attr="data-action='deleteReview',data-arg=${review.id}"
                                 title="Удалить отзыв">
                             <i class="fa fa-trash"></i>
                         </button>
@@ -415,13 +415,13 @@
 
                         <div class="upload-controls">
                             <button type="button" class="upload-file-btn small"
-                                    onclick="showModals()">
+                                    data-action="showModals">
                                 <i class="fa fa-folder-open"></i>
                                 Выбрать из галереи
                             </button>
                             <span class="file-hint or-divider">или</span>
                             <button type="button" class="upload-file-btn small"
-                                    onclick="document.getElementById('review-image-file').click()">
+                                    data-action="triggerClick" data-arg="review-image-file">
                                 <i class="fa fa-cloud-upload"></i>
                                 Загрузить новое
                             </button>
@@ -474,7 +474,7 @@
 
                     <!-- Кнопки -->
                     <div class="form-actions">
-                        <button type="reset" class="btn btn-secondary" onclick="resetReviewForm()">
+                        <button type="reset" class="btn btn-secondary" data-action="resetReviewForm">
                             <i class="fa fa-undo"></i>
                             Очистить
                         </button>

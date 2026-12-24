@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-home-collections
+      author: Dmitrii
+      changes:
+        - sqlFile:
+            path: db/changelog/changeset/seed-home-collections.sql
+            encoding: UTF-8

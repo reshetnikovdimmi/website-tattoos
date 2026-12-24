@@ -154,7 +154,7 @@
                                                                 <span th:text="${current.date}">Дата регистрации</span>
                                                             </div>
                                                             <button th:id="${current.id}"
-                                                                    onclick="deleteImage(this)"
+                                                                    data-action="deleteImage" data-pass-this="true"
                                                                     data-deletion-url="/admin/setting/delete-user"
                                                                     data-method="POST"
                                                                     data-fragment-name="user"
@@ -314,7 +314,7 @@
                                         <i class="fa fa-image"></i>
                                         <h4>Нет настроек Breadcrumb</h4>
                                         <p>Загрузите изображение для хлебных крошек</p>
-                                        <button class="btn-primary" onclick="createBreadcrumbSetting()">
+                                        <button class="btn-primary" data-action="createBreadcrumbSetting">
                                             Создать настройку
                                         </button>
                                     </div>
@@ -912,7 +912,7 @@
 
                                                     <div class="custom-number-input">
                                                         <button type="button" class="number-btn number-btn-minus"
-                                                                onclick="changePort(-1)">
+                                                                data-action="changePort" data-arg="-1">
                                                             <i class="fa fa-minus"></i>
                                                         </button>
 
@@ -926,7 +926,7 @@
                                                                readonly>
                                                         <span th:if="${#fields.hasErrors('port')}" th:errors="*{port}">Ошибка порта</span>
                                                         <button type="button" class="number-btn number-btn-plus"
-                                                                onclick="changePort(1)">
+                                                                data-action="changePort" data-arg="1">
                                                             <i class="fa fa-plus"></i>
                                                         </button>
                                                     </div>
@@ -963,7 +963,7 @@
                                                                placeholder="••••••••">
                                                         <button type="button"
                                                                 class="btn btn-outline-secondary toggle-password"
-                                                                onclick="togglePasswordVisibility('mail-password')">
+                                                                data-action="togglePasswordVisibility" data-arg="mail-password">
                                                             <i class="fa fa-eye"></i>
                                                         </button>
                                                     </div>
@@ -1044,7 +1044,7 @@
                                                                    class="form-check-input"
                                                                    id="mail-ssl"
                                                                    th:field="*{encryption}"
-                                                                   th:onclick="initMailSettings()"
+                                                                   data-action="initMailSettings"
                                                                    value="SSL"
                                                                    checked>
                                                             <label class="form-check-label" for="mail-ssl">
@@ -1057,7 +1057,7 @@
                                                                    class="form-check-input"
                                                                    id="mail-tls"
                                                                    th:field="*{encryption}"
-                                                                   th:onclick="initMailSettings()"
+                                                                   data-action="initMailSettings"
                                                                    value="TLS">
                                                             <label class="form-check-label" for="mail-tls">
                                                                 <span class="radio-indicator"></span>
@@ -1099,7 +1099,7 @@
                                                                class="form-check-input"
                                                                id="mail-debug"
                                                                th:field="*{debug}"
-                                                               onclick="toggleDebugPanel()">
+                                                               data-action="toggleDebugPanel">
                                                         <label class="form-check-label" for="mail-debug">
                                                             <span class="checkbox-indicator">
                                                                 <i class="fa fa-check"></i>
@@ -1185,14 +1185,14 @@
                                             <div class="col-md-6">
                                                 <button type="button"
                                                         class="btn btn-info btn-block mt-3"
-                                                        onclick="testSmtpConnection()">
+                                                        data-action="testSmtpConnection">
                                                     <i class="fa fa-plug"></i> Проверить
                                                 </button>
                                             </div>
                                             <div class="col-md-6">
                                                 <button type="button"
                                                         class="btn btn-warning btn-block mt-3"
-                                                        onclick="sendTestEmail()">
+                                                        data-action="sendTestEmail">
                                                     <i class="fa fa-paper-plane"></i> Отправить тест
                                                 </button>
                                             </div>
@@ -1214,11 +1214,11 @@
 
                                             <div class="smtp-log-toolbar" th:if="${connectionResult != null}">
                                                 <button type="button" class="btn btn-xs btn-outline-light"
-                                                        onclick="copyLogs()">
+                                                        data-action="copyLogs">
                                                     <i class="fa fa-copy"></i> Копировать
                                                 </button>
                                                 <button type="button" class="btn btn-xs btn-outline-light"
-                                                        onclick="clearLogs()">
+                                                        data-action="clearLogs">
                                                     <i class="fa fa-trash"></i> Очистить
                                                 </button>
                                             </div>
@@ -1242,7 +1242,7 @@
                                             <i class="fa fa-save"></i> Сохранить настройки
                                         </button>
 
-                                        <button type="button" class="btn btn-outline-danger" onclick="resetToDefault()">
+                                        <button type="button" class="btn btn-outline-danger" data-action="resetToDefault">
                                             <i class="fa fa-trash"></i> Сбросить по умолчанию
                                         </button>
                                     </div>
@@ -1345,7 +1345,7 @@
 
                                                     <div class="verification-actions">
                                                         <button type="button" class="action-btn toggle-btn"
-                                                                th:onclick="'toggleVerification(this, ' + ${v.id} + ')'"
+                                                                th:attr="data-action='toggleVerification',data-this-first='true',data-arg=${v.id}"
                                                                 th:title="${v.active} ? 'Отключить' : 'Включить'">
                                                             <i th:if="${v.active}" class="fa fa-pause"></i>
                                                             <i th:unless="${v.active}" class="fa fa-play"></i>
@@ -1355,7 +1355,7 @@
                                                                 data-container-selector=".verification-section"
                                                                 data-deletion-url="/admin/verification/delete"
                                                                 th:id="${v.id}"
-                                                                onclick="deleteImage(this)"
+                                                                data-action="deleteImage" data-pass-this="true"
                                                                 data-method="POST"
                                                                 title="Удалить">
                                                             <i class="fa fa-trash"></i>
@@ -1600,7 +1600,7 @@
                                         <div class="backup-actions">
                                             <button type="button"
                                                     class="admin-btn"
-                                                    onclick="testBackupConnection()">
+                                                    data-action="testBackupConnection">
                                                 <i class="fa fa-plug"></i> Проверить подключение
                                             </button>
                                             <button type="button"
@@ -1629,7 +1629,7 @@
                                             <button type="button"
                                                     class="admin-btn"
                                                     id="backup-create-btn"
-                                                    onclick="createBackup()">
+                                                    data-action="createBackup">
                                                 <i class="fa fa-cloud-upload"></i> Создать бэкап
                                             </button>
                                             <small class="form-hint">
@@ -1695,7 +1695,7 @@
                                                         <button class="backup-restore-btn" type="button"
                                                                 th:if="${set.db != null}"
                                                                 th:data-restore-stamp="${set.stamp}"
-                                                                onclick="restoreBackup(this.dataset.restoreStamp)"
+                                                                data-action="restoreBackup" data-arg-dataset="restoreStamp"
                                                                 title="Восстановить БД и картинки из этой копии">
                                                             <i class="fa fa-undo"></i> Восстановить
                                                         </button>
@@ -1717,12 +1717,12 @@
                                                         <span class="backup-part-actions">
                                                             <button class="action-btn" type="button"
                                                                     th:attr="data-file=${set.db.name}"
-                                                                    onclick="downloadBackup(this.dataset.file)"
+                                                                    data-action="downloadBackup" data-arg-dataset="file"
                                                                     title="Скачать"><i
                                                                     class="fa fa-download"></i></button>
                                                             <button class="action-btn delete-btn" type="button"
                                                                     th:attr="data-file=${set.db.name}"
-                                                                    onclick="deleteBackup(this.dataset.file)"
+                                                                    data-action="deleteBackup" data-arg-dataset="file"
                                                                     title="Удалить"><i class="fa fa-trash"></i></button>
                                                         </span>
                                                     </div>
@@ -1750,12 +1750,12 @@
                                                         <span class="backup-part-actions">
                                                             <button class="action-btn" type="button"
                                                                     th:attr="data-file=${set.images.name}"
-                                                                    onclick="downloadBackup(this.dataset.file)"
+                                                                    data-action="downloadBackup" data-arg-dataset="file"
                                                                     title="Скачать"><i
                                                                     class="fa fa-download"></i></button>
                                                             <button class="action-btn delete-btn" type="button"
                                                                     th:attr="data-file=${set.images.name}"
-                                                                    onclick="deleteBackup(this.dataset.file)"
+                                                                    data-action="deleteBackup" data-arg-dataset="file"
                                                                     title="Удалить"><i class="fa fa-trash"></i></button>
                                                         </span>
                                                     </div>

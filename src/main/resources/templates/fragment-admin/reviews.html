@@ -64,7 +64,7 @@
                                                 <!-- Левая колонка - изображение -->
                                                 <div class="admin-upload-col">
                                                     <div class="admin-upload-area"
-                                                         onclick="document.getElementById('file-preview').click()">
+                                                         data-action="triggerClick" data-arg="file-preview">
                                                         <img id="reviews-all-image"
                                                              th:src="*{imageName != null ? '/images/' + imageName : '/img/avatar.jpg'}"
                                                              alt="Reviews All"
@@ -161,7 +161,7 @@
                                                         </div>
                                                         <button sec:authorize="hasAuthority('ADMIN')"
                                                                 th:id="${current.id}"
-                                                                onclick="deleteImage(this)"
+                                                                data-action="deleteImage" data-pass-this="true"
                                                                 data-fragment-name="blogreviews"
                                                                 data-container-selector=".blogreviews"
                                                                 data-deletion-url="/admin/reviews/delete-section"

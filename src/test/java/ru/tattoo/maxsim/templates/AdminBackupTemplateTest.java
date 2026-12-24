@@ -112,11 +112,13 @@ class AdminBackupTemplateTest {
                 containsString("data-file=\"db_2026-01-01_03-00-00.sql.gz\"")))
             .andExpect(content().string(
                 containsString("data-file=\"images_2026-01-01_03-00-00.tar.gz\"")))
-            .andExpect(content().string(containsString("downloadBackup(this.dataset.file)")))
-            .andExpect(content().string(containsString("deleteBackup(this.dataset.file)")))
+            .andExpect(content().string(containsString("data-action=\"downloadBackup\"")))
+            .andExpect(content().string(containsString("data-arg-dataset=\"file\"")))
+            .andExpect(content().string(containsString("data-action=\"deleteBackup\"")))
             .andExpect(content().string(containsString("id=\"backup-create-btn\"")))
             .andExpect(content().string(containsString("id=\"backupTokenHelpModal\"")))
             .andExpect(content().string(containsString("data-target=\"#backupTokenHelpModal\"")))
-            .andExpect(content().string(containsString("testBackupConnection()")));
+            .andExpect(content().string(containsString("data-action=\"testBackupConnection\"")))
+            .andExpect(content().string(containsString("data-action=\"createBackup\"")));
     }
 }

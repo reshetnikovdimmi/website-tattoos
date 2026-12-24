@@ -60,11 +60,11 @@
 
                                 <!-- Табы сервисов -->
                                 <div class="service-tabs">
-                                    <button type="button" class="service-tab-btn active" data-tab="yandex" onclick="switchServiceTab('yandex')">Яндекс</button>
-                                    <button type="button" class="service-tab-btn" data-tab="gmail" onclick="switchServiceTab('gmail')">Gmail</button>
-                                    <button type="button" class="service-tab-btn" data-tab="mailru" onclick="switchServiceTab('mailru')">Mail.ru</button>
-                                    <button type="button" class="service-tab-btn" data-tab="beget" onclick="switchServiceTab('beget')">Beget</button>
-                                    <button type="button" class="service-tab-btn" data-tab="timeweb" onclick="switchServiceTab('timeweb')">Timeweb</button>
+                                    <button type="button" class="service-tab-btn active" data-tab="yandex" data-action="switchServiceTab" data-arg="yandex">Яндекс</button>
+                                    <button type="button" class="service-tab-btn" data-tab="gmail" data-action="switchServiceTab" data-arg="gmail">Gmail</button>
+                                    <button type="button" class="service-tab-btn" data-tab="mailru" data-action="switchServiceTab" data-arg="mailru">Mail.ru</button>
+                                    <button type="button" class="service-tab-btn" data-tab="beget" data-action="switchServiceTab" data-arg="beget">Beget</button>
+                                    <button type="button" class="service-tab-btn" data-tab="timeweb" data-action="switchServiceTab" data-arg="timeweb">Timeweb</button>
                                 </div>
 
                                 <!-- Яндекс -->
@@ -172,7 +172,7 @@
                                         <span class="service-name">Яндекс / 360</span>
                                         <span>
                                             <code>smtp.yandex.ru</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.yandex.ru', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.yandex.ru" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -181,7 +181,7 @@
                                         <span class="service-name">Gmail</span>
                                         <span>
                                             <code>smtp.gmail.com</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.gmail.com', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.gmail.com" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -190,7 +190,7 @@
                                         <span class="service-name">Mail.ru</span>
                                         <span>
                                             <code>smtp.mail.ru</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.mail.ru', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.mail.ru" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -199,7 +199,7 @@
                                         <span class="service-name">Beget</span>
                                         <span>
                                             <code>smtp.beget.com</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.beget.com', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.beget.com" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -208,7 +208,7 @@
                                         <span class="service-name">Timeweb</span>
                                         <span>
                                             <code>smtp.timeweb.ru</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.timeweb.ru', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.timeweb.ru" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -217,7 +217,7 @@
                                         <span class="service-name">Рамблер</span>
                                         <span>
                                             <code>smtp.rambler.ru</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.rambler.ru', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.rambler.ru" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>465</span>
                                         <span>587</span>
@@ -226,7 +226,7 @@
                                         <span class="service-name">Outlook / Office365</span>
                                         <span>
                                             <code>smtp.office365.com</code>
-                                            <button type="button" class="copy-btn-inline" onclick="copyToClipboard('smtp.office365.com', this)"><i class="fa fa-copy"></i></button>
+                                            <button type="button" class="copy-btn-inline" data-action="copyToClipboard" data-arg="smtp.office365.com" data-pass-this="true"><i class="fa fa-copy"></i></button>
                                         </span>
                                         <span>—</span>
                                         <span>587</span>

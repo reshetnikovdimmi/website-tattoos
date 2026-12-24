@@ -37,7 +37,7 @@
                             <!-- Колонка с загрузкой изображения -->
                             <div class="admin-upload-col">
                                 <div class="admin-upload-area"
-                                     onclick="document.getElementById('file-sketches').click()">
+                                     data-action="triggerClick" data-arg="file-sketches">
                                     <img class="preview-image" id="sketches-section"
                                          th:src="@{/img/avatar.jpg}" alt="Preview">
                                     <div class="upload-overlay">

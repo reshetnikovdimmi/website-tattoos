@@ -38,6 +38,7 @@
 | MailSettings | `create-mail-settings-table.yaml` | `findFirstByOrderByIdAsc()` | дефолтный объект без записи |
 | BackupSettings | `seed-backup-settings.sql` | `BackupSettingsService.getSettings()` | in-memory дефолт без записи |
 | Blog / Price / Contact | `seed-default-content.sql` | обычное чтение | пустые состояния/заглушки |
+| Feature / About / Classes / Chooseus / Videos / Review | `seed-home-collections.sql` | `HomeService.findAll()` | пустые состояния в шаблонах |
 | Gallery / Sketches | нет, пользовательский контент | `PageResult` | `media-grid__empty` |
 | Reviews | нет, пользовательский контент | `ReviewService` | `empty-reviews` |
 
@@ -56,8 +57,6 @@ grep -R -n "th:if.*empty\|th:unless\|empty-state\|скоро появ" src/main/
 
 ## Что осталось техническим долгом
 
-- inline `onclick` в административных и legacy-шаблонах — обработчики вызывают глобальные JS-функции;
-- динамические inline `style` для показа/скрытия элементов и стандартный noscript-пиксель Метрики;
-- `MailSettingsServiceImpl.resetToDefault()` — явное действие пользователя, дефолты заданы в Java;
-- коллекции главной страницы без изображений (`feature`, `about`, `classes`, `chooseus`, `video`, `review`)
-  используют шаблонные пустые состояния, а не seed-записи.
+- динамические inline `style` в панели почты и верификации админки (JS переключает `style.display`);
+- `MailSettingsServiceImpl.resetToDefault()` берёт значения из `application.properties`
+  (`app.mail.defaults.*`), но сам сброс остаётся явным действием администратора.

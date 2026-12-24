@@ -110,32 +110,32 @@
         <!-- Nav tabs -->
         <ul class="nav nav-pills-dark nav-justified nav-tabs" role="tablist">
             <li class="nav-item ">
-                <a class="nav-link active" data-toggle="tab" onclick="updateAdminFragment(this.href)"
+                <a class="nav-link active" data-toggle="tab" data-action="admin-fragment"
                    href="/admin/home"><p>Главная</p></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/gallery"><p>
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/gallery"><p>
                     Галерея</p></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/sketches">
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/sketches">
                     <p>Эскизы</p></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/blog"><p>
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/blog"><p>
                     Блог</p></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/reviews"><p>
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/reviews"><p>
                     Отзывы</p></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/about-me"><p>
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/about-me"><p>
                     Обо мне</p></a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link" onclick="updateAdminFragment(this.href)" data-toggle="tab" href="/admin/setting"><p>
+                <a class="nav-link" data-action="admin-fragment" data-toggle="tab" href="/admin/setting"><p>
                     Настройки</p></a>
             </li>
         </ul>
@@ -176,6 +176,7 @@
 <script th:src="@{/static/js/modules/carousel.js}"></script>
 
 <!-- Основной файл -->
+<script type="text/javascript" th:src="@{/static/js/modules/actions.js(v=1)}"></script>
 <script type="text/javascript" th:src="@{/static/js/main.js(v=2)}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mixitup/3.3.2/mixitup.min.js"></script>
 </body>

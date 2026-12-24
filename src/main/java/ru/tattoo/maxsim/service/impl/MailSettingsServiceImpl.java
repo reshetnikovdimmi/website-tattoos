@@ -5,6 +5,7 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -29,6 +30,27 @@ public class MailSettingsServiceImpl implements MailSettingsService {
 
     private final MailSettingsRepository mailSettingsRepository;
     private final CryptoService cryptoService;
+
+    @Value("${app.mail.defaults.host}")
+    private String defaultHost;
+    @Value("${app.mail.defaults.port}")
+    private Integer defaultPort;
+    @Value("${app.mail.defaults.from-email}")
+    private String defaultFromEmail;
+    @Value("${app.mail.defaults.from-name}")
+    private String defaultFromName;
+    @Value("${app.mail.defaults.recipient-email}")
+    private String defaultRecipientEmail;
+    @Value("${app.mail.defaults.encryption}")
+    private String defaultEncryption;
+    @Value("${app.mail.defaults.auth}")
+    private Boolean defaultAuth;
+    @Value("${app.mail.defaults.debug}")
+    private Boolean defaultDebug;
+    @Value("${app.mail.defaults.subject-template}")
+    private String defaultSubjectTemplate;
+    @Value("${app.mail.defaults.auto-reply}")
+    private Boolean defaultAutoReply;
 
     @Override
     public synchronized MailSettings getSettings() {
@@ -93,18 +115,18 @@ public class MailSettingsServiceImpl implements MailSettingsService {
         try {
             mailSettingsRepository.deleteAll();
             MailSettings def = new MailSettings();
-            def.setHost("smtp.yandex.ru");
-            def.setPort(465);
+            def.setHost(defaultHost);
+            def.setPort(defaultPort);
             def.setUsername("");
             def.setPassword("");
-            def.setFromEmail("noreply@yourdomain.com");
-            def.setFromName("Тату-студия Maxsim");
-            def.setRecipientEmail("admin@yourdomain.com");
-            def.setEncryption("SSL");
-            def.setAuth(true);
-            def.setDebug(false);
-            def.setSubjectTemplate("Новое сообщение с сайта");
-            def.setAutoReply(false);
+            def.setFromEmail(defaultFromEmail);
+            def.setFromName(defaultFromName);
+            def.setRecipientEmail(defaultRecipientEmail);
+            def.setEncryption(defaultEncryption);
+            def.setAuth(defaultAuth);
+            def.setDebug(defaultDebug);
+            def.setSubjectTemplate(defaultSubjectTemplate);
+            def.setAutoReply(defaultAutoReply);
             return mailSettingsRepository.save(def);
         } catch (Exception e) {
             throw new MailSettingsSaveException("Не удалось сбросить настройки", e);
