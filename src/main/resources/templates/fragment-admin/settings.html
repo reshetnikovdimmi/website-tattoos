@@ -1201,7 +1201,7 @@
                                         <!-- 🔑 Панель логов показывается только если debug=true -->
                                         <div id="smtp-log-panel"
                                              class="smtp-log-panel mt-3"
-                                             th:style="${mailSettings.debug != null and mailSettings.debug} ? 'display: block;' : 'display: none;'">
+                                             th:classappend="${mailSettings.debug != null and mailSettings.debug} ? '' : 'is-hidden'">
 
                                             <div class="smtp-log-header">
                                                 <span><i class="fa fa-terminal"></i> Логи SMTP</span>
@@ -1231,8 +1231,8 @@
                                         <!-- Скрытый блок для JS тоже только при debug=true -->
                                         <div th:if="${mailSettings.debug and connectionResult != null}"
                                              id="smtp-test-result"
-                                             th:attr="data-success=${connectionResult.success}, data-error=${connectionResult.errorMessage}"
-                                             style="display:none;">
+                                             class="is-hidden"
+                                             th:attr="data-success=${connectionResult.success}, data-error=${connectionResult.errorMessage}">
                                         </div>
                                     </div>
 
@@ -1254,8 +1254,7 @@
                                 <div class="mt-4">
                                     <button class="btn btn-outline-info"
                                             data-toggle="modal"
-                                            data-target="#mailSettingsModal"
-                                            style="cursor: pointer;">
+                                            data-target="#mailSettingsModal">
                                         <i class="fa fa-question-circle"></i>
                                         Как настроить почту?
                                         <span class="tab-badge">Инструкция</span>
@@ -1300,10 +1299,8 @@
                                                      th:classappend="${v.active} ? 'active' : 'inactive'">
 
                                                     <div class="verification-icon">
-                                                        <i th:if="${v.engine.name() == 'YANDEX'}" class="fab fa-yandex"
-                                                           style="color:#ffcc00;"></i>
-                                                        <i th:if="${v.engine.name() == 'GOOGLE'}" class="fab fa-google"
-                                                           style="color:#ea4335;"></i>
+                                                        <i th:if="${v.engine.name() == 'YANDEX'}" class="fab fa-yandex verification-engine-icon--yandex"></i>
+                                                        <i th:if="${v.engine.name() == 'GOOGLE'}" class="fab fa-google verification-engine-icon--google"></i>
                                                     </div>
 
                                                     <div class="verification-info">
@@ -1474,8 +1471,7 @@
                                                 </div>
 
                                                 <!-- Инструкция для DNS -->
-                                                <div id="dns-instruction" class="alert alert-info"
-                                                     style="display: none;">
+                                                <div id="dns-instruction" class="alert alert-info is-hidden">
                                                     <i class="fa fa-info-circle"></i>
                                                     <strong>DNS-верификация:</strong> скопируйте TXT-запись из
                                                     Google/Yandex и добавьте её в настройки DNS вашего домена у
@@ -1484,11 +1480,10 @@
                                                 </div>
 
                                                 <!-- Инструкция для HTML-файла -->
-                                                <div id="html-instruction" class="alert alert-info"
-                                                     style="display: none;">
+                                                <div id="html-instruction" class="alert alert-info is-hidden">
                                                     <i class="fa fa-lightbulb-o"></i>
                                                     <strong>Не скачивайте файл с Яндекса!</strong>
-                                                    <ol style="margin: 8px 0 0 18px; padding: 0;">
+                                                    <ol class="verification-inline-list">
                                                         <li>В Яндекс.Вебмастере выберите способ «HTML-файл»</li>
                                                         <li>Скопируйте только <strong>код</strong> из поля
                                                             <code>Verification: <strong>5d847838cda4738f</strong></code>
@@ -1501,7 +1496,7 @@
                                                         <li>Вернитесь в Яндекс и нажмите «Подтвердить» — всё сработает
                                                         </li>
                                                     </ol>
-                                                    <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
+                                                    <hr class="verification-inline-divider">
                                                     <small>
                                                         <i class="fa fa-info-circle"></i>
                                                         Файл генерируется автоматически, скачивать и загружать ничего не
@@ -1510,8 +1505,7 @@
                                                 </div>
 
                                                 <!-- Инструкция для мета-тега -->
-                                                <div id="meta-instruction" class="alert alert-success"
-                                                     style="display: none;">
+                                                <div id="meta-instruction" class="alert alert-success is-hidden">
                                                     <i class="fa fa-check-circle"></i>
                                                     <strong>Мета-тег:</strong> после сохранения тег автоматически
                                                     появится в

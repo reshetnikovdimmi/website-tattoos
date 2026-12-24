@@ -57,6 +57,6 @@ grep -R -n "th:if.*empty\|th:unless\|empty-state\|скоро появ" src/main/
 
 ## Что осталось техническим долгом
 
-- динамические inline `style` в панели почты и верификации админки (JS переключает `style.display`);
+- inline `onchange`/`onsubmit` в формах и загрузке изображений остаются частью текущего фронтенд-стандарта;
 - `MailSettingsServiceImpl.resetToDefault()` берёт значения из `application.properties`
-  (`app.mail.defaults.*`), но сам сброс остаётся явным действием администратора.
+  (`app.mail.defaults.*`), сам сброс остаётся явным действием администратора.

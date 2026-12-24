@@ -88,8 +88,8 @@
         const toolbar = document.querySelector('.smtp-log-toolbar');
 
         if (output) output.textContent = 'Нажмите «Проверить» или «Отправить тест», чтобы увидеть логи...';
-        if (badge) badge.style.display = 'none';
-        if (toolbar) toolbar.style.display = 'none';
+        if (badge) badge.classList.add('is-hidden');
+        if (toolbar) toolbar.classList.add('is-hidden');
     }
 
     /**
@@ -258,7 +258,7 @@
 
         if (!debugCheckbox || !logPanel) return;
 
-        logPanel.style.display = debugCheckbox.checked ? 'block' : 'none';
+        logPanel.classList.toggle('is-hidden', !debugCheckbox.checked);
     }
 
     /**
@@ -349,20 +349,20 @@
         var preview = document.getElementById('html-preview');
 
         // Скрываем все (если они есть)
-        if (meta) meta.style.display = 'none';
-        if (html) html.style.display = 'none';
-        if (dns) dns.style.display = 'none';
-        if (preview) preview.style.display = 'none';
+        if (meta) meta.classList.add('is-hidden');
+        if (html) html.classList.add('is-hidden');
+        if (dns) dns.classList.add('is-hidden');
+        if (preview) preview.classList.add('is-hidden');
 
         // Показываем нужную
         if (method === 'META_TAG' && meta) {
-            meta.style.display = 'block';
+            meta.classList.remove('is-hidden');
         } else if (method === 'HTML_FILE') {
-            if (html) html.style.display = 'block';
-            if (preview) preview.style.display = 'block';
+            if (html) html.classList.remove('is-hidden');
+            if (preview) preview.classList.remove('is-hidden');
             updateHtmlPreview();
         } else if (method === 'DNS' && dns) {
-            dns.style.display = 'block';
+            dns.classList.remove('is-hidden');
         }
     }
 

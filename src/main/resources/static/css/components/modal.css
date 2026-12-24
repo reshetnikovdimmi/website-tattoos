@@ -1151,3 +1151,22 @@ body.modal-open {
     white-space: pre;
     overflow-x: auto;
 }
+
+
+.verification-inline-list {
+    margin: 8px 0 0 18px;
+    padding: 0;
+}
+
+.verification-inline-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+}
+
+.verification-engine-icon--yandex {
+    color: #ffcc00;
+}
+
+.verification-engine-icon--google {
+    color: #ea4335;
+}
