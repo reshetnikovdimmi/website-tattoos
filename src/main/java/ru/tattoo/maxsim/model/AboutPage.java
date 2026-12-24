@@ -26,30 +26,30 @@ public class AboutPage {
     private String imageName;
 
     @Lob
-    @Column(name = "heading", columnDefinition = "TEXT")
+    @Column(name = "heading", columnDefinition = "LONGTEXT")
     private String heading;
 
     @Lob
-    @Column(name = "intro", columnDefinition = "TEXT")
+    @Column(name = "intro", columnDefinition = "LONGTEXT")
     private String intro;
 
     @Lob
-    @Column(name = "about_title", columnDefinition = "TEXT")
+    @Column(name = "about_title", columnDefinition = "LONGTEXT")
     private String aboutTitle;
 
     @Lob
-    @Column(name = "about_content", columnDefinition = "TEXT")
+    @Column(name = "about_content", columnDefinition = "LONGTEXT")
     private String aboutContent;
 
     @Lob
-    @Column(name = "quality_title", columnDefinition = "TEXT")
+    @Column(name = "quality_title", columnDefinition = "LONGTEXT")
     private String qualityTitle;
 
     @Lob
-    @Column(name = "quality_content", columnDefinition = "TEXT")
+    @Column(name = "quality_content", columnDefinition = "LONGTEXT")
     private String qualityContent;
 
     @Lob
-    @Column(name = "quality_items", columnDefinition = "TEXT")
+    @Column(name = "quality_items", columnDefinition = "LONGTEXT")
     private String qualityItems;
 }

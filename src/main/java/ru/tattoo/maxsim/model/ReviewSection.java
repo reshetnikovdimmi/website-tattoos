@@ -30,6 +30,7 @@ public class ReviewSection {
     private String title;
 
     @Lob
+    @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
 
     @Column(name = "link_url")

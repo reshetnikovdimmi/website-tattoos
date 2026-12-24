@@ -17,18 +17,19 @@ public class Blog{
     private Long id;
     @Column(name = "image_name")
     private String imageName;
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
     @Column(name = "section")
     private String section;
     @Lob
-    @Column(name = "title")
+    @Column(name = "title", columnDefinition = "LONGTEXT")
     private String title;
     @Lob
-    @Column(name = "subtitle", columnDefinition = "TEXT")
+    @Column(name = "subtitle", columnDefinition = "LONGTEXT")
     private String subtitle;
     @Lob
-    @Column(name = "content", columnDefinition = "TEXT")
+    @Column(name = "content", columnDefinition = "LONGTEXT")
     private String content;
 
     @Temporal(TemporalType.DATE)

@@ -20,5 +20,6 @@ public class SettingWebsite {
     private String section;
     private String title;
     @Lob
+    @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
 }

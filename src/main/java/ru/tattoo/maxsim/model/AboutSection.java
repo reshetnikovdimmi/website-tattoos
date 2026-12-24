@@ -20,6 +20,7 @@ public class AboutSection {
     @Column(name = "subtitle")
     private String subtitle;
     @Lob
+    @Column(name = "content", columnDefinition = "LONGTEXT")
     private String content;
     @Column(name = "home_id")
     private Long homeId;

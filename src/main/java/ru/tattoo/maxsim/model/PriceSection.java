@@ -20,7 +20,7 @@ public class PriceSection {
     @Column(name = "price")
     private String price;
     @Lob
-    @Column(name = "description")
+    @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
     @Column(name = "feature_1")
     private String feature1;

@@ -20,7 +20,7 @@ public class ClassesSection{
     @Column(name = "description")
     private String description;
     @Lob
-    @Column(name = "details")
+    @Column(name = "details", columnDefinition = "LONGTEXT")
     private String details;
     @Column(name = "category_title")
     private String categoryTitle;

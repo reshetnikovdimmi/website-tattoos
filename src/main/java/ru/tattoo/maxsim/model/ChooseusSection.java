@@ -21,7 +21,7 @@ public class ChooseusSection{
     private String title;
 
     @Lob
-    @Column(name = "description")
+    @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
 
     @Column(name = "icon_class")

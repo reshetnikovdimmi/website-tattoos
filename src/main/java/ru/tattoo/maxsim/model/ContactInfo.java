@@ -39,6 +39,7 @@ public class ContactInfo {
     @Column(name = "work_hours")
     private String workHours; // "Пн-Пт: 09:00-18:00, Сб-Вс: Выходной"
 
-    @Column(name = "map_iframe", columnDefinition = "TEXT")  // 🔥 НОВОЕ ПОЛЕ
+    @Lob
+    @Column(name = "map_iframe", columnDefinition = "LONGTEXT")
     private String mapIframe; // HTML-код iframe для вставки карты
 }
