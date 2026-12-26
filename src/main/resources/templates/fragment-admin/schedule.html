@@ -5,23 +5,48 @@
     <section class="admin-section spad">
         <div class="container">
             <div class="section-title-modern text-center">
-                <h2>Рабочее расписание</h2>
-                <p>Настройте рабочие часы по дням недели</p>
+                <h2>Расписание работы</h2>
+                <p>Рабочие часы по дням недели — как в личном кабинете</p>
             </div>
-            <div class="schedule-list">
-                <div class="schedule-row" th:each="day : ${#numbers.sequence(1, 7)}"
-                     th:with="schedule=${schedulesByDay[day]}">
-                    <form class="app-form" th:action="@{/admin/schedule/save}" method="post"
-                          onsubmit="submitForm(event)" data-fragment-name="schedule" data-container-selector="#adminTabContent">
-                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                        <input type="hidden" name="dayOfWeek" th:value="${day}">
-                        <span th:text="${day == 1 ? 'Понедельник' : (day == 2 ? 'Вторник' : (day == 3 ? 'Среда' : (day == 4 ? 'Четверг' : (day == 5 ? 'Пятница' : (day == 6 ? 'Суббота' : 'Воскресенье')))))} ">День</span>
-                        <input type="time" name="startTime" th:value="${schedule != null ? schedule.startTime : '10:00'}" required>
-                        <input type="time" name="endTime" th:value="${schedule != null ? schedule.endTime : '20:00'}" required>
-                        <label><input type="checkbox" name="active" value="true" th:checked="${schedule == null or schedule.active}"> Рабочий</label>
-                        <button type="submit" class="admin-btn">Сохранить</button>
-                    </form>
-                </div>
+            <div class="lk-schedule-wrap">
+                <table class="lk-schedule-table admin-schedule-table">
+                    <thead>
+                    <tr>
+                        <th>Время</th>
+                        <th th:each="day : ${#numbers.sequence(1, 7)}"
+                            th:text="${day == 1 ? 'Понедельник' : (day == 2 ? 'Вторник' : (day == 3 ? 'Среда' : (day == 4 ? 'Четверг' : (day == 5 ? 'Пятница' : (day == 6 ? 'Суббота' : 'Воскресенье')))))} ">Пн</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="lk-schedule-time">График</td>
+                        <td th:each="day : ${#numbers.sequence(1, 7)}"
+                            th:with="schedule=${schedulesByDay[day]}">
+                            <form class="app-form schedule-cell-form"
+                                  th:action="@{/admin/schedule/save}" method="post"
+                                  onsubmit="submitForm(event)"
+                                  data-fragment-name="schedule"
+                                  data-container-selector="#adminTabContent">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <input type="hidden" name="dayOfWeek" th:value="${day}">
+                                <div class="schedule-cell-times">
+                                    <input type="time" name="startTime"
+                                           th:value="${schedule != null ? schedule.startTime : '10:00'}" required>
+                                    <span>–</span>
+                                    <input type="time" name="endTime"
+                                           th:value="${schedule != null ? schedule.endTime : '20:00'}" required>
+                                </div>
+                                <label class="schedule-cell-active">
+                                    <input type="checkbox" name="active" value="true"
+                                           th:checked="${schedule == null or schedule.active}">
+                                    Рабочий
+                                </label>
+                                <button type="submit" class="admin-btn schedule-cell-save">Сохранить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>

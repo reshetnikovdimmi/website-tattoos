@@ -12,3 +12,13 @@
 .schedule-row form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%; }
 .schedule-row form > span { min-width: 130px; color: #f0f0f5; font-weight: 600; }
 .booking-status { display: inline-block; padding: 3px 8px; border-radius: 999px; background: rgba(228,56,28,.12); color: #f0b0a4; font-size: 11px; font-weight: 700; }
+
+/* Админское расписание в виде недельной таблицы */
+.admin-schedule-table { min-width: 980px; }
+.admin-schedule-table td { vertical-align: top; padding: 10px 8px; }
+.schedule-cell-form { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.schedule-cell-times { display: flex; align-items: center; gap: 4px; }
+.schedule-cell-times input[type="time"] { width: 86px; padding: 7px 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; background: #18181b; color: #fff; font-size: 12px; }
+.schedule-cell-times span { color: #8f8fa8; font-size: 12px; }
+.schedule-cell-active { display: inline-flex; align-items: center; gap: 5px; color: #b8b8c5; font-size: 11px; white-space: nowrap; }
+.schedule-cell-save { padding: 7px 12px !important; font-size: 11px !important; }
