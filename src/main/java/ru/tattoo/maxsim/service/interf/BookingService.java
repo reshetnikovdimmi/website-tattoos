@@ -16,4 +16,6 @@ public interface BookingService {
     List<Booking> findForAdmin(BookingStatus statusOrNull);
 
     Booking updateStatus(long bookingId, BookingStatus status, String adminComment);
+
+    void delete(long bookingId);
 }

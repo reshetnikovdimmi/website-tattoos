@@ -167,6 +167,15 @@ public class BookingServiceImpl implements BookingService {
         return bookingRepository.save(booking);
     }
 
+    @Override
+    @Transactional
+    public void delete(long bookingId) {
+        if (!bookingRepository.existsById(bookingId)) {
+            throw new EntityNotFoundException("Запись не найдена: " + bookingId);
+        }
+        bookingRepository.deleteById(bookingId);
+    }
+
     private boolean isAllowedTransition(BookingStatus from, BookingStatus to) {
         if (from == BookingStatus.PENDING) {
             return to == BookingStatus.CONFIRMED || to == BookingStatus.CANCELLED;

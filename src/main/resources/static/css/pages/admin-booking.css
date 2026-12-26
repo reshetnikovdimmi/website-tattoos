@@ -22,3 +22,16 @@
 .schedule-cell-times span { color: #8f8fa8; font-size: 12px; }
 .schedule-cell-active { display: inline-flex; align-items: center; gap: 5px; color: #b8b8c5; font-size: 11px; white-space: nowrap; }
 .schedule-cell-save { padding: 7px 12px !important; font-size: 11px !important; }
+
+
+.admin-schedule-week { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.admin-schedule-hours-title { color: #f2f2f5; font-family: "Oswald", sans-serif; font-size: 16px; letter-spacing: .8px; text-transform: uppercase; margin: 26px 0 12px; }
+.admin-schedule-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.schedule-hour-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; background: rgba(17,17,19,.82); }
+.schedule-hour-form strong { min-width: 26px; color: #f2f2f5; }
+.schedule-hour-form input[type="time"] { padding: 6px 8px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; background: #18181b; color: #fff; font-size: 12px; }
+.schedule-hour-form label { display: inline-flex; align-items: center; gap: 4px; color: #b8b8c5; font-size: 11px; }
+.admin-schedule-slot { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 8px 4px; border: 1px solid rgba(228,56,28,.28); border-radius: 7px; background: rgba(228,56,28,.1); color: #f0b0a4; cursor: pointer; font-size: 10px; line-height: 1.25; }
+.admin-schedule-slot:hover { background: rgba(228,56,28,.2); }
+.admin-schedule-slot__login { color: #fff; font-weight: 700; }
+.admin-schedule-slot__status { color: #f0b0a4; font-size: 9px; letter-spacing: .4px; }

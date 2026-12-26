@@ -147,9 +147,21 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
                 } else {
                     LocalDateTime cellStart = LocalDateTime.of(date, time);
                     LocalDateTime cellEnd = LocalDateTime.of(date, end);
-                    boolean busy = booked.stream().anyMatch(b -> b.getStartAt().isBefore(cellEnd)
-                            && b.getEndAt().isAfter(cellStart));
-                    status = busy ? "BUSY" : "FREE";
+                    Booking overlap = booked.stream()
+                            .filter(b -> b.getStartAt().isBefore(cellEnd) && b.getEndAt().isAfter(cellStart))
+                            .findFirst().orElse(null);
+                    status = overlap != null ? "BUSY" : "FREE";
+                    if (overlap != null) {
+                        cells.add(new ScheduleCell(date, time, end, status,
+                                overlap.getId(),
+                                overlap.getStatus() == null ? null : overlap.getStatus().name(),
+                                overlap.getUser() == null ? "Гость" : overlap.getUser().getLogin(),
+                                overlap.getClientName(),
+                                overlap.getServiceItem() == null ? null : overlap.getServiceItem().getTitle(),
+                                overlap.getClientPhone(), overlap.getClientEmail(),
+                                overlap.getComment(), overlap.getAdminComment()));
+                        continue;
+                    }
                 }
                 cells.add(new ScheduleCell(date, time, end, status));
             }
