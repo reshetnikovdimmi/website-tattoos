@@ -81,7 +81,9 @@ $(document).on('click', '.lk-schedule-cell--free', function() {
     if (!date || !start) return;
     $('#lk-booking-date').val(date);
     $('#lk-booking-start').val(start);
+    $('#lk-booking-week').val($(this).closest('.lk-schedule-fragment').find('.lk-schedule-range').data('week') || '');
     $('#lk-booking-slot-label').text(date + ' ' + start);
+    $('#lk-booking-modal-error').addClass('is-hidden').text('');
     $('#lkScheduleBookingModal').modal('show');
 });
 
@@ -99,6 +101,12 @@ $(document).on('submit', '.lk-schedule-booking-form', function(e) {
             ...lkCsrfHeaders()
         },
         success: function(response) {
+            var $response = $('<div>').html(response);
+            var $error = $response.find('.booking-alert--error');
+            if ($error.length) {
+                $('#lk-booking-modal-error').text($error.text().trim()).removeClass('is-hidden');
+                return;
+            }
             $('#lkScheduleBookingModal').modal('hide');
             $('.content-body').html(response);
             if (window.Chat && typeof window.Chat.reset === 'function') {

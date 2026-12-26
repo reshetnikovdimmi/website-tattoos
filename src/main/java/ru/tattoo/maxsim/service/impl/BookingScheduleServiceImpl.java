@@ -127,9 +127,10 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
                 .filter(b -> b.getStatus() == BookingStatus.PENDING || b.getStatus() == BookingStatus.CONFIRMED)
                 .toList();
         LocalDateTime now = LocalDateTime.now(clock);
+        final int timetableStepMinutes = 60;
         List<ScheduleRow> rows = new ArrayList<>();
-        for (LocalTime time = minStart; time.isBefore(maxEnd); time = time.plusMinutes(slotStepMinutes)) {
-            LocalTime end = time.plusMinutes(slotStepMinutes);
+        for (LocalTime time = minStart; time.isBefore(maxEnd); time = time.plusMinutes(timetableStepMinutes)) {
+            LocalTime end = time.plusMinutes(timetableStepMinutes);
             List<ScheduleCell> cells = new ArrayList<>();
             for (int day = 1; day <= 7; day++) {
                 LocalDate date = monday.plusDays(day - 1L);
