@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/seo/head :: meta}"></th:block>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="_csrf" th:content="${_csrf?.token}" />
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}" />
+    <link th:href="@{/img/logo.png}" rel="icon" type="image/vnd.microsoft.icon">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <!-- Css Styles -->
+    <link rel="stylesheet" th:href="@{/static/css/bootstrap.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/font-awesome.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/elegant-icons.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/nice-select.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=47)}" type="text/css">
+</head>
+<body>
+<!-- Header Section Begin -->
+<div th:replace="~{fragments/header/header :: header}"></div>
+<!-- Header End -->
+
+<!-- Chat Section Begin -->
+<section class="chat-section">
+    <div class="container">
+        <div class="chat-page">
+            <header class="chat-head">
+                <div class="chat-head__copy">
+                    <span class="chat-head__eyebrow">R1-TATTOO / ЧАТ</span>
+                    <h1>Чат с мастером</h1>
+                    <p>Задайте вопрос, обсудите эскиз или уточните детали — мы ответим здесь.</p>
+                </div>
+                <span class="chat-head__badge" th:if="${unread != null and unread > 0}">
+                    <i class="fa fa-comment-o" aria-hidden="true"></i>
+                    Новых сообщений: <span th:text="${unread}">0</span>
+                </span>
+            </header>
+
+            <div class="chat-thread" data-thread="user">
+                <div class="chat-messages" data-chat-messages aria-live="polite">
+                    <div class="chat-empty" th:if="${chatMessages == null or #lists.isEmpty(chatMessages)}" data-chat-empty>
+                        <i class="fa fa-comments-o" aria-hidden="true"></i>
+                        <h2>Напишите сообщение</h2>
+                        <p>Пока переписки нет. Оставьте первое сообщение — мастер ответит вам здесь.</p>
+                    </div>
+
+                    <article class="chat-message"
+                             th:each="message : ${chatMessages}"
+                             th:classappend="${(message.senderRole != null and message.senderRole.name() == 'ADMIN')} ? ' chat-message--admin' : ' chat-message--user'"
+                             th:attr="data-message-id=${message.id}, data-message-role=${message.senderRole != null ? message.senderRole.name() : 'USER'}">
+                        <div class="chat-message__meta">
+                            <span class="chat-message__author"
+                                  th:text="${(message.senderRole != null and message.senderRole.name() == 'ADMIN') ? 'Мастер' : 'Вы'}">Вы</span>
+                            <time class="chat-message__time"
+                                  th:text="${message.createdAt != null ? #temporals.format(message.createdAt, 'dd.MM.yyyy HH:mm') : ''}"></time>
+                        </div>
+                        <p class="chat-message__body" th:text="${message.body}">Текст сообщения</p>
+                    </article>
+                </div>
+
+                <form class="chat-form" th:action="@{/chat/messages}" method="post">
+                    <label class="visually-hidden" for="chat-body">Сообщение</label>
+                    <textarea id="chat-body"
+                              class="chat-form__input"
+                              name="body"
+                              rows="3"
+                              maxlength="4000"
+                              required
+                              placeholder="Напишите сообщение..."></textarea>
+                    <div class="chat-form__footer">
+                        <span class="chat-form__hint">До 4000 символов</span>
+                        <button type="submit" class="chat-form__submit">
+                            <i class="fa fa-paper-plane" aria-hidden="true"></i> Отправить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Chat Section End -->
+
+<!-- Footer Section Begin -->
+<div class="footer-section">
+    <div th:replace="~{fragments/footer/footer::footer}"></div>
+</div>
+<!-- Footer Section End -->
+
+<!-- Js Plugins & Modules -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<script type="text/javascript" th:src="@{/static/js/modules/chat.js(v=1)}"></script>
+</body>
+</html>

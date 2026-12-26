@@ -51,6 +51,7 @@
 @import 'pages/lk-redesign.css?v=7';
 @import 'pages/mail.css?v=1';
 @import 'pages/backup.css';
+@import 'pages/chat.css?v=1';
 
 /* Responsive */
 @import 'responsetive/mobile.css?v=4';

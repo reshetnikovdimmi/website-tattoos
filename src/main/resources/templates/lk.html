@@ -1,5 +1,6 @@
 <!DOCTYPE HTML>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <th:block th:replace="~{fragments/seo/head :: meta}"></th:block>
@@ -20,7 +21,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=46)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=47)}" type="text/css">
 </head>
 <body>
 <!-- Header Section Begin -->
@@ -78,6 +79,9 @@
                         <button class="action-btn" id="info">
                             <i class="fa fa-comment-o" aria-hidden="true"></i> Мои отзывы
                         </button>
+                        <a class="action-btn" href="/chat" sec:authorize="isAuthenticated()">
+                            <i class="fa fa-comments-o" aria-hidden="true"></i> Чат
+                        </a>
                         <!-- H1 FIX: Logout via POST with CSRF token -->
                         <form th:action="@{/logout}" method="post" class="logout-form-inline">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />

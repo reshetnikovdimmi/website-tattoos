@@ -108,6 +108,7 @@
                 <nav class="footer-bottom__links" aria-label="Служебные ссылки">
                     <a sec:authorize="!isAuthenticated()" href="/login">Войти</a>
                     <a sec:authorize="isAuthenticated()" href="/lk">Личный кабинет</a>
+                    <a sec:authorize="isAuthenticated()" href="/chat">Чат</a>
                     <a sec:authorize="hasAuthority('ADMIN')" href="/admin">Админка</a>
                 </nav>
             </div>

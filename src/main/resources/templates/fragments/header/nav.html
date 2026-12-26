@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<th:block xmlns:th="http://www.thymeleaf.org">
+<th:block xmlns:th="http://www.thymeleaf.org"
+          xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <!-- Навигация (общий для desktop и mobile) -->
     <ul th:fragment="nav(menuClass)" th:classappend="${menuClass}">
         <li th:classappend="${servletPath == '/' ? 'active':''}"><a href="/">Главная</a></li>
@@ -9,5 +10,7 @@
         <li th:classappend="${servletPath == '/blog' ? 'active':''}"><a href="/blog">Блог</a></li>
         <li th:classappend="${servletPath == '/reviews' ? 'active':''}"><a href="/reviews">Отзывы</a></li>
         <li th:classappend="${servletPath == '/contact' ? 'active':''}"><a href="/contact">Контакты</a></li>
+        <li sec:authorize="isAuthenticated()"
+            th:classappend="${servletPath == '/chat' ? 'active':''}"><a href="/chat">Чат</a></li>
     </ul>
 </th:block>
