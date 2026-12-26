@@ -593,36 +593,103 @@
 
 <!-- ================= ФРАГМЕНТ: РАСПИСАНИЕ (schedule-fragment) ================= -->
 <div class="lk-schedule-fragment" th:fragment="schedule-fragment">
-    <div class="section-header">
+    <div class="section-header lk-schedule-head">
         <h3><i class="fa fa-calendar"></i> Расписание работы</h3>
+        <div class="lk-schedule-nav">
+            <a th:href="@{/lk(tab='schedule', week=${prevWeek})}" class="lk-schedule-nav__btn" aria-label="Предыдущая неделя">
+                <i class="fa fa-angle-left"></i>
+            </a>
+            <span class="lk-schedule-range"
+                  th:text="${#temporals.format(weekDates[0], 'dd.MM') + ' — ' + #temporals.format(weekDates[6], 'dd.MM.yyyy')}">Неделя</span>
+            <a th:href="@{/lk(tab='schedule', week=${nextWeek})}" class="lk-schedule-nav__btn" aria-label="Следующая неделя">
+                <i class="fa fa-angle-right"></i>
+            </a>
+        </div>
     </div>
-    <div class="lk-schedule-empty" th:if="${schedules == null or #lists.isEmpty(schedules)}">
+    <div class="booking-alert booking-alert--success" th:if="${bookingSuccess != null}" th:text="${bookingSuccess}">Вы записаны</div>
+    <div class="booking-alert booking-alert--error" th:if="${bookingError != null}" th:text="${bookingError}">Ошибка</div>
+    <div class="lk-schedule-empty" th:if="${rows == null or #lists.isEmpty(rows)}">
         <p>Расписание пока не заполнено.</p>
     </div>
-    <div class="lk-schedule-wrap" th:if="${schedules != null and !#lists.isEmpty(schedules)}">
+    <div class="lk-schedule-wrap" th:if="${rows != null and !#lists.isEmpty(rows)}">
         <table class="lk-schedule-table">
             <thead>
             <tr>
                 <th>Время</th>
-                <th th:each="day : ${#numbers.sequence(1, 7)}"
-                    th:text="${day == 1 ? 'Понедельник' : (day == 2 ? 'Вторник' : (day == 3 ? 'Среда' : (day == 4 ? 'Четверг' : (day == 5 ? 'Пятница' : (day == 6 ? 'Суббота' : 'Воскресенье')))))} ">Пн</th>
+                <th th:each="date, iter : ${weekDates}"
+                    th:text="${dayNames[iter.index] + ' ' + #temporals.format(date, 'dd.MM')}">ПН</th>
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td class="lk-schedule-time">График</td>
-                <td th:each="day : ${#numbers.sequence(1, 7)}" th:with="s=${schedulesByDay[day]}">
-                    <th:block th:if="${s != null and s.active}">
-                        <span class="lk-schedule-hours"
-                              th:text="${#temporals.format(s.startTime, 'HH:mm') + ' – ' + #temporals.format(s.endTime, 'HH:mm')}">10:00 – 20:00</span>
-                        <h6 class="lk-schedule-day">Рабочий день</h6>
-                    </th:block>
-                    <span class="lk-schedule-off" th:if="${s == null or !s.active}">Выходной</span>
+            <tr th:each="row : ${rows}">
+                <td class="lk-schedule-time" th:text="${#temporals.format(row.time, 'HH:mm')}">10:00</td>
+                <td th:each="cell : ${row.cells}"
+                    class="lk-schedule-cell"
+                    th:classappend="${cell.status == 'OFF' ? ' lk-schedule-cell--off' : (cell.status == 'BUSY' ? ' lk-schedule-cell--busy' : (cell.status == 'PAST' ? ' lk-schedule-cell--past' : ' lk-schedule-cell--free'))}"
+                    th:attr="data-date=${cell.date}, data-start=${#temporals.format(cell.start, 'HH:mm')}, data-end=${#temporals.format(cell.end, 'HH:mm')}">
+                    <span th:if="${cell.status == 'FREE'}" class="lk-schedule-free">Свободно</span>
+                    <span th:if="${cell.status == 'BUSY'}" class="lk-schedule-busy">Занято</span>
                 </td>
             </tr>
             </tbody>
         </table>
     </div>
-</div>
 
+    <div class="modal fade" id="lkScheduleBookingModal" tabindex="-1" role="dialog"
+         aria-labelledby="lkScheduleBookingTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content lk-booking-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="lkScheduleBookingTitle">Запись на услугу</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form class="lk-schedule-booking-form" th:action="@{/lk/schedule/book}" method="post">
+                    <div class="modal-body">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <input type="hidden" name="week" th:value="${weekStart}">
+                        <input type="hidden" name="date" id="lk-booking-date" value="">
+                        <input type="hidden" name="startTime" id="lk-booking-start" value="">
+                        <p class="lk-booking-slot">Выбрано: <strong id="lk-booking-slot-label">—</strong></p>
+                        <div class="booking-field">
+                            <label for="lk-booking-service">Услуга</label>
+                            <select id="lk-booking-service" name="serviceItemId" required>
+                                <option value="">Выберите услугу</option>
+                                <option th:each="service : ${services}" th:value="${service.id}"
+                                        th:text="${service.title + ' — ' + service.durationMinutes + ' мин'}">Услуга</option>
+                            </select>
+                        </div>
+                        <div class="booking-grid">
+                            <div class="booking-field">
+                                <label for="lk-booking-name">Имя</label>
+                                <input id="lk-booking-name" type="text" name="clientName" maxlength="255"
+                                       th:value="${bookingForm.clientName}" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="lk-booking-phone">Телефон</label>
+                                <input id="lk-booking-phone" type="text" name="clientPhone" maxlength="50"
+                                       th:value="${bookingForm.clientPhone}" required>
+                            </div>
+                        </div>
+                        <div class="booking-field">
+                            <label for="lk-booking-email">Email</label>
+                            <input id="lk-booking-email" type="email" name="clientEmail" maxlength="255"
+                                   th:value="${bookingForm.clientEmail}" required>
+                        </div>
+                        <div class="booking-field">
+                            <label for="lk-booking-comment">Комментарий</label>
+                            <textarea id="lk-booking-comment" name="comment" rows="3" maxlength="4000"
+                                      placeholder="Идея, стиль, пожелания..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+                        <button type="submit" class="booking-submit">Записаться</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 </html>

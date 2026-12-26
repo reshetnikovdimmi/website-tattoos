@@ -43,3 +43,25 @@
 .lk-schedule-day { margin: 4px 0 0; color: var(--color-primary); font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
 .lk-schedule-off { color: #6f6f82; font-size: 12px; }
 .lk-schedule-empty { padding: 30px; text-align: center; color: var(--color-gray); border: 1px dashed rgba(255,255,255,.12); border-radius: 12px; }
+
+
+.lk-schedule-head { align-items: center; }
+.lk-schedule-nav { display: inline-flex; align-items: center; gap: 10px; }
+.lk-schedule-nav__btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: #d7d7e0; text-decoration: none; }
+.lk-schedule-nav__btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.lk-schedule-range { color: #b8b8c5; font-size: 13px; white-space: nowrap; }
+.lk-schedule-table td.lk-schedule-cell { min-width: 105px; padding: 7px 5px; font-size: 11px; }
+.lk-schedule-cell--off, .lk-schedule-cell--past { color: #555; }
+.lk-schedule-cell--free { cursor: pointer; transition: background .2s ease; }
+.lk-schedule-cell--free:hover { background: rgba(94,207,139,.09); }
+.lk-schedule-free { color: #8bd9aa; font-size: 11px; }
+.lk-schedule-busy { color: #f09aa4; font-size: 11px; }
+.lk-booking-modal { background: #18181b; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; color: #f2f2f5; }
+.lk-booking-modal .modal-header { border-bottom-color: rgba(255,255,255,.08); }
+.lk-booking-modal .modal-title { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+.lk-booking-modal .close { color: #fff; opacity: .8; }
+.lk-booking-modal .modal-footer { border-top-color: rgba(255,255,255,.08); }
+.lk-booking-modal .booking-field { margin-bottom: 10px; }
+.lk-booking-modal .booking-field select, .lk-booking-modal .booking-field input, .lk-booking-modal .booking-field textarea { background: rgba(255,255,255,.05); }
+.lk-booking-slot { color: #b8b8c5; font-size: 13px; margin-bottom: 12px; }
+.lk-booking-slot strong { color: var(--color-primary); }

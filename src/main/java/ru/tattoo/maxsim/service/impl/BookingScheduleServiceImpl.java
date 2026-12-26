@@ -4,9 +4,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.tattoo.maxsim.exceptions.ValidationException;
+import ru.tattoo.maxsim.model.Booking;
 import ru.tattoo.maxsim.model.BookingServiceItem;
 import ru.tattoo.maxsim.model.BookingStatus;
 import ru.tattoo.maxsim.model.DTO.BookingSlot;
+import ru.tattoo.maxsim.model.DTO.ScheduleCell;
+import ru.tattoo.maxsim.model.DTO.ScheduleRow;
 import ru.tattoo.maxsim.model.WorkSchedule;
 import ru.tattoo.maxsim.repository.BookingRepository;
 import ru.tattoo.maxsim.repository.BookingServiceItemRepository;
@@ -17,6 +20,10 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.temporal.TemporalAdjusters;
+import java.time.DayOfWeek;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -86,6 +93,68 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
             }
         }
         return slots;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ScheduleRow> weekTimetable(LocalDate weekStart) {
+        LocalDate monday = (weekStart == null ? LocalDate.now(clock) : weekStart)
+                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        List<WorkSchedule> schedules = scheduleRepository.findAllByOrderByDayOfWeekAsc();
+        Map<Integer, WorkSchedule> byDay = new HashMap<>();
+        LocalTime minStart = null;
+        LocalTime maxEnd = null;
+        for (WorkSchedule schedule : schedules) {
+            byDay.put(schedule.getDayOfWeek(), schedule);
+            if (schedule.isActive() && schedule.getStartTime() != null && schedule.getEndTime() != null
+                    && schedule.getStartTime().isBefore(schedule.getEndTime())) {
+                if (minStart == null || schedule.getStartTime().isBefore(minStart)) {
+                    minStart = schedule.getStartTime();
+                }
+                if (maxEnd == null || schedule.getEndTime().isAfter(maxEnd)) {
+                    maxEnd = schedule.getEndTime();
+                }
+            }
+        }
+        if (minStart == null || maxEnd == null) {
+            return List.of();
+        }
+        LocalDateTime weekStartAt = monday.atStartOfDay();
+        LocalDateTime weekEndAt = monday.plusDays(7).atStartOfDay();
+        List<Booking> booked = bookingRepository
+                .findByStartAtLessThanAndEndAtGreaterThanOrderByStartAtAsc(weekEndAt, weekStartAt)
+                .stream()
+                .filter(b -> b.getStatus() == BookingStatus.PENDING || b.getStatus() == BookingStatus.CONFIRMED)
+                .toList();
+        LocalDateTime now = LocalDateTime.now(clock);
+        List<ScheduleRow> rows = new ArrayList<>();
+        for (LocalTime time = minStart; time.isBefore(maxEnd); time = time.plusMinutes(slotStepMinutes)) {
+            LocalTime end = time.plusMinutes(slotStepMinutes);
+            List<ScheduleCell> cells = new ArrayList<>();
+            for (int day = 1; day <= 7; day++) {
+                LocalDate date = monday.plusDays(day - 1L);
+                WorkSchedule schedule = byDay.get(day);
+                LocalTime dayStart = schedule == null ? null : schedule.getStartTime();
+                LocalTime dayEnd = schedule == null ? null : schedule.getEndTime();
+                boolean working = schedule != null && schedule.isActive() && dayStart != null && dayEnd != null
+                        && !time.isBefore(dayStart) && !end.isAfter(dayEnd);
+                String status;
+                if (!working) {
+                    status = "OFF";
+                } else if (LocalDateTime.of(date, time).isBefore(now)) {
+                    status = "PAST";
+                } else {
+                    LocalDateTime cellStart = LocalDateTime.of(date, time);
+                    LocalDateTime cellEnd = LocalDateTime.of(date, end);
+                    boolean busy = booked.stream().anyMatch(b -> b.getStartAt().isBefore(cellEnd)
+                            && b.getEndAt().isAfter(cellStart));
+                    status = busy ? "BUSY" : "FREE";
+                }
+                cells.add(new ScheduleCell(date, time, end, status));
+            }
+            rows.add(new ScheduleRow(time, cells));
+        }
+        return rows;
     }
 
     @Override

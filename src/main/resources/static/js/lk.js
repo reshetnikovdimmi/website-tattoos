@@ -75,6 +75,46 @@ $('#user-schedule').click(function(e) {
     loadAjaxFragment('/lk/schedule');
 });
 
+$(document).on('click', '.lk-schedule-cell--free', function() {
+    var date = $(this).data('date');
+    var start = $(this).data('start');
+    if (!date || !start) return;
+    $('#lk-booking-date').val(date);
+    $('#lk-booking-start').val(start);
+    $('#lk-booking-slot-label').text(date + ' ' + start);
+    $('#lkScheduleBookingModal').modal('show');
+});
+
+$(document).on('submit', '.lk-schedule-booking-form', function(e) {
+    e.preventDefault();
+    var form = this;
+    $.ajax({
+        url: form.action,
+        type: 'POST',
+        data: new FormData(form),
+        processData: false,
+        contentType: false,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            ...lkCsrfHeaders()
+        },
+        success: function(response) {
+            $('#lkScheduleBookingModal').modal('hide');
+            $('.content-body').html(response);
+            if (window.Chat && typeof window.Chat.reset === 'function') {
+                window.Chat.reset();
+            }
+        },
+        error: function(xhr) {
+            if (window.ErrorModal) {
+                window.ErrorModal.show(xhr, 'Не удалось записаться');
+            } else {
+                alert('Не удалось записаться');
+            }
+        }
+    });
+});
+
 $(function() {
     var tab = new URLSearchParams(window.location.search).get('tab');
     if (tab === 'chat') {
@@ -82,7 +122,8 @@ $(function() {
     } else if (tab === 'bookings') {
         loadAjaxFragment('/lk/bookings');
     } else if (tab === 'schedule') {
-        loadAjaxFragment('/lk/schedule');
+        var week = new URLSearchParams(window.location.search).get('week');
+        loadAjaxFragment('/lk/schedule' + (week ? '?week=' + encodeURIComponent(week) : ''));
     }
 });
 
