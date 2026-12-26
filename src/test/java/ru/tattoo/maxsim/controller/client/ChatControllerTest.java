@@ -72,7 +72,7 @@ class ChatControllerTest {
 
     @Test
     void unauthenticatedUserIsRedirectedToLogin() throws Exception {
-        mockMvc.perform(get("/chat"))
+        mockMvc.perform(get("/lk/chat"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/login"));
     }
@@ -84,10 +84,10 @@ class ChatControllerTest {
         when(chatService.unreadForUser("client")).thenReturn(1L);
         when(chatService.messagesForUser("client", 0)).thenReturn(List.of(message));
 
-        mockMvc.perform(get("/chat")
+        mockMvc.perform(get("/lk/chat")
                         .with(user("client").authorities(new SimpleGrantedAuthority("USER"))))
                 .andExpect(status().isOk())
-                .andExpect(view().name("chat"))
+                .andExpect(view().name("fragment-lk::chat-fragment"))
                 .andExpect(model().attribute("unread", 1L))
                 .andExpect(model().attribute("chatMessages", List.of(message)));
 
@@ -97,14 +97,22 @@ class ChatControllerTest {
 
     @Test
     void postTrimsMessageAndRedirects() throws Exception {
-        mockMvc.perform(post("/chat/messages")
+        mockMvc.perform(post("/lk/chat/messages")
                         .with(user("client").authorities(new SimpleGrantedAuthority("USER")))
                         .with(csrf())
                         .param("body", "  Привет  "))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/chat"));
+                .andExpect(redirectedUrl("/lk?tab=chat"));
 
         verify(chatService).sendUserMessage(eq("client"), eq("Привет"));
+    }
+
+    @Test
+    void legacyChatPageRedirectsToCabinetChatTab() throws Exception {
+        mockMvc.perform(get("/chat")
+                        .with(user("client").authorities(new SimpleGrantedAuthority("USER"))))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/lk?tab=chat"));
     }
 
     @Test
@@ -113,7 +121,7 @@ class ChatControllerTest {
                 4L, "Ответ", ChatSenderRole.ADMIN, LocalDateTime.of(2026, 12, 24, 12, 5));
         when(chatService.messagesForUser("client", 3)).thenReturn(List.of(answer));
 
-        mockMvc.perform(get("/chat/messages")
+        mockMvc.perform(get("/lk/chat/messages")
                         .param("afterId", "3")
                         .with(user("client").authorities(new SimpleGrantedAuthority("USER"))))
                 .andExpect(status().isOk())
@@ -129,7 +137,7 @@ class ChatControllerTest {
     void unreadEndpointReturnsJson() throws Exception {
         when(chatService.unreadForUser("client")).thenReturn(2L);
 
-        mockMvc.perform(get("/chat/unread")
+        mockMvc.perform(get("/lk/chat/unread")
                         .with(user("client").authorities(new SimpleGrantedAuthority("USER"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/json"))

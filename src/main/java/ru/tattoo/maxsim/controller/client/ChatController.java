@@ -23,33 +23,39 @@ public class ChatController {
         this.chatService = chatService;
     }
 
-    @GetMapping("/chat")
-    public String page(Model model, Principal principal) {
+    @GetMapping("/lk/chat")
+    public String fragment(Model model, Principal principal) {
         String login = principal.getName();
         // Считаем непрочитанные до messagesForUser: чтение ленты помечает ответы админа прочитанными.
         long unread = chatService.unreadForUser(login);
         List<ChatMessageDto> messages = chatService.messagesForUser(login, 0);
         model.addAttribute("chatMessages", messages);
         model.addAttribute("unread", unread);
-        return "chat";
+        return "fragment-lk::chat-fragment";
     }
 
-    @PostMapping("/chat/messages")
+    @PostMapping("/lk/chat/messages")
     public String send(@RequestParam String body, Principal principal, RedirectAttributes redirect) {
         String text = body == null ? "" : body.trim();
         chatService.sendUserMessage(principal.getName(), text);
-        return "redirect:/chat";
+        return "redirect:/lk?tab=chat";
     }
 
-    @GetMapping("/chat/messages")
+    @GetMapping("/lk/chat/messages")
     @ResponseBody
     public List<ChatMessageDto> messages(@RequestParam(defaultValue = "0") long afterId, Principal principal) {
         return chatService.messagesForUser(principal.getName(), afterId);
     }
 
-    @GetMapping("/chat/unread")
+    @GetMapping("/lk/chat/unread")
     @ResponseBody
     public Map<String, Long> unread(Principal principal) {
         return Map.of("unread", chatService.unreadForUser(principal.getName()));
+    }
+
+    /** Старая ссылка /chat ведёт в личный кабинет, где чат открыт как фрагмент. */
+    @GetMapping("/chat")
+    public String legacyRedirect() {
+        return "redirect:/lk?tab=chat";
     }
 }

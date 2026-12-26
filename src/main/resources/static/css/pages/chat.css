@@ -359,3 +359,19 @@
         width: 100%;
     }
 }
+
+
+/* Чат как фрагмент личного кабинета */
+.content-body .chat-section--lk {
+    padding: 0;
+    background: transparent;
+}
+
+.content-body .chat-section--lk .container {
+    max-width: none;
+    padding: 0;
+}
+
+.content-body .chat-section--lk .chat-page {
+    max-width: none;
+}

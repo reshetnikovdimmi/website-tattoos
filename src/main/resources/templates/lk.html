@@ -21,7 +21,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=48)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=49)}" type="text/css">
 </head>
 <body>
 <!-- Header Section Begin -->
@@ -79,9 +79,9 @@
                         <button class="action-btn" id="info">
                             <i class="fa fa-comment-o" aria-hidden="true"></i> Мои отзывы
                         </button>
-                        <a class="action-btn" href="/chat" sec:authorize="isAuthenticated()">
+                        <button class="action-btn" id="user-chat" type="button">
                             <i class="fa fa-comments-o" aria-hidden="true"></i> Чат
-                        </a>
+                        </button>
                         <!-- H1 FIX: Logout via POST with CSRF token -->
                         <form th:action="@{/logout}" method="post" class="logout-form-inline">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
@@ -121,4 +121,5 @@
 
 <!-- Js Plugins & Modules -->
 <div th:replace="~{fragments/scripts :: scripts}"></div>
-<script type="text/javascript" th:src="@{/static/js/lk.js(v=2)}"></script>
+<script type="text/javascript" th:src="@{/static/js/lk.js(v=3)}"></script>
+<script type="text/javascript" th:src="@{/static/js/modules/chat.js(v=2)}"></script>

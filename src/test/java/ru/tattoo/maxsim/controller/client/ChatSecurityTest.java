@@ -66,7 +66,7 @@ class ChatSecurityTest {
 
     @Test
     void anonymousCannotOpenChat() throws Exception {
-        mockMvc.perform(get("/chat"))
+        mockMvc.perform(get("/lk/chat"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/login"));
 
@@ -76,10 +76,10 @@ class ChatSecurityTest {
 
     @Test
     void anonymousCannotOpenChatEndpoints() throws Exception {
-        mockMvc.perform(get("/chat/messages"))
+        mockMvc.perform(get("/lk/chat/messages"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/login"));
-        mockMvc.perform(get("/chat/unread"))
+        mockMvc.perform(get("/lk/chat/unread"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/login"));
     }
@@ -95,10 +95,10 @@ class ChatSecurityTest {
 
     @Test
     void userCanOpenChat() throws Exception {
-        mockMvc.perform(get("/chat")
+        mockMvc.perform(get("/lk/chat")
                         .with(user("client").authorities(new SimpleGrantedAuthority("USER"))))
                 .andExpect(status().isOk())
-                .andExpect(view().name("chat"));
+                .andExpect(view().name("fragment-lk::chat-fragment"));
 
         verify(chatService).unreadForUser("client");
         verify(chatService).messagesForUser("client", 0L);

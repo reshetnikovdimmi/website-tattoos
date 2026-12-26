@@ -488,5 +488,69 @@
         </form>
     </div>
 </div>
+
+<!-- ================= ФРАГМЕНТ: ЧАТ С МАСТЕРОМ (chat-fragment) ================= -->
+<div class="chat-fragment" th:fragment="chat-fragment">
+<!-- Chat Section Begin -->
+<section class="chat-section chat-section--lk">
+    <div class="container">
+        <div class="chat-page">
+            <header class="chat-head">
+                <div class="chat-head__copy">
+                    <span class="chat-head__eyebrow">R1-TATTOO / ЧАТ</span>
+                    <h1>Чат с мастером</h1>
+                    <p>Задайте вопрос, обсудите эскиз или уточните детали — мы ответим здесь.</p>
+                </div>
+                <span class="chat-head__badge" th:if="${unread != null and unread > 0}">
+                    <i class="fa fa-comment-o" aria-hidden="true"></i>
+                    Новых сообщений: <span th:text="${unread}">0</span>
+                </span>
+            </header>
+
+            <div class="chat-thread" data-thread="user" th:attr="data-messages-url=@{/lk/chat/messages}">
+                <div class="chat-messages" data-chat-messages aria-live="polite">
+                    <div class="chat-empty" th:if="${chatMessages == null or #lists.isEmpty(chatMessages)}" data-chat-empty>
+                        <i class="fa fa-comments-o" aria-hidden="true"></i>
+                        <h2>Напишите сообщение</h2>
+                        <p>Пока переписки нет. Оставьте первое сообщение — мастер ответит вам здесь.</p>
+                    </div>
+
+                    <article class="chat-message"
+                             th:each="message : ${chatMessages}"
+                             th:classappend="${(message.senderRole != null and message.senderRole.name() == 'ADMIN')} ? ' chat-message--admin' : ' chat-message--user'"
+                             th:attr="data-message-id=${message.id}, data-message-role=${message.senderRole != null ? message.senderRole.name() : 'USER'}">
+                        <div class="chat-message__meta">
+                            <span class="chat-message__author"
+                                  th:text="${(message.senderRole != null and message.senderRole.name() == 'ADMIN') ? 'Мастер' : 'Вы'}">Вы</span>
+                            <time class="chat-message__time"
+                                  th:text="${message.createdAt != null ? #temporals.format(message.createdAt, 'dd.MM.yyyy HH:mm') : ''}"></time>
+                        </div>
+                        <p class="chat-message__body" th:text="${message.body}">Текст сообщения</p>
+                    </article>
+                </div>
+
+                <form class="chat-form" th:action="@{/lk/chat/messages}" method="post">
+                    <label class="visually-hidden" for="chat-body">Сообщение</label>
+                    <textarea id="chat-body"
+                              class="chat-form__input"
+                              name="body"
+                              rows="3"
+                              maxlength="4000"
+                              required
+                              placeholder="Напишите сообщение..."></textarea>
+                    <div class="chat-form__footer">
+                        <span class="chat-form__hint">До 4000 символов</span>
+                        <button type="submit" class="chat-form__submit">
+                            <i class="fa fa-paper-plane" aria-hidden="true"></i> Отправить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Chat Section End -->
+</div>
+
 </body>
 </html>

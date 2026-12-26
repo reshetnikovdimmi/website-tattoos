@@ -3,22 +3,52 @@
      User info
 --------------------*/
 $('#info').click(function(e) {
+    resetChatPolling();
     $.get('/user-info', {}, function(data) {
         $(".content-body").html(data);
 
     });
 });
 $('#profile-editing').click(function(e) {
+    resetChatPolling();
     $.get('/profile-editing', {}, function(data) {
         $(".content-body").html(data);
 
     });
 });
 $('#user-tattoos').click(function(e) {
+    resetChatPolling();
     $.get('/user-tattoos', {}, function(data) {
         $(".content-body").html(data);
 
     });
+});
+
+function resetChatPolling() {
+    if (window.Chat && typeof window.Chat.reset === 'function') {
+        window.Chat.reset();
+    }
+}
+
+function loadChatFragment() {
+    resetChatPolling();
+    $.get('/lk/chat', {}, function(data) {
+        $(".content-body").html(data);
+        if (window.Chat && typeof window.Chat.init === 'function') {
+            window.Chat.init();
+        }
+    });
+}
+
+$('#user-chat').click(function(e) {
+    e.preventDefault();
+    loadChatFragment();
+});
+
+$(function() {
+    if (new URLSearchParams(window.location.search).get('tab') === 'chat') {
+        loadChatFragment();
+    }
 });
 
 function updateAvatar(input, targetImage) {

@@ -23,13 +23,12 @@ class ChatNavigationTemplateTest {
         String nav = Files.readString(HEADER_NAV);
         String footer = Files.readString(FOOTER);
 
-        assertThat(nav).contains("href=\"/chat\"");
-        assertThat(footer).contains("href=\"/chat\"");
-        // Header and footer chat links are rendered for authenticated users only.
-        assertThat(nav).containsPattern(Pattern.compile(
-                "<li\\s+sec:authorize=\"isAuthenticated\\(\\)\"[^>]*>\\s*<a href=\"/chat\">Чат</a>"));
-        assertThat(footer).containsPattern(Pattern.compile(
-                "<a\\s+sec:authorize=\"isAuthenticated\\(\\)\"\\s+href=\"/chat\">Чат</a>"));
+        assertThat(nav).contains("href=\"/lk?tab=chat\"");
+        assertThat(footer).contains("href=\"/lk?tab=chat\"");
+        assertThat(nav).contains("sec:authorize=\"isAuthenticated()\"");
+        assertThat(nav).contains("<a href=\"/lk?tab=chat\">Чат</a>");
+        assertThat(footer).contains(
+                "<a sec:authorize=\"isAuthenticated()\" href=\"/lk?tab=chat\">Чат</a>");
     }
 
     @Test
@@ -37,31 +36,29 @@ class ChatNavigationTemplateTest {
         String nav = Files.readString(HEADER_NAV);
         String footer = Files.readString(FOOTER);
 
-        // Exactly one chat link per shared header/footer fragment, and every
-        // occurrence is covered by the authenticated-only guard checked above.
-        assertThat(countOccurrences(nav, "href=\"/chat\"")).isEqualTo(1);
-        assertThat(countOccurrences(footer, "href=\"/chat\"")).isEqualTo(1);
+        assertThat(countOccurrences(nav, "href=\"/lk?tab=chat\"")).isEqualTo(1);
+        assertThat(countOccurrences(footer, "href=\"/lk?tab=chat\"")).isEqualTo(1);
         assertThat(nav).doesNotContainPattern(
-                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/chat\"");
+                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/lk\\?tab=chat\"");
         assertThat(footer).doesNotContainPattern(
-                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/chat\"");
+                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/lk\\?tab=chat\"");
     }
 
     @Test
-    void cabinetProfileActionsContainsPlainChatLink() throws Exception {
+    void cabinetProfileActionsContainsChatFragmentButton() throws Exception {
         String lk = Files.readString(LK);
 
         assertThat(lk).contains("profile-actions");
         assertThat(lk).containsPattern(Pattern.compile(
-                "<a\\s+class=\"action-btn\"\\s+href=\"/chat\"\\s+sec:authorize=\"isAuthenticated\\(\\)\">"));
-        assertThat(lk).doesNotContainPattern(
-                "data-action=\"[^\"]+\"[^>]*href=\"/chat\"");
+                "<button\\s+class=\"action-btn\"\\s+id=\"user-chat\"\\s+type=\"button\">"));
+        assertThat(lk).contains("modules/chat.js");
+        assertThat(lk).doesNotContain("href=\"/lk?tab=chat\"");
 
         int actions = lk.indexOf("profile-actions");
-        int chatLink = lk.indexOf("href=\"/chat\"");
+        int chatButton = lk.indexOf("id=\"user-chat\"");
         int actionsEnd = lk.indexOf("</aside>", actions);
-        assertThat(chatLink).isGreaterThan(actions);
-        assertThat(chatLink).isLessThan(actionsEnd);
+        assertThat(chatButton).isGreaterThan(actions);
+        assertThat(chatButton).isLessThan(actionsEnd);
     }
 
     @Test

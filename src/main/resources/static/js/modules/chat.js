@@ -46,6 +46,11 @@
     }
 
     function buildPollUrl(afterId) {
+        var customUrl = thread.getAttribute('data-messages-url');
+        if (customUrl) {
+            return customUrl + (customUrl.indexOf('?') >= 0 ? '&' : '?')
+                + 'afterId=' + encodeURIComponent(String(afterId));
+        }
         var threadKind = thread.getAttribute('data-thread') || 'user';
         if (threadKind === 'admin') {
             var conversationId = thread.getAttribute('data-conversation-id');
@@ -54,7 +59,7 @@
                     + '/messages?afterId=' + encodeURIComponent(String(afterId));
             }
         }
-        return '/chat/messages?afterId=' + encodeURIComponent(String(afterId));
+        return '/lk/chat/messages?afterId=' + encodeURIComponent(String(afterId));
     }
 
     function collectInitialState() {
@@ -224,8 +229,22 @@
         init();
     }
 
+    function reset() {
+        if (pollTimer) {
+            window.clearInterval(pollTimer);
+            pollTimer = null;
+        }
+        polling = false;
+        thread = null;
+        messagesList = null;
+        emptyState = null;
+        seenIds = new Set();
+        maxId = 0;
+    }
+
     window.Chat = {
         init: init,
+        reset: reset,
         poll: poll,
         appendMessages: appendMessages,
         collectInitialState: collectInitialState,

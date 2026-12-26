@@ -51,7 +51,7 @@ class ChatTemplateTest {
                 "name=\"body\"",
                 "maxlength=\"4000\"",
                 "required",
-                "action=\"/chat/messages\"",
+                "action=\"/lk/chat/messages\"",
                 "method=\"post\"",
                 "chat-empty");
         assertThat(html).doesNotContain("chat-message--admin");
@@ -73,19 +73,28 @@ class ChatTemplateTest {
     }
 
     @Test
-    void chatPageLoadsPollingModuleAfterSharedScripts() throws Exception {
+    void chatFragmentDeclaresPollingContractAndLkLoadsChatModule() throws Exception {
         String html = processChat(List.of(), 0L);
 
-        assertThat(html).contains("/static/js/modules/chat.js", "data-thread=\"user\"", "data-chat-messages");
-        assertThat(html.indexOf("/static/js/modules/chat.js"))
-                .isGreaterThan(html.indexOf("/static/js/main.js"));
+        assertThat(html).contains(
+                "data-thread=\"user\"",
+                "data-messages-url=\"/lk/chat/messages\"",
+                "data-chat-messages");
+        String lk = Files.readString(Path.of("src/main/resources/templates/lk.html"));
+        assertThat(lk).contains("/static/js/modules/chat.js");
+        assertThat(lk.indexOf("/static/js/modules/chat.js"))
+                .isGreaterThan(lk.indexOf("/static/js/main.js"));
+        assertThat(lk).contains("id=\"user-chat\"");
+        String lkJs = Files.readString(Path.of("src/main/resources/static/js/lk.js"));
+        assertThat(lkJs).contains("/lk/chat");
     }
 
     @Test
     void chatTemplateHasNoInlineHandlersOrStyles() throws Exception {
-        String template = Files.readString(Path.of("src/main/resources/templates/chat.html"));
-
-        assertThat(template).doesNotContain("onclick=", " style=", "onsubmit=");
+        String template = Files.readString(Path.of("src/main/resources/templates/fragment-lk.html"));
+        int chatFragment = template.indexOf("th:fragment=\"chat-fragment\"");
+        assertThat(chatFragment).isGreaterThan(0);
+        assertThat(template.substring(chatFragment)).doesNotContain("onclick=", " style=", "onsubmit=");
     }
 
     @Test
@@ -93,7 +102,9 @@ class ChatTemplateTest {
         String js = Files.readString(Path.of("src/main/resources/static/js/modules/chat.js"));
 
         assertThat(js).contains(
-                "/chat/messages?afterId=",
+                "/lk/chat/messages?afterId=",
+                "data-messages-url",
+                "reset: reset",
                 "document.createElement",
                 "textContent",
                 "new Set()",
@@ -114,12 +125,11 @@ class ChatTemplateTest {
         String nav = Files.readString(Path.of("src/main/resources/templates/fragments/header/nav.html"));
         String footer = Files.readString(Path.of("src/main/resources/templates/fragments/footer/footer.html"));
 
-        assertThat(nav).containsPattern(
-                Pattern.compile("<li\\s+sec:authorize=\"isAuthenticated\\(\\)\"[^>]*>\\s*<a href=\"/chat\">Чат</a>"));
+        assertThat(nav).contains("sec:authorize=\"isAuthenticated()\"");
+        assertThat(nav).contains("<a href=\"/lk?tab=chat\">Чат</a>");
         assertThat(footer).contains(
-                "<a sec:authorize=\"isAuthenticated()\" href=\"/chat\">Чат</a>");
-        assertThat(lk).contains(
-                "<a class=\"action-btn\" href=\"/chat\" sec:authorize=\"isAuthenticated()\">");
+                "<a sec:authorize=\"isAuthenticated()\" href=\"/lk?tab=chat\">Чат</a>");
+        assertThat(lk).contains("id=\"user-chat\"");
         assertThat(lk).contains("profile-actions");
     }
 
@@ -135,6 +145,6 @@ class ChatTemplateTest {
         variables.put("chatMessages", messages);
         variables.put("unread", unread);
         variables.put("_csrf", new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "test-token"));
-        return engine.process("chat", new WebContext(exchange, Locale.ROOT, variables));
+        return engine.process("test/chat-fragment-wrapper", new WebContext(exchange, Locale.ROOT, variables));
     }
 }

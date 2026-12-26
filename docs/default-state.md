@@ -41,7 +41,7 @@
 | Feature / About / Classes / Chooseus / Videos / Review | `seed-home-collections.sql` | `HomeService.findAll()` | пустые состояния в шаблонах |
 | Gallery / Sketches | нет, пользовательский контент | `PageResult` | `media-grid__empty` |
 | Reviews | нет, пользовательский контент | `ReviewService` | `empty-reviews` |
-| Chat | нет, пользовательский контент | `ChatService` | «Напишите сообщение» на `/chat`, «Пока нет обращений» в `/admin/chat` |
+| Chat | нет, пользовательский контент | `ChatService` | «Напишите сообщение» в чате-фрагменте ЛК (`/lk?tab=chat`), «Пока нет обращений» в `/admin/chat` |
 
 ### Внутренний чат
 
