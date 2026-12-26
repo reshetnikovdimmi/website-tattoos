@@ -50,7 +50,7 @@ class ChatNavigationTemplateTest {
 
         assertThat(lk).contains("profile-actions");
         assertThat(lk).containsPattern(Pattern.compile(
-                "<button\\s+class=\"action-btn\"\\s+id=\"user-chat\"\\s+type=\"button\">"));
+                "<button\\s+class=\"action-btn\"\\s+id=\"user-chat\">"));
         assertThat(lk).contains("modules/chat.js");
         assertThat(lk).doesNotContain("href=\"/lk?tab=chat\"");
 

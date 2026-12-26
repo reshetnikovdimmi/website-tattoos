@@ -87,6 +87,7 @@ class ChatTemplateTest {
         assertThat(lk).contains("id=\"user-chat\"");
         String lkJs = Files.readString(Path.of("src/main/resources/static/js/lk.js"));
         assertThat(lkJs).contains("/lk/chat");
+        assertThat(lkJs).contains("hideContentHeader()", "showContentHeader()");
     }
 
     @Test

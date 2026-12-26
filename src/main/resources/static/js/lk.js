@@ -4,6 +4,7 @@
 --------------------*/
 $('#info').click(function(e) {
     resetChatPolling();
+    showContentHeader();
     $.get('/user-info', {}, function(data) {
         $(".content-body").html(data);
 
@@ -11,6 +12,7 @@ $('#info').click(function(e) {
 });
 $('#profile-editing').click(function(e) {
     resetChatPolling();
+    showContentHeader();
     $.get('/profile-editing', {}, function(data) {
         $(".content-body").html(data);
 
@@ -18,11 +20,20 @@ $('#profile-editing').click(function(e) {
 });
 $('#user-tattoos').click(function(e) {
     resetChatPolling();
+    showContentHeader();
     $.get('/user-tattoos', {}, function(data) {
         $(".content-body").html(data);
 
     });
 });
+
+function showContentHeader() {
+    $('.lk-content .content-header').removeClass('is-hidden');
+}
+
+function hideContentHeader() {
+    $('.lk-content .content-header').addClass('is-hidden');
+}
 
 function resetChatPolling() {
     if (window.Chat && typeof window.Chat.reset === 'function') {
@@ -32,6 +43,7 @@ function resetChatPolling() {
 
 function loadChatFragment() {
     resetChatPolling();
+    hideContentHeader();
     $.get('/lk/chat', {}, function(data) {
         $(".content-body").html(data);
         if (window.Chat && typeof window.Chat.init === 'function') {
