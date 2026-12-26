@@ -24,7 +24,7 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> 
 
     long countByConversation_IdAndSenderRoleAndReadByAdminFalse(Long conversationId, ChatSenderRole role);
 
-    @Modifying
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Transactional
     @Query("update ChatMessage m set m.readByUser = true "
             + "where m.conversation.id = :conversationId "
@@ -32,7 +32,7 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> 
             + "and m.readByUser = false")
     int markReadByUser(@Param("conversationId") Long conversationId);
 
-    @Modifying
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Transactional
     @Query("update ChatMessage m set m.readByAdmin = true "
             + "where m.conversation.id = :conversationId "
