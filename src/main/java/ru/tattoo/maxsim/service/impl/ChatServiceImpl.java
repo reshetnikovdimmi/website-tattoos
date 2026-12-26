@@ -31,22 +31,24 @@ public class ChatServiceImpl implements ChatService {
     private static final int MAX_BODY_LENGTH = 4000;
     private static final String EMPTY_MESSAGE = "Сообщение не может быть пустым";
     private static final String TOO_LONG_MESSAGE = "Сообщение слишком длинное";
-    private static final String CLOSED_CONVERSATION_MESSAGE = "Диалог закрыт";
     private static final String RATE_LIMIT_MESSAGE = "Слишком много сообщений. Попробуйте позже.";
 
     private final ChatConversationRepository conversationRepository;
     private final ChatMessageRepository messageRepository;
     private final UserRepository userRepository;
     private final ChatRateLimitService rateLimitService;
+    private final ChatUserMessageWriter userMessageWriter;
 
     public ChatServiceImpl(ChatConversationRepository conversationRepository,
                            ChatMessageRepository messageRepository,
                            UserRepository userRepository,
-                           ChatRateLimitService rateLimitService) {
+                           ChatRateLimitService rateLimitService,
+                           ChatUserMessageWriter userMessageWriter) {
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
         this.rateLimitService = rateLimitService;
+        this.userMessageWriter = userMessageWriter;
     }
 
     @Override
@@ -65,36 +67,19 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
-    @Transactional
     public ChatMessageDto sendUserMessage(String login, String body) {
         String text = normalizeBody(body);
         if (!rateLimitService.tryAcquire(login)) {
             throw new ValidationException(RATE_LIMIT_MESSAGE);
         }
-        User user = userRepository.findByLogin(login)
-                .orElseThrow(() -> new EntityNotFoundException("Пользователь не найден: " + login));
-        LocalDateTime now = LocalDateTime.now();
-        ChatConversation conversation = conversationRepository.findByUser_Login(login).orElse(null);
-        if (conversation == null) {
-            conversation = new ChatConversation(null, user, ChatConversationStatus.OPEN, now, now, now);
-        }
-        if (conversation.getStatus() == ChatConversationStatus.CLOSED) {
-            throw new ValidationException(CLOSED_CONVERSATION_MESSAGE);
-        }
-        conversation.setLastMessageAt(now);
+        ChatMessage message;
         try {
-            conversationRepository.save(conversation);
+            message = userMessageWriter.writeUserMessage(login, text);
         } catch (DataIntegrityViolationException ex) {
-            conversation = conversationRepository.findByUser_Login(login)
-                    .orElseThrow(() -> ex);
-            if (conversation.getStatus() == ChatConversationStatus.CLOSED) {
-                throw new ValidationException(CLOSED_CONVERSATION_MESSAGE);
-            }
-            conversation.setLastMessageAt(now);
+            // The writer's transaction has already been rolled back; retry in a fresh one,
+            // where the concurrently committed conversation is visible.
+            message = userMessageWriter.writeUserMessage(login, text);
         }
-        ChatMessage message = new ChatMessage(null, conversation, user, ChatSenderRole.USER,
-                text, true, false, now);
-        messageRepository.save(message);
         return toDto(message);
     }
 

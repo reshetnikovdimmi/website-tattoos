@@ -19,6 +19,7 @@ import ru.tattoo.maxsim.repository.ChatConversationRepository;
 import ru.tattoo.maxsim.repository.ChatMessageRepository;
 import ru.tattoo.maxsim.repository.UserRepository;
 import ru.tattoo.maxsim.service.impl.ChatServiceImpl;
+import ru.tattoo.maxsim.service.impl.ChatUserMessageWriter;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -46,7 +47,10 @@ class ChatServiceTest {
     private ChatRateLimitService rateLimitService;
 
     private ChatServiceImpl service() {
-        return new ChatServiceImpl(conversationRepository, messageRepository, userRepository, rateLimitService);
+        ChatUserMessageWriter writer = new ChatUserMessageWriter(
+                conversationRepository, messageRepository, userRepository);
+        return new ChatServiceImpl(
+                conversationRepository, messageRepository, userRepository, rateLimitService, writer);
     }
 
     @Test
@@ -192,13 +196,15 @@ class ChatServiceTest {
                 .thenReturn(Optional.empty())
                 .thenReturn(Optional.of(existing));
         when(conversationRepository.save(any(ChatConversation.class)))
-                .thenThrow(new DataIntegrityViolationException("duplicate user_id"));
+                .thenThrow(new DataIntegrityViolationException("duplicate user_id"))
+                .thenAnswer(invocation -> invocation.getArgument(0));
         ArgumentCaptor<ChatMessage> messageCaptor = ArgumentCaptor.forClass(ChatMessage.class);
 
         ChatMessageDto result = service().sendUserMessage("client", "Привет");
 
         assertThat(result.body()).isEqualTo("Привет");
         verify(conversationRepository, times(2)).findByUser_Login("client");
+        verify(conversationRepository, times(2)).save(any(ChatConversation.class));
         verify(messageRepository).save(messageCaptor.capture());
         assertThat(messageCaptor.getValue().getConversation()).isSameAs(existing);
     }
