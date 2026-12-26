@@ -1,0 +1,191 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-booking-tables
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: booking_service_item
+      changes:
+        - createTable:
+            tableName: booking_service_item
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255) character set utf8mb4 collate utf8mb4_unicode_ci
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: longtext
+              - column:
+                  name: duration_minutes
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_from
+                  type: int
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: display_order
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: create-work-schedule-table
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: work_schedule
+      changes:
+        - createTable:
+            tableName: work_schedule
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: day_of_week
+                  type: int
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_work_schedule_day
+              - column:
+                  name: start_time
+                  type: time
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: time
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: create-booking-table
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: booking
+      changes:
+        - createTable:
+            tableName: booking
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: service_item_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+              - column:
+                  name: client_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: client_phone
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: client_email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_at
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_at
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: longtext
+              - column:
+                  name: admin_comment
+                  type: longtext
+              - column:
+                  name: created_at
+                  type: timestamp
+              - column:
+                  name: updated_at
+                  type: timestamp
+        - addForeignKeyConstraint:
+            baseTableName: booking
+            baseColumnNames: service_item_id
+            constraintName: fk_booking_service_item
+            referencedTableName: booking_service_item
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            baseTableName: booking
+            baseColumnNames: user_id
+            constraintName: fk_booking_user
+            referencedTableName: user
+            referencedColumnNames: id
+        - createIndex:
+            tableName: booking
+            indexName: idx_booking_interval
+            columns:
+              - column:
+                  name: start_at
+              - column:
+                  name: end_at
+        - createIndex:
+            tableName: booking
+            indexName: idx_booking_user
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            tableName: booking
+            indexName: idx_booking_status
+            columns:
+              - column:
+                  name: status

@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-booking-defaults
+      author: Dmitrii
+      changes:
+        - sqlFile:
+            path: db/changelog/changeset/seed-booking-defaults.sql
+            encoding: UTF-8

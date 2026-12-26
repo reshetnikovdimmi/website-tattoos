@@ -69,3 +69,7 @@ databaseChangeLog:
       file: db/changelog/changeset/seed-home-collections.yaml
   - include:
       file: db/changelog/changeset/create-chat-tables.yaml
+  - include:
+      file: db/changelog/changeset/create-booking-tables.yaml
+  - include:
+      file: db/changelog/changeset/seed-booking-defaults.yaml
