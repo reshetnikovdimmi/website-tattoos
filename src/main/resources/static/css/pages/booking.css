@@ -29,3 +29,17 @@
 .booking-status { display: inline-block; padding: 4px 9px; border-radius: 999px; background: rgba(228,56,28,.12); color: #f0b0a4; font-size: 11px; font-weight: 700; letter-spacing: .4px; }
 .booking-cancel { padding: 7px 11px; border: 1px solid rgba(220,53,69,.4); border-radius: 8px; background: rgba(220,53,69,.1); color: #f09aa4; font-size: 12px; cursor: pointer; }
 @media (max-width: 640px) { .booking-grid { grid-template-columns: 1fr; } .lk-booking-card { flex-direction: column; align-items: flex-start; } .lk-booking-card__side { align-items: flex-start; } .booking-section { padding: 90px 0 60px; } }
+
+
+.booking-section--lk { padding: 0; background: transparent; min-height: 0; }
+.booking-section--lk .container { max-width: none; padding: 0; }
+.booking-section--lk .booking-page { max-width: none; }
+.lk-schedule-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(17,17,19,.82); }
+.lk-schedule-table { width: 100%; border-collapse: collapse; min-width: 820px; }
+.lk-schedule-table th, .lk-schedule-table td { padding: 14px 10px; border: 1px solid rgba(255,255,255,.07); text-align: center; vertical-align: middle; }
+.lk-schedule-table thead th { color: #f2f2f5; font-family: "Oswald", sans-serif; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; background: rgba(255,255,255,.03); }
+.lk-schedule-time { color: #8f8fa8; font-family: "Oswald", sans-serif; font-size: 13px; }
+.lk-schedule-hours { display: block; color: #f0b0a4; font-family: "Oswald", sans-serif; font-size: 15px; letter-spacing: .4px; }
+.lk-schedule-day { margin: 4px 0 0; color: var(--color-primary); font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.lk-schedule-off { color: #6f6f82; font-size: 12px; }
+.lk-schedule-empty { padding: 30px; text-align: center; color: var(--color-gray); border: 1px dashed rgba(255,255,255,.12); border-radius: 12px; }

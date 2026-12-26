@@ -57,9 +57,32 @@ $('#user-chat').click(function(e) {
     loadChatFragment();
 });
 
+function loadAjaxFragment(url, selector) {
+    resetChatPolling();
+    hideContentHeader();
+    $.get(url, {}, function(data) {
+        $(".content-body").html(data);
+    });
+}
+
+$('#user-bookings').click(function(e) {
+    e.preventDefault();
+    loadAjaxFragment('/lk/bookings');
+});
+
+$('#user-schedule').click(function(e) {
+    e.preventDefault();
+    loadAjaxFragment('/lk/schedule');
+});
+
 $(function() {
-    if (new URLSearchParams(window.location.search).get('tab') === 'chat') {
+    var tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'chat') {
         loadChatFragment();
+    } else if (tab === 'bookings') {
+        loadAjaxFragment('/lk/bookings');
+    } else if (tab === 'schedule') {
+        loadAjaxFragment('/lk/schedule');
     }
 });
 

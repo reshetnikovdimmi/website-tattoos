@@ -17,12 +17,12 @@ public class LkBookingController {
     @GetMapping("/lk/bookings")
     public String page(Model model, Principal principal) {
         model.addAttribute("bookings", bookingService.findByUser(principal.getName()));
-        return "lk-bookings";
+        return "fragment-lk::bookings-fragment";
     }
 
     @PostMapping("/lk/bookings/{id}/cancel")
     public String cancel(@PathVariable long id, Principal principal) {
         bookingService.cancelByUser(id, principal.getName());
-        return "redirect:/lk/bookings";
+        return "redirect:/lk?tab=bookings";
     }
 }

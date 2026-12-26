@@ -31,7 +31,7 @@
 
 /* Pages */
 @import 'pages/error.css';
-@import 'pages/admin-common.css?v=7';
+@import 'pages/admin-common.css?v=8';
 @import 'pages/gallery.css';
 @import 'pages/blog.css';
 @import 'pages/hero.css?v=5';
@@ -51,7 +51,7 @@
 @import 'pages/lk-redesign.css?v=7';
 @import 'pages/mail.css?v=1';
 @import 'pages/backup.css';
-@import 'pages/booking.css?v=1';
+@import 'pages/booking.css?v=2';
 @import 'pages/admin-booking.css?v=1';
 @import 'pages/chat.css?v=2';
 @import 'pages/admin-chat.css?v=1';

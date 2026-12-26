@@ -550,18 +550,20 @@
     background: rgba(0, 0, 0, 0.2);
     padding: 5px;
     border-radius: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     border: 1px solid rgba(228, 56, 28, 0.1);
 }
 
 .nav-pills-dark .nav-item {
     list-style: none;
     margin: 0;
+    flex: 0 0 auto;
 }
 
 .nav-pills-dark .nav-link {
     display: block;
-    padding: 14px 30px;
+    padding: 12px 14px;
     background: #1e1e1e;
     border: none;
     border-bottom: 2px solid transparent;
@@ -573,11 +575,12 @@
 
 .nav-pills-dark .nav-link p {
     margin: 0;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     font-family: "Oswald", sans-serif;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: .8px;
+    white-space: nowrap;
     color: #8f8fa8;
     transition: all 0.3s ease;
 }

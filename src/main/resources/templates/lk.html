@@ -21,7 +21,7 @@
     <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
     <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
-    <link rel="stylesheet" th:href="@{/static/css/main.css(v=50)}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=51)}" type="text/css">
 </head>
 <body>
 <!-- Header Section Begin -->
@@ -82,9 +82,12 @@
                         <button class="action-btn" id="user-chat">
                             <i class="fa fa-comments-o" aria-hidden="true"></i> Чат
                         </button>
-                        <a class="action-btn" href="/lk/bookings">
+                        <button class="action-btn" id="user-bookings">
                             <i class="fa fa-calendar-o" aria-hidden="true"></i> Мои записи
-                        </a>
+                        </button>
+                        <button class="action-btn" id="user-schedule">
+                            <i class="fa fa-calendar" aria-hidden="true"></i> Расписание
+                        </button>
                         <!-- H1 FIX: Logout via POST with CSRF token -->
                         <form th:action="@{/logout}" method="post" class="logout-form-inline">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
@@ -124,5 +127,5 @@
 
 <!-- Js Plugins & Modules -->
 <div th:replace="~{fragments/scripts :: scripts}"></div>
-<script type="text/javascript" th:src="@{/static/js/lk.js(v=4)}"></script>
+<script type="text/javascript" th:src="@{/static/js/lk.js(v=5)}"></script>
 <script type="text/javascript" th:src="@{/static/js/modules/chat.js(v=2)}"></script>

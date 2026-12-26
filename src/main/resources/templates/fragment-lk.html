@@ -552,5 +552,77 @@
 <!-- Chat Section End -->
 </div>
 
-</body>
+
+<!-- ================= ФРАГМЕНТ: МОИ ЗАПИСИ (bookings-fragment) ================= -->
+<div class="lk-bookings-fragment" th:fragment="bookings-fragment">
+<section class="booking-section booking-section--lk">
+    <div class="container">
+        <div class="booking-page">
+            <header class="booking-head">
+                <span class="booking-eyebrow">R1-TATTOO / МОИ ЗАПИСИ</span>
+                <h1>Мои записи</h1>
+                <p>Ваши заявки на сеансы и их статусы.</p>
+                <a href="/lk" class="booking-back"><i class="fa fa-arrow-left"></i> В личный кабинет</a>
+            </header>
+            <div class="booking-empty" th:if="${bookings == null or #lists.isEmpty(bookings)}">
+                <i class="fa fa-calendar-o"></i>
+                <h2>У вас пока нет записей</h2>
+                <a href="/booking" class="booking-submit">Записаться</a>
+            </div>
+            <div class="lk-bookings" th:if="${bookings != null and !#lists.isEmpty(bookings)}">
+                <article class="lk-booking-card" th:each="booking : ${bookings}">
+                    <div>
+                        <h3 th:text="${booking.serviceItem.title}">Услуга</h3>
+                        <p th:text="${#temporals.format(booking.startAt, 'dd.MM.yyyy HH:mm')}">01.01.2026 10:00</p>
+                        <p th:text="${booking.endAt != null ? 'до ' + #temporals.format(booking.endAt, 'HH:mm') : ''}">до 11:00</p>
+                    </div>
+                    <div class="lk-booking-card__side">
+                        <span class="booking-status" th:text="${booking.status.name()}">PENDING</span>
+                        <form th:if="${booking.status.name() == 'PENDING' or booking.status.name() == 'CONFIRMED'}"
+                              th:action="@{/lk/bookings/{id}/cancel(id=${booking.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit" class="booking-cancel">Отменить</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- ================= ФРАГМЕНТ: РАСПИСАНИЕ (schedule-fragment) ================= -->
+<div class="lk-schedule-fragment" th:fragment="schedule-fragment">
+    <div class="section-header">
+        <h3><i class="fa fa-calendar"></i> Расписание работы</h3>
+    </div>
+    <div class="lk-schedule-empty" th:if="${schedules == null or #lists.isEmpty(schedules)}">
+        <p>Расписание пока не заполнено.</p>
+    </div>
+    <div class="lk-schedule-wrap" th:if="${schedules != null and !#lists.isEmpty(schedules)}">
+        <table class="lk-schedule-table">
+            <thead>
+            <tr>
+                <th>Время</th>
+                <th th:each="day : ${#numbers.sequence(1, 7)}"
+                    th:text="${day == 1 ? 'Понедельник' : (day == 2 ? 'Вторник' : (day == 3 ? 'Среда' : (day == 4 ? 'Четверг' : (day == 5 ? 'Пятница' : (day == 6 ? 'Суббота' : 'Воскресенье')))))} ">Пн</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="lk-schedule-time">График</td>
+                <td th:each="day : ${#numbers.sequence(1, 7)}" th:with="s=${schedulesByDay[day]}">
+                    <th:block th:if="${s != null and s.active}">
+                        <span class="lk-schedule-hours"
+                              th:text="${#temporals.format(s.startTime, 'HH:mm') + ' – ' + #temporals.format(s.endTime, 'HH:mm')}">10:00 – 20:00</span>
+                        <h6 class="lk-schedule-day">Рабочий день</h6>
+                    </th:block>
+                    <span class="lk-schedule-off" th:if="${s == null or !s.active}">Выходной</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 </html>

@@ -12,8 +12,9 @@
 | `GET /booking` | публично | форма записи |
 | `GET /booking/slots?date=YYYY-MM-DD&serviceId=1` | публично | JSON свободных слотов |
 | `POST /booking` | публично | создание заявки, редирект на `/booking` |
-| `GET /lk/bookings` | USER | мои записи |
-| `POST /lk/bookings/{id}/cancel` | USER | отмена своей будущей записи |
+| `GET /lk/bookings` | USER | HTML-фрагмент «Мои записи» для `.content-body` в `/lk` (вкладка `?tab=bookings`) |
+| `POST /lk/bookings/{id}/cancel` | USER | отмена своей будущей записи, редирект на `/lk?tab=bookings` |
+| `GET /lk/schedule` | USER | HTML-фрагмент недельного расписания в `/lk` (вкладка `?tab=schedule`) |
 | `GET /admin/bookings` | ADMIN | fragment-вкладка заявок |
 | `POST /admin/bookings/{id}/status` | ADMIN | смена статуса и комментарий |
 | `GET /admin/booking-services`, `POST /save`, `POST /{id}/delete` | ADMIN | услуги (удаление — деактивация) |
@@ -46,7 +47,7 @@ CONFIRMED → COMPLETED | CANCELLED
 
 ## Тексты и стили
 
-- шаблоны: `booking.html`, `lk-bookings.html`, `fragment-admin/bookings.html`, `fragment-admin/booking-services.html`, `fragment-admin/schedule.html`;
+- шаблоны: `booking.html`, `fragment-lk.html` (фрагменты `bookings-fragment`, `schedule-fragment`), `fragment-admin/bookings.html`, `fragment-admin/booking-services.html`, `fragment-admin/schedule.html`;
 - стили: `static/css/pages/booking.css`, `static/css/pages/admin-booking.css`;
 - JS выбора слотов: `static/js/modules/booking.js`.
 
