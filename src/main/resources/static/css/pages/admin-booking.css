@@ -35,3 +35,8 @@
 .admin-schedule-slot:hover { background: rgba(228,56,28,.2); }
 .admin-schedule-slot__login { color: #fff; font-weight: 700; }
 .admin-schedule-slot__status { color: #f0b0a4; font-size: 9px; letter-spacing: .4px; }
+
+
+.admin-schedule-slots { margin-top: 28px; }
+.admin-schedule-slots-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.admin-schedule-slots-head .admin-schedule-hours-title { margin: 0; }
