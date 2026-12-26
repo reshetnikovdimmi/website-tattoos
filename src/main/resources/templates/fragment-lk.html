@@ -577,7 +577,7 @@
                         <p th:text="${booking.endAt != null ? 'до ' + #temporals.format(booking.endAt, 'HH:mm') : ''}">до 11:00</p>
                     </div>
                     <div class="lk-booking-card__side">
-                        <span class="booking-status" th:text="${booking.status.name()}">PENDING</span>
+                        <span class="booking-status" th:text="${booking.status.label}">Новая</span>
                         <form th:if="${booking.status.name() == 'PENDING' or booking.status.name() == 'CONFIRMED'}"
                               th:action="@{/lk/bookings/{id}/cancel(id=${booking.id})}" method="post">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">

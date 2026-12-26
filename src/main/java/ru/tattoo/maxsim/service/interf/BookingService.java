@@ -18,4 +18,6 @@ public interface BookingService {
     Booking updateStatus(long bookingId, BookingStatus status, String adminComment);
 
     void delete(long bookingId);
+
+    Booking updateDuration(long bookingId, int durationMinutes);
 }

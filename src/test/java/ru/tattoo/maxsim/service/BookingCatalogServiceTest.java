@@ -3,6 +3,7 @@ package ru.tattoo.maxsim.service;
 import org.junit.jupiter.api.Test;
 import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.model.BookingServiceItem;
+import ru.tattoo.maxsim.repository.BookingRepository;
 import ru.tattoo.maxsim.repository.BookingServiceItemRepository;
 import ru.tattoo.maxsim.service.impl.BookingCatalogServiceImpl;
 
@@ -18,7 +19,7 @@ import static org.mockito.Mockito.when;
 class BookingCatalogServiceTest {
 
     private final BookingServiceItemRepository repository = mock(BookingServiceItemRepository.class);
-    private final BookingCatalogServiceImpl service = new BookingCatalogServiceImpl(repository);
+    private final BookingCatalogServiceImpl service = new BookingCatalogServiceImpl(repository, mock(BookingRepository.class));
 
     @Test
     void deactivateKeepsItemInDatabase() {

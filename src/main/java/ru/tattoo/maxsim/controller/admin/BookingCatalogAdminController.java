@@ -30,9 +30,16 @@ public class BookingCatalogAdminController {
         return "fragment-admin/booking-services::services";
     }
 
+    @PostMapping("/{id}/toggle")
+    public String toggle(@PathVariable long id, @RequestParam boolean active, Model model) {
+        catalogService.setActive(id, active);
+        populate(model);
+        return "fragment-admin/booking-services::services";
+    }
+
     @PostMapping("/{id}/delete")
-    public String deactivate(@PathVariable long id, Model model) {
-        catalogService.deactivate(id);
+    public String delete(@PathVariable long id, Model model) {
+        catalogService.delete(id);
         populate(model);
         return "fragment-admin/booking-services::services";
     }

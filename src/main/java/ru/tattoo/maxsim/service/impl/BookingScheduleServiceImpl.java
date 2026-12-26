@@ -159,7 +159,8 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
                                 overlap.getClientName(),
                                 overlap.getServiceItem() == null ? null : overlap.getServiceItem().getTitle(),
                                 overlap.getClientPhone(), overlap.getClientEmail(),
-                                overlap.getComment(), overlap.getAdminComment()));
+                                overlap.getComment(), overlap.getAdminComment(),
+                                overlap.getServiceItem() == null ? null : overlap.getServiceItem().getDurationMinutes()));
                         continue;
                     }
                 }

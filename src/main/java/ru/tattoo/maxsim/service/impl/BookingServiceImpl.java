@@ -169,6 +169,25 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
+    public Booking updateDuration(long bookingId, int durationMinutes) {
+        if (durationMinutes <= 0) {
+            throw new ValidationException("Длительность услуги должна быть больше нуля");
+        }
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new EntityNotFoundException("Запись не найдена: " + bookingId));
+        BookingServiceItem item = booking.getServiceItem();
+        if (item != null) {
+            item.setDurationMinutes(durationMinutes);
+            serviceItemRepository.save(item);
+        }
+        if (booking.getStartAt() != null) {
+            booking.setEndAt(booking.getStartAt().plusMinutes(durationMinutes));
+        }
+        return bookingRepository.save(booking);
+    }
+
+    @Override
+    @Transactional
     public void delete(long bookingId) {
         if (!bookingRepository.existsById(bookingId)) {
             throw new EntityNotFoundException("Запись не найдена: " + bookingId);

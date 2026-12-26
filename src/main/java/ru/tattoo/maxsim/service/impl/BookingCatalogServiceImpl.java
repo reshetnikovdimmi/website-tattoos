@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import ru.tattoo.maxsim.exceptions.ValidationException;
 import ru.tattoo.maxsim.model.BookingServiceItem;
+import ru.tattoo.maxsim.repository.BookingRepository;
 import ru.tattoo.maxsim.repository.BookingServiceItemRepository;
 import ru.tattoo.maxsim.service.interf.BookingCatalogService;
 
@@ -15,9 +16,11 @@ import java.util.List;
 public class BookingCatalogServiceImpl implements BookingCatalogService {
 
     private final BookingServiceItemRepository repository;
+    private final BookingRepository bookingRepository;
 
-    public BookingCatalogServiceImpl(BookingServiceItemRepository repository) {
+    public BookingCatalogServiceImpl(BookingServiceItemRepository repository, BookingRepository bookingRepository) {
         this.repository = repository;
+        this.bookingRepository = bookingRepository;
     }
 
     @Override
@@ -54,5 +57,25 @@ public class BookingCatalogServiceImpl implements BookingCatalogService {
                 .orElseThrow(() -> new EntityNotFoundException("Услуга не найдена: " + id));
         item.setActive(false);
         repository.save(item);
+    }
+
+    @Override
+    @Transactional
+    public void setActive(long id, boolean active) {
+        BookingServiceItem item = repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Услуга не найдена: " + id));
+        item.setActive(active);
+        repository.save(item);
+    }
+
+    @Override
+    @Transactional
+    public void delete(long id) {
+        BookingServiceItem item = repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Услуга не найдена: " + id));
+        if (bookingRepository.existsByServiceItemId(id)) {
+            throw new ValidationException("Нельзя удалить услугу: по ней уже есть записи");
+        }
+        repository.delete(item);
     }
 }

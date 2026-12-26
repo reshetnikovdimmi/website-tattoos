@@ -12,4 +12,8 @@ public interface BookingCatalogService {
     BookingServiceItem save(BookingServiceItem item);
 
     void deactivate(long id);
+
+    void setActive(long id, boolean active);
+
+    void delete(long id);
 }

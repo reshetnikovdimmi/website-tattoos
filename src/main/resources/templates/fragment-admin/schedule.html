@@ -85,9 +85,9 @@
                                 class="lk-schedule-cell"
                                 th:classappend="${cell.status == 'OFF' ? ' lk-schedule-cell--off' : (cell.status == 'BUSY' ? ' lk-schedule-cell--busy' : (cell.status == 'PAST' ? ' lk-schedule-cell--past' : ' lk-schedule-cell--free'))}">
                                 <button th:if="${cell.status == 'BUSY'}" type="button" class="admin-schedule-slot"
-                                        th:attr="data-booking-id=${cell.bookingId}, data-status=${cell.bookingStatus}, data-login=${cell.clientLogin}, data-client=${cell.clientName}, data-service=${cell.serviceTitle}, data-phone=${cell.clientPhone}, data-email=${cell.clientEmail}, data-comment=${cell.comment}, data-admin-comment=${cell.adminComment}">
+                                        th:attr="data-booking-id=${cell.bookingId}, data-status=${cell.bookingStatus}, data-login=${cell.clientLogin}, data-client=${cell.clientName}, data-service=${cell.serviceTitle}, data-phone=${cell.clientPhone}, data-email=${cell.clientEmail}, data-comment=${cell.comment}, data-admin-comment=${cell.adminComment}, data-duration=${cell.serviceDuration}">
                                     <span class="admin-schedule-slot__login" th:text="${cell.clientLogin}">client</span>
-                                    <span class="admin-schedule-slot__status" th:text="${cell.bookingStatus}">PENDING</span>
+                                    <span class="admin-schedule-slot__status" th:text="${cell.bookingStatusLabel}">Новая</span>
                                 </button>
                                 <span th:if="${cell.status == 'FREE'}" class="lk-schedule-free">Свободно</span>
                             </td>
@@ -119,9 +119,13 @@
                         <p>Телефон: <span id="admin-bm-phone"></span> · Email: <span id="admin-bm-email"></span></p>
                         <p>Комментарий клиента: <span id="admin-bm-comment-client"></span></p>
                         <div class="booking-field">
+                            <label for="admin-bm-duration">Продолжительность услуги, мин</label>
+                            <input id="admin-bm-duration" type="number" name="durationMinutes" min="15" step="15" required>
+                        </div>
+                        <div class="booking-field">
                             <label for="admin-bm-status">Статус</label>
                             <select id="admin-bm-status" name="status" required>
-                                <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}">PENDING</option>
+                                <option th:each="status : ${statuses}" th:value="${status}" th:text="${status.label}">Новая</option>
                             </select>
                         </div>
                         <div class="booking-field">

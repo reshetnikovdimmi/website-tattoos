@@ -6,37 +6,64 @@
         <div class="container">
             <div class="section-title-modern text-center">
                 <h2>Услуги для записи</h2>
-                <p>Добавляйте услуги и управляйте их доступностью</p>
+                <p>Слева — форма ввода услуги, справа — все услуги</p>
             </div>
-            <div class="admin-services-list">
-                <article class="admin-service" th:each="service : ${services}">
-                    <div>
-                        <h3 th:text="${service.title}">Услуга</h3>
-                        <p th:text="${service.durationMinutes + ' мин'}">60 мин</p>
-                        <p th:if="${service.description != null}" th:text="${service.description}">Описание</p>
-                        <span class="booking-status" th:text="${service.active ? 'ACTIVE' : 'INACTIVE'}">ACTIVE</span>
-                    </div>
-                    <form class="app-form" th:action="@{/admin/booking-services/{id}/delete(id=${service.id})}" method="post"
+            <div class="booking-services-layout">
+                <div class="booking-services-form-col">
+                    <form class="booking-admin-form app-form" th:action="@{/admin/booking-services/save}" method="post"
                           onsubmit="submitForm(event)" data-fragment-name="services" data-container-selector="#adminTabContent">
                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                        <button type="submit" class="booking-cancel" th:disabled="${!service.active}">Отключить</button>
+                        <h3>Добавить услугу</h3>
+                        <label>Название
+                            <input type="text" name="title" placeholder="Например: Тату-сеанс" required>
+                        </label>
+                        <label>Продолжительность, мин
+                            <input type="number" name="durationMinutes" placeholder="60" min="15" step="15" required>
+                        </label>
+                        <label>Цена от
+                            <input type="number" name="priceFrom" placeholder="Необязательно">
+                        </label>
+                        <label>Порядок
+                            <input type="number" name="displayOrder" placeholder="0" value="0">
+                        </label>
+                        <label>Описание
+                            <textarea name="description" rows="3" placeholder="Краткое описание услуги"></textarea>
+                        </label>
+                        <input type="hidden" name="active" value="true">
+                        <button type="submit" class="admin-btn">Сохранить услугу</button>
                     </form>
-                </article>
-            </div>
-            <form class="booking-admin-form app-form" th:action="@{/admin/booking-services/save}" method="post"
-                  onsubmit="submitForm(event)" data-fragment-name="services" data-container-selector="#adminTabContent">
-                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <h3>Добавить услугу</h3>
-                <div class="booking-grid">
-                    <input type="text" name="title" placeholder="Название" required>
-                    <input type="number" name="durationMinutes" placeholder="Длительность, мин" min="15" step="15" required>
-                    <input type="number" name="priceFrom" placeholder="Цена от">
-                    <input type="number" name="displayOrder" placeholder="Порядок" value="0">
                 </div>
-                <textarea name="description" rows="2" placeholder="Описание"></textarea>
-                <input type="hidden" name="active" value="true">
-                <button type="submit" class="admin-btn">Сохранить услугу</button>
-            </form>
+                <div class="booking-services-list-col">
+                    <h3 class="booking-services-col-title">Все услуги</h3>
+                    <div class="booking-empty" th:if="${services == null or #lists.isEmpty(services)}">
+                        <p>Услуг пока нет.</p>
+                    </div>
+                    <div class="admin-services-list" th:if="${services != null and !#lists.isEmpty(services)}">
+                        <article class="admin-service" th:each="service : ${services}">
+                            <div class="admin-service__info">
+                                <h3 th:text="${service.title}">Услуга</h3>
+                                <p th:text="${service.durationMinutes + ' мин'}">60 мин</p>
+                                <p th:if="${service.description != null}" th:text="${service.description}">Описание</p>
+                                <span class="booking-status" th:classappend="${service.active ? '' : ' booking-status--inactive'}"
+                                      th:text="${service.active ? 'Активна' : 'Отключена'}">Активна</span>
+                            </div>
+                            <div class="admin-service__actions">
+                                <form class="app-form" th:action="@{/admin/booking-services/{id}/toggle(id=${service.id})}" method="post"
+                                      onsubmit="submitForm(event)" data-fragment-name="services" data-container-selector="#adminTabContent">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <input type="hidden" name="active" th:value="${!service.active}">
+                                    <button type="submit" class="admin-btn" th:text="${service.active ? 'Отключить' : 'Включить'}">Отключить</button>
+                                </form>
+                                <form class="app-form" th:action="@{/admin/booking-services/{id}/delete(id=${service.id})}" method="post"
+                                      onsubmit="submitForm(event)" data-fragment-name="services" data-container-selector="#adminTabContent">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <button type="submit" class="booking-cancel">Удалить</button>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 </div>

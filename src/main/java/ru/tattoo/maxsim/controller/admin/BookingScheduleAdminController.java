@@ -51,8 +51,12 @@ public class BookingScheduleAdminController {
     public String updateBookingStatus(@PathVariable long id,
                                       @RequestParam BookingStatus status,
                                       @RequestParam(required = false) String adminComment,
+                                      @RequestParam(required = false) Integer durationMinutes,
                                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate week,
                                       Model model) {
+        if (durationMinutes != null) {
+            bookingService.updateDuration(id, durationMinutes);
+        }
         bookingService.updateStatus(id, status, adminComment);
         populate(model, week);
         return "fragment-admin/schedule::schedule";

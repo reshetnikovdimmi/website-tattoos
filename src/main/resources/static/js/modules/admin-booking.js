@@ -24,6 +24,7 @@
         $('#admin-bm-phone').text(data.phone || '—');
         $('#admin-bm-email').text(data.email || '—');
         $('#admin-bm-comment-client').text(data.comment || '—');
+        $('#admin-bm-duration').val(data.duration || '');
         $('#admin-bm-status').val(data.status || 'PENDING');
         $('#admin-bm-admin-comment').val(data.adminComment || '');
         $('#admin-bm-delete').attr('data-booking-id', data.bookingId);

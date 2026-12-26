@@ -40,3 +40,14 @@
 .admin-schedule-slots { margin-top: 28px; }
 .admin-schedule-slots-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .admin-schedule-slots-head .admin-schedule-hours-title { margin: 0; }
+
+
+.booking-services-layout { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.2fr); gap: 22px; align-items: start; }
+.booking-admin-form label { display: flex; flex-direction: column; gap: 5px; color: #d7d7e0; font-size: 12px; font-weight: 600; }
+.booking-services-col-title { color: #f2f2f5; font-family: "Oswald", sans-serif; font-size: 16px; letter-spacing: .8px; text-transform: uppercase; margin: 0 0 12px; }
+.admin-service { align-items: flex-start; }
+.admin-service__info { min-width: 0; }
+.admin-service__actions { display: flex; flex-direction: column; gap: 8px; }
+.admin-service__actions .admin-btn { white-space: nowrap; }
+.booking-status--inactive { background: rgba(255,255,255,.08); color: #9a9aa8; }
+@media (max-width: 900px) { .booking-services-layout { grid-template-columns: 1fr; } }
