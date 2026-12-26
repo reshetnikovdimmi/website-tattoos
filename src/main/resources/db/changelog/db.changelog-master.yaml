@@ -67,3 +67,5 @@ databaseChangeLog:
       file: db/changelog/changeset/seed-backup-settings.yaml
   - include:
       file: db/changelog/changeset/seed-home-collections.yaml
+  - include:
+      file: db/changelog/changeset/create-chat-tables.yaml

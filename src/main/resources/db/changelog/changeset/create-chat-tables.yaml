@@ -1,0 +1,185 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-chat-conversation-table
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: chat_conversation
+      changes:
+        - createTable:
+            tableName: chat_conversation
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: "OPEN"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+              - column:
+                  name: updated_at
+                  type: timestamp
+              - column:
+                  name: last_message_at
+                  type: timestamp
+        - addUniqueConstraint:
+            tableName: chat_conversation
+            columnNames: user_id
+            constraintName: uk_chat_conversation_user
+
+  - changeSet:
+      id: add-fk-chat-conversation-user
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'chat_conversation' AND column_name = 'user_id' AND referenced_table_name = 'user'
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: chat_conversation
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: id
+            constraintName: fk_chat_conversation_user
+
+  - changeSet:
+      id: create-chat-message-table
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: chat_message
+      changes:
+        - createTable:
+            tableName: chat_message
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: conversation_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_role
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: body
+                  type: longtext
+                  constraints:
+                    nullable: false
+              - column:
+                  name: read_by_user
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: read_by_admin
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+
+  - changeSet:
+      id: add-fk-chat-message-conversation
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'chat_message' AND column_name = 'conversation_id' AND referenced_table_name = 'chat_conversation'
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: chat_message
+            baseColumnNames: conversation_id
+            referencedTableName: chat_conversation
+            referencedColumnNames: id
+            constraintName: fk_chat_message_conversation
+
+  - changeSet:
+      id: add-fk-chat-message-sender
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'chat_message' AND column_name = 'sender_id' AND referenced_table_name = 'user'
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: chat_message
+            baseColumnNames: sender_id
+            referencedTableName: user
+            referencedColumnNames: id
+            constraintName: fk_chat_message_sender
+
+  - changeSet:
+      id: add-chat-message-index-conversation-id
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                tableName: chat_message
+                indexName: idx_chat_message_conversation_id
+      changes:
+        - createIndex:
+            tableName: chat_message
+            indexName: idx_chat_message_conversation_id
+            columns:
+              - column:
+                  name: conversation_id
+              - column:
+                  name: id
+
+  - changeSet:
+      id: add-chat-message-index-conversation-created
+      author: Dmitrii
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                tableName: chat_message
+                indexName: idx_chat_message_conversation_created
+      changes:
+        - createIndex:
+            tableName: chat_message
+            indexName: idx_chat_message_conversation_created
+            columns:
+              - column:
+                  name: conversation_id
+              - column:
+                  name: created_at
