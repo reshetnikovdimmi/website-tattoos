@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="thread(activeConversation, adminMessages)"
+     class="chat-thread admin-chat__thread"
+     data-thread="admin"
+     th:attr="data-conversation-id=${activeConversation.id}">
+    <header class="admin-chat__thread-head">
+        <div class="admin-chat__thread-copy">
+            <span class="admin-chat__thread-eyebrow">Диалог #<span th:text="${activeConversation.id}">0</span></span>
+            <h2 th:text="${activeConversation.userLogin}">client</h2>
+            <p th:text="${activeConversation.userEmail != null ? activeConversation.userEmail : ''}">client@example.com</p>
+        </div>
+        <div class="admin-chat__thread-actions">
+            <span class="admin-chat__status"
+                  th:classappend="${activeConversation.status != null and activeConversation.status.name() == 'CLOSED'} ? ' is-closed' : ' is-open'"
+                  th:text="${activeConversation.status != null and activeConversation.status.name() == 'CLOSED'} ? 'Закрыт' : 'Открыт'">Открыт</span>
+            <form th:if="${activeConversation.status == null or activeConversation.status.name() != 'CLOSED'}"
+                  th:action="@{/admin/chat/{id}/close(id=${activeConversation.id})}" method="post">
+                <button type="submit" class="admin-chat__btn admin-chat__btn--ghost">
+                    <i class="fa fa-lock" aria-hidden="true"></i> Закрыть
+                </button>
+            </form>
+            <form th:if="${activeConversation.status != null and activeConversation.status.name() == 'CLOSED'}"
+                  th:action="@{/admin/chat/{id}/reopen(id=${activeConversation.id})}" method="post">
+                <button type="submit" class="admin-chat__btn">
+                    <i class="fa fa-unlock" aria-hidden="true"></i> Открыть
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="chat-messages admin-chat__messages" data-chat-messages aria-live="polite">
+        <div class="chat-empty"
+             th:if="${adminMessages == null or #lists.isEmpty(adminMessages)}"
+             data-chat-empty>
+            <i class="fa fa-comments-o" aria-hidden="true"></i>
+            <h2>Сообщений пока нет</h2>
+            <p>Напишите клиенту первым — он увидит ответ в своём чате.</p>
+        </div>
+
+        <article class="chat-message"
+                 th:each="message : ${adminMessages}"
+                 th:classappend="${(message.senderRole != null and message.senderRole.name() == 'ADMIN')} ? ' chat-message--admin' : ' chat-message--user'"
+                 th:attr="data-message-id=${message.id}, data-message-role=${message.senderRole != null ? message.senderRole.name() : 'USER'}">
+            <div class="chat-message__meta">
+                <span class="chat-message__author"
+                      th:text="${(message.senderRole != null and message.senderRole.name() == 'ADMIN') ? 'Вы' : 'Пользователь'}">Пользователь</span>
+                <time class="chat-message__time"
+                      th:text="${message.createdAt != null ? #temporals.format(message.createdAt, 'dd.MM.yyyy HH:mm') : ''}"></time>
+            </div>
+            <p class="chat-message__body" th:text="${message.body}">Текст сообщения</p>
+        </article>
+    </div>
+
+    <form class="chat-form" th:action="@{/admin/chat/{id}/messages(id=${activeConversation.id})}" method="post">
+        <label class="visually-hidden" for="admin-chat-body">Сообщение</label>
+        <textarea id="admin-chat-body"
+                  class="chat-form__input"
+                  name="body"
+                  rows="3"
+                  maxlength="4000"
+                  required
+                  placeholder="Напишите ответ клиенту..."></textarea>
+        <div class="chat-form__footer">
+            <span class="chat-form__hint">До 4000 символов</span>
+            <button type="submit" class="chat-form__submit">
+                <i class="fa fa-paper-plane" aria-hidden="true"></i> Ответить
+            </button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

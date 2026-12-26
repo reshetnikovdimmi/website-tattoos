@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/seo/head :: meta}"></th:block>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="_csrf" th:content="${_csrf?.token}" />
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}" />
+    <link th:href="@{/img/logo.png}" rel="icon" type="image/vnd.microsoft.icon">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <!-- Css Styles -->
+    <link rel="stylesheet" th:href="@{/static/css/bootstrap.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/font-awesome.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/elegant-icons.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/nice-select.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/owl.carousel.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/magnific-popup.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/slicknav.min.css}" type="text/css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css(v=48)}" type="text/css">
+</head>
+<body>
+<!-- Header Section Begin -->
+<div th:replace="~{fragments/header/header :: header}"></div>
+<!-- Header End -->
+
+<!-- Admin Chat Section Begin -->
+<section class="chat-section admin-chat-section">
+    <div class="container">
+        <div class="admin-chat-page">
+            <header class="chat-head admin-chat-head">
+                <div class="chat-head__copy">
+                    <span class="chat-head__eyebrow">R1-TATTOO / ADMIN CHAT</span>
+                    <h1>Чат с клиентами</h1>
+                    <p>Все обращения клиентов в одном месте: отвечайте и управляйте статусом диалога.</p>
+                </div>
+                <a class="admin-chat__back" href="/admin">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i> Назад в админку
+                </a>
+            </header>
+
+            <div class="admin-chat">
+                <aside class="admin-chat__sidebar" aria-label="Список диалогов">
+                    <div class="admin-chat__sidebar-head">
+                        <h2>Диалоги</h2>
+                        <span class="admin-chat__count"
+                              th:text="${conversations != null ? conversations.size() : 0}">0</span>
+                    </div>
+
+                    <div class="admin-chat__sidebar-empty"
+                         th:if="${conversations == null or #lists.isEmpty(conversations)}">
+                        <i class="fa fa-inbox" aria-hidden="true"></i>
+                        <p>Пока нет обращений</p>
+                    </div>
+
+                    <ul class="admin-chat__list"
+                        th:if="${conversations != null and !#lists.isEmpty(conversations)}">
+                        <li th:each="conversation : ${conversations}">
+                            <a class="admin-chat__item"
+                               th:classappend="${activeConversation != null and activeConversation.id == conversation.id} ? ' is-active' : ''"
+                               th:href="@{/admin/chat/{id}(id=${conversation.id})}">
+                                <div class="admin-chat__item-top">
+                                    <span class="admin-chat__login"
+                                          th:text="${conversation.userLogin}">client</span>
+                                    <span class="admin-chat__status"
+                                          th:classappend="${conversation.status != null and conversation.status.name() == 'CLOSED'} ? ' is-closed' : ' is-open'"
+                                          th:text="${conversation.status != null and conversation.status.name() == 'CLOSED'} ? 'Закрыт' : 'Открыт'">Открыт</span>
+                                </div>
+                                <span class="admin-chat__email"
+                                      th:text="${conversation.userEmail}">client@example.com</span>
+                                <span class="admin-chat__last"
+                                      th:text="${#strings.isEmpty(conversation.lastMessage) ? 'Нет сообщений' : conversation.lastMessage}">Нет сообщений</span>
+                                <div class="admin-chat__item-foot">
+                                    <time class="admin-chat__time"
+                                          th:if="${conversation.lastMessageAt != null}"
+                                          th:text="${#temporals.format(conversation.lastMessageAt, 'dd.MM.yyyy HH:mm')}"></time>
+                                    <span class="admin-chat__unread"
+                                          th:if="${conversation.unread > 0}"
+                                          th:attr="aria-label=${'Непрочитанных сообщений: ' + conversation.unread}">
+                                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                                        <span th:text="${conversation.unread}">1</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <main class="admin-chat__main">
+                    <th:block th:if="${activeConversation != null}">
+                        <div th:replace="~{fragments/chat/admin-thread :: thread(${activeConversation}, ${adminMessages})}"></div>
+                    </th:block>
+
+                    <div class="admin-chat__main-empty" th:if="${activeConversation == null}">
+                        <i class="fa fa-comments-o" aria-hidden="true"></i>
+                        <h2 th:if="${conversations == null or #lists.isEmpty(conversations)}">Пока нет обращений</h2>
+                        <h2 th:if="${conversations != null and !#lists.isEmpty(conversations)}">Выберите диалог</h2>
+                        <p th:if="${conversations == null or #lists.isEmpty(conversations)}">Когда клиент напишет в чат, обращение появится здесь.</p>
+                        <p th:if="${conversations != null and !#lists.isEmpty(conversations)}">Нажмите на обращение слева, чтобы открыть переписку и ответить клиенту.</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Admin Chat Section End -->
+
+<!-- Footer Section Begin -->
+<div class="footer-section">
+    <div th:replace="~{fragments/footer/footer::footer}"></div>
+</div>
+<!-- Footer Section End -->
+
+<!-- Js Plugins & Modules -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<script type="text/javascript" th:src="@{/static/js/modules/chat.js(v=1)}"></script>
+</body>
+</html>
