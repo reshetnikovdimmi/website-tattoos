@@ -126,10 +126,8 @@ class ChatTemplateTest {
         String nav = Files.readString(Path.of("src/main/resources/templates/fragments/header/nav.html"));
         String footer = Files.readString(Path.of("src/main/resources/templates/fragments/footer/footer.html"));
 
-        assertThat(nav).contains("sec:authorize=\"isAuthenticated()\"");
-        assertThat(nav).contains("<a href=\"/lk?tab=chat\">Чат</a>");
-        assertThat(footer).contains(
-                "<a sec:authorize=\"isAuthenticated()\" href=\"/lk?tab=chat\">Чат</a>");
+        assertThat(nav).doesNotContain("lk?tab=chat");
+        assertThat(footer).doesNotContain("lk?tab=chat");
         assertThat(lk).contains("id=\"user-chat\"");
         assertThat(lk).contains("profile-actions");
     }

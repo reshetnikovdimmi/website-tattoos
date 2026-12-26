@@ -10,7 +10,5 @@
         <li th:classappend="${servletPath == '/blog' ? 'active':''}"><a href="/blog">Блог</a></li>
         <li th:classappend="${servletPath == '/reviews' ? 'active':''}"><a href="/reviews">Отзывы</a></li>
         <li th:classappend="${servletPath == '/contact' ? 'active':''}"><a href="/contact">Контакты</a></li>
-        <li sec:authorize="isAuthenticated()"
-            th:classappend="${servletPath == '/lk' ? 'active':''}"><a href="/lk?tab=chat">Чат</a></li>
     </ul>
 </th:block>

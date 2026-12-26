@@ -193,8 +193,6 @@ Java-кода.
 | Ошибки валидации и лимита, сообщение о закрытом диалоге | константы в `src/main/java/ru/tattoo/maxsim/service/impl/ChatServiceImpl.java` |
 | Максимальная длина сообщения | `ChatServiceImpl.MAX_BODY_LENGTH`, `maxlength="4000"` в `fragment-lk.html` и `admin-thread.html` |
 | Лимит антиспама (20 сообщений / 10 минут) | `src/main/java/ru/tattoo/maxsim/service/ChatRateLimitService.java` |
-| Пункт «Чат» в шапке | `src/main/resources/templates/fragments/header/nav.html` |
-| Ссылка «Чат» в футере | `src/main/resources/templates/fragments/footer/footer.html` |
 | Кнопка «Чат» в личном кабинете | `src/main/resources/templates/lk.html` |
 | Пункт «Чат» в админке | `src/main/resources/templates/admin.html` |
 | Стили | `src/main/resources/static/css/pages/chat.css`, `.../admin-chat.css` (подключены в `main.css`) |

@@ -19,29 +19,12 @@ class ChatNavigationTemplateTest {
     private static final Path ADMIN = Path.of("src/main/resources/templates/admin.html");
 
     @Test
-    void authenticatedUserSeesChatLink() throws Exception {
+    void headerAndFooterDoNotContainChatLinks() throws Exception {
         String nav = Files.readString(HEADER_NAV);
         String footer = Files.readString(FOOTER);
 
-        assertThat(nav).contains("href=\"/lk?tab=chat\"");
-        assertThat(footer).contains("href=\"/lk?tab=chat\"");
-        assertThat(nav).contains("sec:authorize=\"isAuthenticated()\"");
-        assertThat(nav).contains("<a href=\"/lk?tab=chat\">Чат</a>");
-        assertThat(footer).contains(
-                "<a sec:authorize=\"isAuthenticated()\" href=\"/lk?tab=chat\">Чат</a>");
-    }
-
-    @Test
-    void chatLinksInHeaderAndFooterAreGuardedForAnonymousUsers() throws Exception {
-        String nav = Files.readString(HEADER_NAV);
-        String footer = Files.readString(FOOTER);
-
-        assertThat(countOccurrences(nav, "href=\"/lk?tab=chat\"")).isEqualTo(1);
-        assertThat(countOccurrences(footer, "href=\"/lk?tab=chat\"")).isEqualTo(1);
-        assertThat(nav).doesNotContainPattern(
-                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/lk\\?tab=chat\"");
-        assertThat(footer).doesNotContainPattern(
-                "sec:authorize=\"!isAuthenticated\\(\\)\"[^>]*href=\"/lk\\?tab=chat\"");
+        assertThat(nav).doesNotContain("lk?tab=chat");
+        assertThat(footer).doesNotContain("lk?tab=chat");
     }
 
     @Test
