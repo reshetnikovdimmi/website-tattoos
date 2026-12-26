@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="bookings" class="bookings-admin">
+    <section class="admin-section spad">
+        <div class="container">
+            <div class="section-title-modern text-center">
+                <h2>Записи</h2>
+                <p>Заявки на онлайн-запись и управление статусами</p>
+            </div>
+            <form class="booking-filter" th:action="@{/admin/bookings}" method="get">
+                <select name="status">
+                    <option value="">Все статусы</option>
+                    <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                            th:selected="${selectedStatus == status}">PENDING</option>
+                </select>
+                <button type="submit">Показать</button>
+            </form>
+            <div class="booking-empty" th:if="${bookings == null or #lists.isEmpty(bookings)}">
+                <i class="fa fa-calendar-o"></i>
+                <h2>Заявок пока нет</h2>
+            </div>
+            <div class="bookings-admin__list" th:if="${bookings != null and !#lists.isEmpty(bookings)}">
+                <article class="admin-booking" th:each="booking : ${bookings}">
+                    <div class="admin-booking__info">
+                        <h3 th:text="${booking.serviceItem.title}">Услуга</h3>
+                        <p th:text="${#temporals.format(booking.startAt, 'dd.MM.yyyy HH:mm') + ' — ' + #temporals.format(booking.endAt, 'HH:mm')}">Время</p>
+                        <p><strong th:text="${booking.clientName}">Иван</strong> · <span th:text="${booking.clientPhone}">+7</span> · <span th:text="${booking.clientEmail}">mail</span></p>
+                        <p th:if="${booking.comment != null}" th:text="${booking.comment}">Комментарий</p>
+                        <p th:if="${booking.adminComment != null}" th:text="${'Админ: ' + booking.adminComment}">Админ</p>
+                        <span class="booking-status" th:text="${booking.status.name()}">PENDING</span>
+                    </div>
+                    <form class="admin-booking__form app-form" th:action="@{/admin/bookings/{id}/status(id=${booking.id})}" method="post"
+                          onsubmit="submitForm(event)" data-fragment-name="bookings" data-container-selector="#adminTabContent">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <select name="status">
+                            <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                                    th:selected="${status == booking.status}">PENDING</option>
+                        </select>
+                        <input type="text" name="adminComment" placeholder="Комментарий администратора" th:value="${booking.adminComment}">
+                        <button type="submit" class="admin-btn">Сохранить статус</button>
+                    </form>
+                </article>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

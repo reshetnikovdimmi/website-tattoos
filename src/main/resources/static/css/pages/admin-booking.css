@@ -1,0 +1,14 @@
+.bookings-admin, .booking-services-admin, .booking-schedule-admin { color: #e8e8ee; }
+.booking-filter { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+.booking-filter select, .booking-filter button, .admin-booking__form select, .admin-booking__form input, .booking-admin-form input, .booking-admin-form textarea, .schedule-row input[type="time"] { padding: 8px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: #18181b; color: #fff; }
+.bookings-admin__list, .admin-services-list, .schedule-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.admin-booking, .admin-service, .schedule-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(17,17,19,.82); }
+.admin-booking__info h3, .admin-service h3 { color: #fff; font-family: "Oswald", sans-serif; margin: 0 0 6px; }
+.admin-booking__info p, .admin-service p { color: #b8b8c5; font-size: 13px; margin: 3px 0; }
+.admin-booking__form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.booking-admin-form { padding: 20px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(17,17,19,.82); display: flex; flex-direction: column; gap: 12px; }
+.booking-admin-form h3 { color: #fff; font-family: "Oswald", sans-serif; margin: 0; }
+.booking-admin-form .booking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.schedule-row form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%; }
+.schedule-row form > span { min-width: 130px; color: #f0f0f5; font-weight: 600; }
+.booking-status { display: inline-block; padding: 3px 8px; border-radius: 999px; background: rgba(228,56,28,.12); color: #f0b0a4; font-size: 11px; font-weight: 700; }

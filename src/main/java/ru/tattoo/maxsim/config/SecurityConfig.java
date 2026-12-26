@@ -47,6 +47,8 @@ public class SecurityConfig {
                                 "/about-me",
                                 "/blog",
                                 "/contact/**",
+                                "/booking",
+                                "/booking/**",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/sitemap.xml",

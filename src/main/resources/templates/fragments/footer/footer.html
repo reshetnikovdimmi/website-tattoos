@@ -106,6 +106,7 @@
                     R1-TATTOO. Все права защищены.
                 </p>
                 <nav class="footer-bottom__links" aria-label="Служебные ссылки">
+                    <a href="/booking">Записаться</a>
                     <a sec:authorize="!isAuthenticated()" href="/login">Войти</a>
                     <a sec:authorize="isAuthenticated()" href="/lk">Личный кабинет</a>
                     <a sec:authorize="hasAuthority('ADMIN')" href="/admin">Админка</a>

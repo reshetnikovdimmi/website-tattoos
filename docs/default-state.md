@@ -39,6 +39,7 @@
 | BackupSettings | `seed-backup-settings.sql` | `BackupSettingsService.getSettings()` | in-memory дефолт без записи |
 | Blog / Price / Contact | `seed-default-content.sql` | обычное чтение | пустые состояния/заглушки |
 | Feature / About / Classes / Chooseus / Videos / Review | `seed-home-collections.sql` | `HomeService.findAll()` | пустые состояния в шаблонах |
+| Booking | `seed-booking-defaults.sql` | `BookingCatalogService` / `BookingScheduleService` | форма `/booking` показывает услуги; пустые состояния в ЛК и админке |
 | Gallery / Sketches | нет, пользовательский контент | `PageResult` | `media-grid__empty` |
 | Reviews | нет, пользовательский контент | `ReviewService` | `empty-reviews` |
 | Chat | нет, пользовательский контент | `ChatService` | «Напишите сообщение» в чате-фрагменте ЛК (`/lk?tab=chat`), «Пока нет обращений» в `/admin/chat` |
