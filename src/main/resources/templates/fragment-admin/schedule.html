@@ -88,6 +88,8 @@
                         <tr th:each="row : ${rows}">
                             <td class="lk-schedule-time" th:text="${#temporals.format(row.time, 'HH:mm')}">10:00</td>
                             <td th:each="cell : ${row.cells}"
+                                th:if="${cell.rowSpan != 0}"
+                                th:rowspan="${cell.rowSpan > 1 ? cell.rowSpan : null}"
                                 class="lk-schedule-cell"
                                 th:classappend="${cell.status == 'OFF' ? ' lk-schedule-cell--off' : (cell.status == 'BUSY' ? ' lk-schedule-cell--busy' : (cell.status == 'PAST' ? ' lk-schedule-cell--past' : ' lk-schedule-cell--free'))}">
                                 <button th:if="${cell.status == 'BUSY'}" type="button" class="admin-schedule-slot"

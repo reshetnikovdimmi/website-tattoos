@@ -65,3 +65,5 @@
 .lk-booking-modal .booking-field select, .lk-booking-modal .booking-field input, .lk-booking-modal .booking-field textarea { background: rgba(255,255,255,.05); }
 .lk-booking-slot { color: #b8b8c5; font-size: 13px; margin-bottom: 12px; }
 .lk-booking-slot strong { color: var(--color-primary); }
+
+.lk-schedule-cell--busy { background: rgba(228,56,28,.06); vertical-align: middle; }

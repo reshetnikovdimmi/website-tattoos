@@ -160,7 +160,7 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
                                 overlap.getServiceItem() == null ? null : overlap.getServiceItem().getTitle(),
                                 overlap.getClientPhone(), overlap.getClientEmail(),
                                 overlap.getComment(), overlap.getAdminComment(),
-                                overlap.getServiceItem() == null ? null : overlap.getServiceItem().getDurationMinutes()));
+                                overlap.getServiceItem() == null ? null : overlap.getServiceItem().getDurationMinutes(), 1));
                         continue;
                     }
                 }
@@ -168,7 +168,52 @@ public class BookingScheduleServiceImpl implements BookingScheduleService {
             }
             rows.add(new ScheduleRow(time, cells));
         }
-        return rows;
+        return mergeRows(rows);
+    }
+
+    private List<ScheduleRow> mergeRows(List<ScheduleRow> rows) {
+        List<List<ScheduleCell>> matrix = new ArrayList<>();
+        for (ScheduleRow row : rows) {
+            matrix.add(new ArrayList<>(row.cells()));
+        }
+        for (int col = 0; col < 7; col++) {
+            int r = 0;
+            while (r < matrix.size()) {
+                ScheduleCell current = matrix.get(r).get(col);
+                if (!"BUSY".equals(current.status()) || current.bookingId() == null) {
+                    r++;
+                    continue;
+                }
+                int end = r + 1;
+                while (end < matrix.size()) {
+                    ScheduleCell next = matrix.get(end).get(col);
+                    if (!"BUSY".equals(next.status()) || !current.bookingId().equals(next.bookingId())) {
+                        break;
+                    }
+                    end++;
+                }
+                int span = end - r;
+                if (span > 1) {
+                    matrix.get(r).set(col, withRowSpan(current, span));
+                    for (int k = r + 1; k < end; k++) {
+                        matrix.get(k).set(col, withRowSpan(matrix.get(k).get(col), 0));
+                    }
+                }
+                r = end;
+            }
+        }
+        List<ScheduleRow> merged = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            merged.add(new ScheduleRow(rows.get(i).time(), matrix.get(i)));
+        }
+        return merged;
+    }
+
+    private ScheduleCell withRowSpan(ScheduleCell c, int rowSpan) {
+        return new ScheduleCell(c.date(), c.start(), c.end(), c.status(), c.bookingId(),
+                c.bookingStatus(), c.clientLogin(), c.clientName(), c.serviceTitle(),
+                c.clientPhone(), c.clientEmail(), c.comment(), c.adminComment(),
+                c.serviceDuration(), rowSpan);
     }
 
     @Override

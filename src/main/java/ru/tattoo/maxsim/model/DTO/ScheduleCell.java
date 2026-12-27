@@ -9,10 +9,10 @@ public record ScheduleCell(LocalDate date, LocalTime start, LocalTime end, Strin
                            Long bookingId, String bookingStatus, String clientLogin,
                            String clientName, String serviceTitle, String clientPhone,
                            String clientEmail, String comment, String adminComment,
-                           Integer serviceDuration) {
+                           Integer serviceDuration, int rowSpan) {
 
     public ScheduleCell(LocalDate date, LocalTime start, LocalTime end, String status) {
-        this(date, start, end, status, null, null, null, null, null, null, null, null, null, null);
+        this(date, start, end, status, null, null, null, null, null, null, null, null, null, null, 1);
     }
 
     public String getBookingStatusLabel() {
