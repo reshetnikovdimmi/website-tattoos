@@ -7,6 +7,25 @@
         return $('meta[name="_csrf"]').attr('content') || '';
     }
 
+    function finishManageModal(html) {
+        var $modal = $('#adminBookingManageModal');
+        var applied = false;
+        function apply() {
+            if (applied) return;
+            applied = true;
+            $('#adminTabContent').html(html);
+            $('.modal-backdrop').remove();
+            $('body').removeClass('modal-open').css('padding-right', '');
+        }
+        if ($modal.length && $modal.hasClass('show')) {
+            $modal.one('hidden.bs.modal', apply);
+            $modal.modal('hide');
+            setTimeout(apply, 500);
+        } else {
+            apply();
+        }
+    }
+
     function showModalError(message) {
         var $error = $('#admin-bm-error');
         if (message) {
@@ -47,8 +66,7 @@
                 'X-CSRF-TOKEN': csrfToken()
             },
             success: function (html) {
-                $('#adminBookingManageModal').modal('hide');
-                $('#adminTabContent').html(html);
+                finishManageModal(html);
             },
             error: function () {
                 showModalError('Не удалось сохранить статус');
@@ -72,8 +90,7 @@
                 'X-CSRF-TOKEN': csrfToken()
             },
             success: function (html) {
-                $('#adminBookingManageModal').modal('hide');
-                $('#adminTabContent').html(html);
+                finishManageModal(html);
             },
             error: function () {
                 showModalError('Не удалось удалить запись');
