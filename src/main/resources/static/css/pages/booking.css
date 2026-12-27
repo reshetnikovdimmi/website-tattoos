@@ -67,3 +67,59 @@
 .lk-booking-slot strong { color: var(--color-primary); }
 
 .lk-schedule-cell--busy { background: rgba(228,56,28,.06); vertical-align: middle; }
+
+
+/* Единые кнопки в модальных окнах записи */
+.lk-booking-modal .modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.lk-booking-modal .modal-footer > button,
+.lk-booking-modal .modal-footer > .btn,
+.lk-booking-modal .modal-footer .admin-btn,
+.lk-booking-modal .modal-footer .booking-cancel,
+.lk-booking-modal .modal-footer .booking-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: none;
+    transform: none;
+}
+.lk-booking-modal .modal-footer .btn-secondary {
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    color: #d7d7e0;
+}
+.lk-booking-modal .modal-footer .btn-secondary:hover {
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+}
+.lk-booking-modal .modal-footer .booking-cancel {
+    border: 1px solid rgba(220, 53, 69, .45);
+    background: rgba(220, 53, 69, .12);
+    color: #f09aa4;
+}
+.lk-booking-modal .modal-footer .booking-cancel:hover {
+    background: rgba(220, 53, 69, .22);
+    color: #fff;
+}

@@ -33,7 +33,7 @@
         $('#adminBookingManageModal').modal('show');
     });
 
-    $('#adminBookingManageForm').on('submit', function (event) {
+    $(document).on('submit', '#adminBookingManageForm', function (event) {
         event.preventDefault();
         var form = this;
         $.ajax({
