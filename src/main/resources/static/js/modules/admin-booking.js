@@ -98,9 +98,11 @@
             },
             success: function (html) {
                 var $response = $('<div>').html(html);
-                var $error = $response.find('.booking-alert--error');
+                var $error = $response.find('.booking-alert--error')
+                    .not('.is-hidden')
+                    .filter(function () { return $(this).text().trim().length > 0; });
                 if ($error.length) {
-                    showCreateError($error.text().trim());
+                    showCreateError($error.first().text().trim());
                     return;
                 }
                 finishModal('#adminBookingCreateModal', html);
