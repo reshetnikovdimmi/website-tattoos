@@ -79,7 +79,14 @@ public class BookingScheduleAdminController {
                 .mapToObj(monday::plusDays).toList();
         Map<Integer, WorkSchedule> byDay = new LinkedHashMap<>();
         scheduleService.allSchedules().forEach(s -> byDay.put(s.getDayOfWeek(), s));
+        List<WorkSchedule> weekSchedules = new java.util.ArrayList<>();
+        for (int day = 1; day <= 7; day++) {
+            WorkSchedule existing = byDay.get(day);
+            weekSchedules.add(existing != null ? existing
+                    : new WorkSchedule(null, day, LocalTime.of(10, 0), LocalTime.of(20, 0), true));
+        }
         model.addAttribute("schedulesByDay", byDay);
+        model.addAttribute("weekSchedules", weekSchedules);
         model.addAttribute("weekStart", monday);
         model.addAttribute("weekDates", dates);
         model.addAttribute("prevWeek", monday.minusWeeks(1));

@@ -22,26 +22,32 @@
                     <tbody>
                     <tr>
                         <td class="lk-schedule-time">График</td>
-                        <td th:each="day : ${#numbers.sequence(1, 7)}"
-                            th:with="schedule=${schedulesByDay[day]}">
+                        <td th:each="schedule : ${weekSchedules}">
                             <form class="app-form schedule-cell-form"
                                   th:action="@{/admin/schedule/save}" method="post"
                                   onsubmit="submitForm(event)"
                                   data-fragment-name="schedule"
                                   data-container-selector="#adminTabContent">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                                <input type="hidden" name="dayOfWeek" th:value="${day}">
+                                <input type="hidden" name="dayOfWeek" th:value="${schedule.dayOfWeek}">
                                 <input type="hidden" name="week" th:value="${weekStart}">
                                 <div class="schedule-cell-times">
-                                    <input type="time" name="startTime"
-                                           th:value="${schedule != null ? schedule.startTime : '10:00'}" required>
-                                    <span>–</span>
-                                    <input type="time" name="endTime"
-                                           th:value="${schedule != null ? schedule.endTime : '20:00'}" required>
+                                    <label class="schedule-time-field">
+                                        <span>Начало</span>
+                                        <input type="time" name="startTime"
+                                               title="Начало рабочего дня"
+                                               th:value="${schedule.startTime}" required>
+                                    </label>
+                                    <label class="schedule-time-field">
+                                        <span>Конец</span>
+                                        <input type="time" name="endTime"
+                                               title="Конец рабочего дня"
+                                               th:value="${schedule.endTime}" required>
+                                    </label>
                                 </div>
                                 <label class="schedule-cell-active">
                                     <input type="checkbox" name="active" value="true"
-                                           th:checked="${schedule == null or schedule.active}">
+                                           th:checked="${schedule.active}">
                                     Рабочий
                                 </label>
                                 <button type="submit" class="admin-btn schedule-cell-save">Сохранить</button>
