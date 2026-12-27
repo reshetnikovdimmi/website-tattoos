@@ -54,7 +54,7 @@
         var $select = $(select);
         var placeholder = select.options.length && !select.options[0].value
             ? select.options[0].textContent.trim() : 'Выберите...';
-        var $wrapper = $('<div class="admin-select custom-select" data-custom-select></div>')
+        var $wrapper = $('<div class="admin-select app-select" data-custom-select></div>')
             .attr('data-placeholder', placeholder);
         var $trigger = $('<button type="button" class="admin-select__trigger" aria-haspopup="listbox" aria-expanded="false">' +
             '<span data-select-value></span><i class="fa fa-chevron-down" aria-hidden="true"></i></button>');
