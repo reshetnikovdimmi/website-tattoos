@@ -179,6 +179,10 @@
     opacity: 1;
 }
 
+.modal .close > span {
+    display: none;
+}
+
 .modal .close:before,
 .modal .close:after {
     content: '';
