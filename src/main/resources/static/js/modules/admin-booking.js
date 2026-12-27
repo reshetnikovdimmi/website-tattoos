@@ -7,8 +7,8 @@
         return $('meta[name="_csrf"]').attr('content') || '';
     }
 
-    function finishManageModal(html) {
-        var $modal = $('#adminBookingManageModal');
+    function finishModal(modalSelector, html) {
+        var $modal = $(modalSelector);
         var applied = false;
         function apply() {
             if (applied) return;
@@ -23,6 +23,15 @@
             setTimeout(apply, 500);
         } else {
             apply();
+        }
+    }
+
+    function showCreateError(message) {
+        var $error = $('#admin-bc-error');
+        if (message) {
+            $error.text(message).removeClass('is-hidden');
+        } else {
+            $error.addClass('is-hidden').text('');
         }
     }
 
@@ -52,6 +61,56 @@
         $('#adminBookingManageModal').modal('show');
     });
 
+    $(document).on('click', '.admin-schedule-add', function () {
+        var data = $(this).data();
+        $('#admin-bc-date').val(data.date || '');
+        $('#admin-bc-start').val(data.start || '');
+        $('#admin-bc-slot').text((data.date || '') + ' ' + (data.start || ''));
+        $('#admin-bc-name').val('');
+        $('#admin-bc-phone').val('');
+        $('#admin-bc-email').val('');
+        $('#admin-bc-comment').val('');
+        $('#admin-bc-service').val('').trigger('change');
+        $('#admin-bc-user').val('').trigger('change');
+        showCreateError('');
+        $('#adminBookingCreateModal').modal('show');
+    });
+
+    $(document).on('change', '#admin-bc-user', function () {
+        var $option = $(this).find('option:selected');
+        if (!this.value) return;
+        $('#admin-bc-name').val($option.data('name') || this.value);
+        $('#admin-bc-email').val($option.data('email') || '');
+    });
+
+    $(document).on('submit', '#adminBookingCreateForm', function (event) {
+        event.preventDefault();
+        var form = this;
+        $.ajax({
+            url: $(form).attr('action'),
+            type: 'POST',
+            data: new FormData(form),
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': csrfToken()
+            },
+            success: function (html) {
+                var $response = $('<div>').html(html);
+                var $error = $response.find('.booking-alert--error');
+                if ($error.length) {
+                    showCreateError($error.text().trim());
+                    return;
+                }
+                finishModal('#adminBookingCreateModal', html);
+            },
+            error: function () {
+                showCreateError('Не удалось создать запись');
+            }
+        });
+    });
+
     $(document).on('submit', '#adminBookingManageForm', function (event) {
         event.preventDefault();
         var form = this;
@@ -66,7 +125,7 @@
                 'X-CSRF-TOKEN': csrfToken()
             },
             success: function (html) {
-                finishManageModal(html);
+                finishModal('#adminBookingManageModal', html);
             },
             error: function () {
                 showModalError('Не удалось сохранить статус');
@@ -90,7 +149,7 @@
                 'X-CSRF-TOKEN': csrfToken()
             },
             success: function (html) {
-                finishManageModal(html);
+                finishModal('#adminBookingManageModal', html);
             },
             error: function () {
                 showModalError('Не удалось удалить запись');

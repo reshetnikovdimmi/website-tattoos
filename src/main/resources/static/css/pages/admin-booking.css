@@ -94,3 +94,7 @@
 .booking-schedule-admin .admin-schedule-slots .lk-schedule-wrap {
     flex: 1;
 }
+
+
+.admin-schedule-add { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 4px; border: 0; background: transparent; cursor: pointer; }
+.admin-schedule-add:hover .lk-schedule-free { color: #fff; }

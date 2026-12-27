@@ -1,12 +1,20 @@
 package ru.tattoo.maxsim.controller.admin;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.*;
+import ru.tattoo.maxsim.model.BookingForm;
 import ru.tattoo.maxsim.model.BookingStatus;
 import ru.tattoo.maxsim.model.WorkSchedule;
+import ru.tattoo.maxsim.repository.UserRepository;
+import ru.tattoo.maxsim.exceptions.BookingConflictException;
+import ru.tattoo.maxsim.exceptions.ValidationException;
+import ru.tattoo.maxsim.service.interf.BookingCatalogService;
 import ru.tattoo.maxsim.service.interf.BookingScheduleService;
 import ru.tattoo.maxsim.service.interf.BookingService;
 
@@ -26,6 +34,8 @@ public class BookingScheduleAdminController {
 
     private final BookingScheduleService scheduleService;
     private final BookingService bookingService;
+    private final BookingCatalogService catalogService;
+    private final UserRepository userRepository;
     private final Clock clock;
 
     @GetMapping({"", "/"})
@@ -43,6 +53,26 @@ public class BookingScheduleAdminController {
                        @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate week,
                        Model model) {
         scheduleService.saveSchedule(dayOfWeek, startTime, endTime, active);
+        populate(model, week);
+        return "fragment-admin/schedule::schedule";
+    }
+
+    @PostMapping("/bookings/create")
+    public String createBooking(@Valid @ModelAttribute("bookingForm") BookingForm form,
+                                BindingResult bindingResult,
+                                @RequestParam(required = false) String login,
+                                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate week,
+                                Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("bookingError", "Проверьте заполнение полей");
+        } else {
+            try {
+                bookingService.create(form, (login == null || login.isBlank()) ? null : login);
+                model.addAttribute("bookingSuccess", "Запись создана");
+            } catch (BookingConflictException | ValidationException e) {
+                model.addAttribute("bookingError", e.getMessage());
+            }
+        }
         populate(model, week);
         return "fragment-admin/schedule::schedule";
     }
@@ -94,5 +124,7 @@ public class BookingScheduleAdminController {
         model.addAttribute("dayNames", List.of("ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"));
         model.addAttribute("rows", scheduleService.weekTimetable(monday));
         model.addAttribute("statuses", BookingStatus.values());
+        model.addAttribute("users", userRepository.findAll());
+        model.addAttribute("services", catalogService.activeServices());
     }
 }

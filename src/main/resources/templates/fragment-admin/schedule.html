@@ -8,6 +8,8 @@
                 <h2>Расписание</h2>
                 <p>Рабочие часы и слоты записи</p>
             </div>
+            <div class="booking-alert booking-alert--success" th:if="${bookingSuccess != null}" th:text="${bookingSuccess}">Запись создана</div>
+            <div class="booking-alert booking-alert--error" th:if="${bookingError != null}" th:text="${bookingError}">Ошибка</div>
 
             <h3 class="admin-schedule-hours-title">Рабочие часы</h3>
             <div class="lk-schedule-wrap">
@@ -97,7 +99,10 @@
                                     <span class="admin-schedule-slot__login" th:text="${cell.clientLogin}">client</span>
                                     <span class="admin-schedule-slot__status" th:text="${cell.bookingStatusLabel}">Новая</span>
                                 </button>
-                                <span th:if="${cell.status == 'FREE'}" class="lk-schedule-free">Свободно</span>
+                                <button th:if="${cell.status == 'FREE'}" type="button" class="admin-schedule-add"
+                                        th:attr="data-date=${cell.date}, data-start=${#temporals.format(cell.start, 'HH:mm')}, data-end=${#temporals.format(cell.end, 'HH:mm')}">
+                                    <span class="lk-schedule-free">Свободно</span>
+                                </button>
                             </td>
                         </tr>
                         </tbody>
@@ -150,7 +155,69 @@
             </div>
         </div>
     </div>
-</div>
+    <div class="modal fade" id="adminBookingCreateModal" tabindex="-1" role="dialog"
+         aria-labelledby="adminBookingCreateTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content lk-booking-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminBookingCreateTitle">Новая запись</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="adminBookingCreateForm" method="post" action="/admin/schedule/bookings/create">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="week" th:value="${weekStart}">
+                    <input type="hidden" name="date" id="admin-bc-date" value="">
+                    <input type="hidden" name="startTime" id="admin-bc-start" value="">
+                    <div class="modal-body">
+                        <div id="admin-bc-error" class="booking-alert booking-alert--error is-hidden"></div>
+                        <p class="lk-booking-slot">Слот: <strong id="admin-bc-slot">—</strong></p>
+                        <div class="booking-field">
+                            <label for="admin-bc-service">Услуга</label>
+                            <select id="admin-bc-service" name="serviceItemId" required>
+                                <option value="">Выберите услугу</option>
+                                <option th:each="service : ${services}" th:value="${service.id}"
+                                        th:text="${service.title + ' — ' + service.durationMinutes + ' мин'}">Услуга</option>
+                            </select>
+                        </div>
+                        <div class="booking-field">
+                            <label for="admin-bc-user">Клиент</label>
+                            <select id="admin-bc-user" name="login">
+                                <option value="">Гость (не зарегистрирован)</option>
+                                <option th:each="user : ${users}" th:value="${user.login}"
+                                        th:attr="data-name=${user.login}, data-email=${user.email}"
+                                        th:text="${user.login + (user.email != null ? ' — ' + user.email : '')}">client</option>
+                            </select>
+                        </div>
+                        <div class="booking-grid">
+                            <div class="booking-field">
+                                <label for="admin-bc-name">Имя</label>
+                                <input id="admin-bc-name" type="text" name="clientName" maxlength="255" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="admin-bc-phone">Телефон</label>
+                                <input id="admin-bc-phone" type="text" name="clientPhone" maxlength="50" required>
+                            </div>
+                        </div>
+                        <div class="booking-field">
+                            <label for="admin-bc-email">Email</label>
+                            <input id="admin-bc-email" type="email" name="clientEmail" maxlength="255" required>
+                        </div>
+                        <div class="booking-field">
+                            <label for="admin-bc-comment">Комментарий</label>
+                            <textarea id="admin-bc-comment" name="comment" rows="3" maxlength="4000"
+                                      placeholder="Пожелания клиента..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+                        <button type="submit" class="booking-submit">Создать запись</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 </body>
 </html>
