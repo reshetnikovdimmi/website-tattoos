@@ -51,3 +51,15 @@
 .admin-service__actions .admin-btn { white-space: nowrap; }
 .booking-status--inactive { background: rgba(255,255,255,.08); color: #9a9aa8; }
 @media (max-width: 900px) { .booking-services-layout { grid-template-columns: 1fr; } }
+
+
+/* Рабочие часы: компактная таблица без горизонтального скролла */
+.admin-schedule-hours-table { min-width: 0; width: 100%; table-layout: fixed; }
+.admin-schedule-hours-table th, .admin-schedule-hours-table td { padding: 8px 4px; }
+.admin-schedule-hours-table .lk-schedule-time { width: 58px; font-size: 11px; }
+.admin-schedule-hours-table .schedule-cell-times { flex-direction: column; align-items: stretch; gap: 4px; }
+.admin-schedule-hours-table .schedule-cell-times span { display: none; }
+.admin-schedule-hours-table .schedule-cell-times input[type="time"] { width: 100%; min-width: 0; box-sizing: border-box; padding: 5px 3px; font-size: 11px; }
+.admin-schedule-hours-table .schedule-cell-active { font-size: 10px; }
+.admin-schedule-hours-table .schedule-cell-save { padding: 5px 8px !important; font-size: 10px !important; }
+.admin-schedule-hours-table .schedule-cell-form { gap: 5px; }
